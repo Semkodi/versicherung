@@ -10,8 +10,10 @@ import {
   AppVorteile,
   ServiceVersprechen,
   BlogWissen,
-  FAQ
+  FAQ,
+  VergleichMaklerDirekt
 } from '@/komponenten/home';
+
 import { BedarfsRadar } from '@/komponenten/rechner';
 import { KontaktBereich } from '@/komponenten/kontakt';
 import { ScrollReveal, StructuredData } from '@/komponenten/layout';
@@ -84,8 +86,13 @@ const Startseite = () => {
             </ScrollReveal>
 
             <ScrollReveal direction="up" delay={0.1}>
+                <VergleichMaklerDirekt />
+            </ScrollReveal>
+
+            <ScrollReveal direction="up" delay={0.1}>
                 <FAQ />
             </ScrollReveal>
+
 
             <ScrollReveal direction="up" delay={0.15}>
                 <ServiceVersprechen />

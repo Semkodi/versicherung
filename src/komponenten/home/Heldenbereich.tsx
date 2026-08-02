@@ -2,9 +2,11 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, Check, Pause, Play } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import heroImg from '@/assets/bilder/premium_hero_sven.webp';
+import heroImg from '@/assets/bilder/013.jpeg';
+
 import privatImg from '@/assets/bilder/haftpflicht_card.webp';
-import beamteImg from '@/assets/bilder/hero_beamte_anwaerter.webp';
+import beamteImg from '@/assets/bilder/011.jpeg';
+
 import '@/styles/heldenbereich.css';
 
 const slides = [
@@ -135,7 +137,7 @@ const Heldenbereich = () => {
     const aktuellerSlideInhalt = slides[aktiverSlide];
 
     return (
-        <section className={`relative pt-40 pb-24 md:pt-122 md:pb-2 bg-gradient-to-br from-[#f8f9fc] to-[#eef2f9] overflow-hidden min-h-[900px] lg:min-h-[850px] flex items-center ${aktuellerSlideInhalt.vollflaechig ? 'heldenbereich--portrait-aktiv' : ''}`}>
+        <section className={`relative pt-40 pb-24 md:pt-122 md:pb-2 bg-gradient-to-br from-[#f8f9fc] to-[#eef2f9] overflow-hidden min-h-[900px] lg:min-h-[1050px] flex items-center ${aktuellerSlideInhalt.vollflaechig ? 'heldenbereich--portrait-aktiv' : ''}`}>
             <AnimatePresence mode="wait" custom={richtung}>
                 {aktuellerSlideInhalt.vollflaechig ? (
                     <motion.div

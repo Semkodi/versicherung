@@ -1,5 +1,6 @@
 import { Heart, ShieldCheck, Smartphone, LogIn } from 'lucide-react';
-import profilBild from '@/assets/bilder/Profil_img.webp';
+
+import profilBild from '@/assets/bilder/012.jpeg';
 import { ScrollReveal } from '@/komponenten/layout';
 
 // Badges fuer Google und Apple
@@ -8,87 +9,81 @@ import googlePlayBadge from '@/assets/icons/google-play-badge.svg';
 
 const UeberMich = () => {
     return (
-        <section id="ueber-mich" className="py-24 bg-white relative overflow-hidden border-b border-[#e2e8f0] scroll-mt-20">
-            {/* Sanfte Hintergrund-Highlights */}
-            <div className="absolute top-0 left-0 w-96 h-96 bg-[#1e5adb]/2 blur-[120px] rounded-full pointer-events-none" />
-            <div className="absolute bottom-0 right-0 w-80 h-80 bg-[#1e5adb]/3 blur-[120px] rounded-full pointer-events-none" />
+        <section id="ueber-mich" className="py-24 bg-[#f8f9fc] relative overflow-hidden border-b border-[#e2e8f0] scroll-mt-20 min-h-[800px] flex items-center">
+            
+            {/* GROSSES HINTERGRUNDBILD AUF DER RECHTEN SEITE MIT NAHTLOSEM FARBVERLAUF */}
+            <div className="absolute top-0 right-0 w-full lg:w-[55%] h-full z-0 overflow-hidden pointer-events-none">
+                <img
+                    src={profilBild}
+                    alt="Sven Kegler – Gründer von simply switch & freier Versicherungsmakler"
+                    className="w-full h-full object-cover object-[center_-5%]"
+                    loading="lazy"
+                />
+                {/* Dezenter, klarer Verlauf von links für beste Bildschärfe */}
+                <div className="absolute inset-0 bg-gradient-to-r from-[#f8f9fc] via-[#f8f9fc]/40 to-transparent" />
 
-            <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
-                <div className="grid lg:grid-cols-2 gap-16 items-center">
+            </div>
 
-                    {/* Profilbild mit Premium-Rahmen */}
-                    <div className="order-2 lg:order-1 relative group">
-                        <ScrollReveal direction="left">
-                            <div className="relative rounded-[2.5rem] overflow-hidden shadow-[0_15px_40px_rgba(0,0,0,0.06)] border border-gray-100 aspect-[4/5] max-w-md mx-auto">
-                                <img
-                                    src={profilBild}
-                                    alt="Sven Kegler – Gründer von simply switch & freier Versicherungsmakler"
-                                    className="object-cover object-top w-full h-full transform group-hover:scale-103 transition-transform duration-1000 ease-in-out"
-                                    loading="lazy"
-                                />
-                                {/* Edles transparentes Overlay am unteren Rand */}
-                                <div className="absolute inset-0 bg-gradient-to-t from-[#0a1930]/30 to-transparent" />
-                            </div>
-                        </ScrollReveal>
-                    </div>
+            <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10 w-full">
+                <div className="grid lg:grid-cols-2 gap-12 items-center">
 
-                    {/* Textinhalt */}
-                    <div className="order-1 lg:order-2">
+                    {/* LINKE SEITE: TEXTDIREKT IM VERLAUF UNMITTELBAR AUF DEM BILD */}
+                    <div className="max-w-xl">
                         <ScrollReveal direction="right">
-                            <div className="inline-flex items-center gap-2 bg-[#e8effd] text-[#1e5adb] px-4 py-1.5 rounded-full mb-6 font-semibold text-xs uppercase tracking-wide border border-[#d1e0f9]">
+                            <div className="inline-flex items-center gap-2 bg-[#1e5adb]/10 text-[#1e5adb] px-4 py-1.5 rounded-full mb-6 font-extrabold text-xs uppercase tracking-wide border border-[#1e5adb]/20 backdrop-blur-md">
                                 Wer steht hinter simply switch?
                             </div>
 
-                            <h2 className="text-3xl md:text-5xl font-extrabold mb-6 text-[#0a1930] leading-tight">
+                            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black mb-6 text-[#0a1930] leading-tight">
                                 Über mich – Dein Partner für eine{' '}
                                 <span className="text-[#1e5adb]">sichere Zukunft</span>
                             </h2>
 
-                            <div className="space-y-6 text-[#4a5568] text-base leading-relaxed mb-8 font-normal">
+                            <div className="space-y-5 text-[#2d3748] text-base sm:text-lg leading-relaxed mb-8 font-medium">
                                 <p>
-                                    <strong className="text-[#0a1930] font-bold">Hi! Ich bin Sven Kegler</strong> – freier Versicherungsmakler, Inhaber von simply switch und leidenschaftlicher Berater. Seit über 17 Jahren kläre ich Menschen ehrlich und transparent zu ihren Absicherungen, Finanzen und Vorsorgewegen auf.
+                                    <strong className="text-[#0a1930] font-black">Hi! Ich bin Sven Kegler</strong> – freier Versicherungsmakler, Inhaber von simply switch und dein persönlicher Ansprechpartner. Seit fast 20 Jahren betreue ich Kunden ehrlich, unabhängig und ohne Verkaufsdruck.
                                 </p>
                                 <p>
-                                    Mein Spezialgebiet ist die ganzheitliche und verständliche Aufklärung – ganz besonders auch für Beamtenanwärter und Referendare. Ich habe einfach zu oft erlebt, dass unverständlicher Versicherungs-Kauderwelsch genutzt wird, um unpassende Produkte zu verkaufen. Das machen wir anders.
+                                    Mein Spezialgebiet ist die transparente Aufklärung – besonders für Beamte, Referendare und Privatkunden. Keine vertrackten Klauseln, sondern glasklare Empfehlungen auf Augenhöhe.
                                 </p>
                             </div>
 
                             {/* Zitat-Box im edlen Design */}
-                            <div className="relative bg-[#f8f9fc] border-l-4 border-[#1e5adb] p-6 rounded-r-2xl mb-8 border border-gray-100/50 shadow-[0_4px_20px_rgba(0,0,0,0.01)]">
-                                <p className="text-[#0a1930] font-semibold italic text-sm leading-relaxed">
-                                    \"Meine Mission: Absicherung verständlich, digital und absolut ehrlich zu gestalten. Wir bauen gemeinsam ein Schutzschild auf, das perfekt zu deinem Leben passt – ganz ohne Verkaufsdruck.\"
+                            <div className="relative bg-white/90 backdrop-blur-md border-l-4 border-[#1e5adb] p-6 rounded-r-2xl mb-8 border border-gray-200/80 shadow-sm">
+                                <p className="text-[#0a1930] font-bold italic text-sm sm:text-base leading-relaxed">
+                                    "Meine Mission: Absicherung verständlich, digital und absolut ehrlich zu gestalten. Wir bauen gemeinsam ein Schutzschild auf, das perfekt zu deinem Leben passt."
                                 </p>
                             </div>
 
                             {/* Eigenschaften in Kacheln */}
-                            <div className="grid sm:grid-cols-2 gap-4">
-                                <div className="flex items-start gap-4 p-4 rounded-2xl bg-white border border-[#e2e8f0] hover:border-gray-300 hover:shadow-md transition-all">
+                            <div className="grid sm:grid-cols-2 gap-4 mb-8">
+                                <div className="flex items-start gap-4 p-4 rounded-2xl bg-white/80 backdrop-blur-sm border border-[#e2e8f0] shadow-sm">
                                     <div className="flex-shrink-0 p-2.5 bg-[#e8effd] rounded-xl border border-[#d1e0f9]">
                                         <Heart className="w-5 h-5 text-[#1e5adb]" />
                                     </div>
                                     <div>
-                                        <h4 className="font-extrabold text-[#0a1930] text-sm mb-1">Ehrlich & Fair</h4>
-                                        <p className="text-[#718096] text-xs font-normal">100% kostenlose, ehrliche und transparente Beratung.</p>
+                                        <h4 className="font-black text-[#0a1930] text-sm mb-1">Ehrlich & Fair</h4>
+                                        <p className="text-[#2d3748] text-xs font-medium">100% kostenlose und ehrliche Beratung.</p>
                                     </div>
                                 </div>
-                                <div className="flex items-start gap-4 p-4 rounded-2xl bg-white border border-[#e2e8f0] hover:border-gray-300 hover:shadow-md transition-all">
+                                <div className="flex items-start gap-4 p-4 rounded-2xl bg-white/80 backdrop-blur-sm border border-[#e2e8f0] shadow-sm">
                                     <div className="flex-shrink-0 p-2.5 bg-[#e8effd] rounded-xl border border-[#d1e0f9]">
                                         <ShieldCheck className="w-5 h-5 text-[#1e5adb]" />
                                     </div>
                                     <div>
-                                        <h4 className="font-extrabold text-[#0a1930] text-sm mb-1">100% Transparent</h4>
-                                        <p className="text-[#718096] text-xs font-normal">Als freier Makler vertrete ich exklusiv deine Interessen.</p>
+                                        <h4 className="font-black text-[#0a1930] text-sm mb-1">100% Transparent</h4>
+                                        <p className="text-[#2d3748] text-xs font-medium">Unabhängig und nur deinen Interessen verpflichtet.</p>
                                     </div>
                                 </div>
                             </div>
 
                             {/* Digitaler Kundenservice - simplr */}
-                            <div className="mt-8 p-6 rounded-2xl bg-[#f8f9fc] border border-[#e2e8f0] hover:border-gray-300 transition-all shadow-sm">
-                                <h3 className="font-extrabold text-[#0a1930] text-base mb-2 flex items-center gap-2">
+                            <div className="p-6 rounded-2xl bg-white/90 backdrop-blur-md border border-[#e2e8f0] shadow-sm">
+                                <h3 className="font-black text-[#0a1930] text-base mb-2 flex items-center gap-2">
                                     <Smartphone className="w-5 h-5 text-[#1e5adb]" />
                                     Deine digitale Vertragsmappe: simplr
                                 </h3>
-                                <p className="text-xs text-[#4a5568] mb-4 font-normal leading-relaxed">
+                                <p className="text-xs text-[#2d3748] mb-4 font-medium leading-relaxed">
                                     Verwalte alle deine Verträge papierlos, vergleiche Tarife in Echtzeit und melde Schäden mit nur einem Klick – direkt im Web oder als App auf deinem Smartphone.
                                 </p>
                                 <div className="flex flex-col sm:flex-row items-center gap-4">
@@ -123,6 +118,9 @@ const UeberMich = () => {
                             </div>
                         </ScrollReveal>
                     </div>
+
+                    {/* RECHTE SEITE BLEIBT REIN FÜR DAS BILD DURCH DEN NAHTLOSEN VERLAUF FREI */}
+                    <div className="hidden lg:block min-h-[500px]" aria-hidden="true" />
 
                 </div>
             </div>

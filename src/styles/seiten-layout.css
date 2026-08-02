@@ -1,13 +1,14 @@
 .unterseiten-hero {
   position: relative;
   display: flex;
-  min-height: 850px;
+  min-height: 1050px;
   align-items: center;
   overflow: hidden;
-  padding: 10rem 0 2rem;
+  padding: 10rem 0 6rem;
   border-bottom: 1px solid #e2e8f0;
   background: linear-gradient(135deg, #f8f9fc 0%, #eef2f9 100%);
 }
+
 
 .unterseiten-hero__hintergrundbild {
   position: absolute;
@@ -25,9 +26,15 @@
 }
 
 .unterseiten-hero__bild--beamte {
-  object-position: 70% 15%;
-  transform: translateX(-40px);
+  left: auto;
+  right: 0;
+  width: 50%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center -5%;
+  transform: none;
 }
+
 
 .unterseiten-hero__bild--gewerbe {
   object-position: 72% center;
@@ -36,9 +43,16 @@
 
 .unterseiten-hero__bild--kontakt,
 .unterseiten-hero__bild--ueber-uns {
-  object-position: 70% 15%;
-  transform: translateX(-80px);
+  left: auto;
+  right: 0;
+  width: 50%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center -5%;
+  transform: none;
 }
+
+
 
 .unterseiten-hero__verlauf {
   position: absolute;

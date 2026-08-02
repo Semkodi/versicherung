@@ -34,10 +34,12 @@ dist-ssr
 *.pdf
 HOSTING.md
 
-# Temporaere HTML-Snapshots
+# Temporaere HTML-Snapshots & Reports
+outputs/
 simply.html
 simply_desktop.html
 simply_full.html
 simply_node.html
 lint_errors.txt
 skills-lock.json
+

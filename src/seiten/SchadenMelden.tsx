@@ -1,8 +1,11 @@
 import React, { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import FormularNav from '@/komponenten/kontakt/FormularNav';
-import { UnterseitenHero } from '@/komponenten/layout';
-import schadenHeroImg from '@/assets/bilder/premium_hero_sven.webp';
+import { UnterseitenHero, ScrollReveal } from '@/komponenten/layout';
+import { VergleichMaklerDirekt } from '@/komponenten/home';
+
+import schadenHeroImg from '@/assets/bilder/013.jpeg';
+
 import { 
     Check, 
     ArrowRight, 
@@ -48,7 +51,10 @@ const SchadenMelden = () => {
 
     const fileInputRef = useRef<HTMLInputElement>(null);
 
+    const heuteStr = new Date().toISOString().split('T')[0];
+
     const schadensarten = [
+
         { wert: "kfz", label: "Kfz-Schaden / Unfall", icon: Car, beschreibung: "Unfälle, Wildschäden, Glasschäden am Auto" },
         { wert: "haftpflicht", label: "Haftpflichtschaden", icon: ShieldAlert, beschreibung: "Du hast versehentlich Eigentum anderer beschädigt" },
         { wert: "hausrat", label: "Hausrat / Gebäude", icon: Home, beschreibung: "Brand, Leitungswasser, Einbruchdiebstahl, Sturm" },
@@ -280,18 +286,25 @@ const SchadenMelden = () => {
                             {/* Formular-Inhalt */}
                             <div className="flex flex-col p-6 sm:p-10 lg:p-12">
 
-                                {/* Schritt-Anzeige (Mobil & Tablet) */}
-                                <div className="lg:hidden mb-8">
-                                    <div className="flex justify-between items-center text-xs font-extrabold uppercase tracking-wider mb-3">
-                                        <span className="text-[#718096]">Schritt {schritt} von 4</span>
-                                        <span className="text-red-500">{wizardSchritte[schritt - 1].label}</span>
+                                {/* Dynamische Fortschrittsanzeige (Desktop & Mobil) */}
+                                <div className="mb-8 pb-6 border-b border-gray-100">
+                                    <div className="flex justify-between items-center text-xs font-extrabold uppercase tracking-wider mb-2">
+                                        <span className="text-[#718096] flex items-center gap-1.5">
+                                            <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
+                                            Schritt {schritt} von 4: <span className="text-[#0a1930] font-black">{wizardSchritte[schritt - 1].label}</span>
+                                        </span>
+                                        <span className="text-red-500 font-black">{schritt * 25}% erledigt</span>
                                     </div>
-                                    <div className="flex gap-1.5">
-                                        {wizardSchritte.map((ws) => (
-                                            <div key={ws.nr} className={`h-1.5 flex-1 rounded-full transition-colors duration-300 ${ws.nr <= schritt ? 'bg-red-500' : 'bg-gray-100'}`} />
-                                        ))}
+                                    <div className="h-2 bg-gray-100 rounded-full overflow-hidden p-0.5">
+                                        <motion.div 
+                                            className="h-full bg-gradient-to-r from-red-500 to-red-600 rounded-full"
+                                            initial={{ width: 0 }}
+                                            animate={{ width: `${schritt * 25}%` }}
+                                            transition={{ duration: 0.4, ease: 'easeOut' }}
+                                        />
                                     </div>
                                 </div>
+
 
                             <div className="flex-1">
                             <AnimatePresence mode="wait">
@@ -363,10 +376,19 @@ const SchadenMelden = () => {
                                                 <input
                                                     type="date"
                                                     required
+                                                    max={heuteStr}
                                                     value={schadensdatum}
-                                                    onChange={(e) => setSchadensdatum(e.target.value)}
-                                                    className="w-full sm:max-w-xs bg-[#f8f9fc] border-2 border-gray-100 rounded-xl px-4 py-3.5 text-[15px] focus:border-red-500 focus:bg-white focus:ring-4 focus:ring-red-500/10 focus:outline-none transition-all font-medium"
+                                                    onChange={(e) => {
+                                                        const gewaehltesDatum = e.target.value;
+                                                        if (gewaehltesDatum && gewaehltesDatum > heuteStr) {
+                                                            setSchadensdatum(heuteStr);
+                                                        } else {
+                                                            setSchadensdatum(gewaehltesDatum);
+                                                        }
+                                                    }}
+                                                    className="w-full sm:max-w-xs bg-[#f8f9fc] border-2 border-gray-100 rounded-xl px-4 py-3.5 text-[15px] focus:border-red-500 focus:bg-white focus:ring-4 focus:ring-red-500/10 focus:outline-none transition-all font-medium cursor-pointer"
                                                 />
+
                                             </div>
                                             <div>
                                                 <label className="block text-xs font-extrabold text-[#0a1930] uppercase tracking-wider mb-2">Schadensbeschreibung</label>
@@ -666,13 +688,21 @@ const SchadenMelden = () => {
                                 Neue Schadensmeldung starten
                             </button>
                         </motion.div>
-                    )}
 
+                    )}
                 </div>
             </section>
+
+
             
+            {/* Schadensbeispiele & Makler-vs-Portal Vergleich */}
+            <ScrollReveal direction="up">
+                <VergleichMaklerDirekt />
+            </ScrollReveal>
+
             {/* Raster zur Alternativ-Navigation */}
             <FormularNav />
+
         </main>
     );
 };

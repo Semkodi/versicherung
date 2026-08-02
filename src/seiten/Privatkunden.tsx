@@ -1,22 +1,23 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { usePageMetadata } from '@/hooks/usePageMetadata';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { 
     ShieldCheck, 
     Home, 
     Car, 
     HeartPulse, 
     ArrowRight, 
-    HelpCircle, 
     Check,
-    ChevronDown,
     AlertTriangle,
     Info,
     CheckCircle2
 } from 'lucide-react';
+
 import { ScrollReveal, StructuredData, UnterseitenHero } from '@/komponenten/layout';
 import { BedarfsRechner } from '@/komponenten/rechner';
 import { KontaktBereich } from '@/komponenten/kontakt';
+import { FAQ } from '@/komponenten/home';
+
 
 // Importiere die neu generierten Bilder fuer die Karten
 import haftpflichtImg from '@/assets/bilder/haftpflicht_card.webp';
@@ -76,11 +77,6 @@ const SCHEMA_DATA = {
 };
 
 // Typdefinitionen
-type FAQItem = {
-    frage: string;
-    antwort: string;
-};
-
 type DetailliertesProdukt = {
     id: string;
     icon: React.ComponentType<{ className?: string }>;
@@ -94,7 +90,7 @@ type DetailliertesProdukt = {
 
 const Privatkunden = () => {
     usePageMetadata(METADATA);
-    const [offenesFAQ, setOffenesFAQ] = useState<number | null>(null);
+
 
     // Hochprofessionelle Produktdaten inklusive fachlich fundierten Info-Punkten
     const produkte: DetailliertesProdukt[] = [
@@ -208,28 +204,7 @@ const Privatkunden = () => {
         }
     ];
 
-    const faqs: FAQItem[] = [
-        {
-            frage: "Welche Versicherungen brauche ich als Privatperson wirklich?",
-            antwort: "Absolut unverzichtbar ist die Privathaftpflichtversicherung, da du laut Gesetz für alle verursachten Schäden unbegrenzt mit deinem gesamten Vermögen haftest. Ebenfalls essenziell ist eine Berufsunfähigkeitsversicherung (Einkommensschutz), um deine Arbeitskraft abzusichern. Alle weiteren Versicherungen hängen von deinen persönlichen Lebensumständen ab."
-        },
-        {
-            frage: "Warum sollte ich meine Versicherungen über einen Makler abschließen?",
-            antwort: "Als transparenter Versicherungsmakler bin ich nicht an eine bestimmte Gesellschaft gebunden, sondern vertrete ausschließlich deine Interessen. Ich habe Zugriff auf fast den gesamten deutschen Versicherungsmarkt und filtere die besten Tarife für dich heraus."
-        },
-        {
-            frage: "Wie läuft eine Bedarfsanalyse bei Sven Kegler ab?",
-            antwort: "Völlig stressfrei! Im ersten Schritt analysieren wir per Video-Call, Telefon oder persönlich deine aktuelle Lebenssituation und deine bestehenden Verträge. Wir decken Deckungslücken auf und sortieren unnötige Policen aus."
-        },
-        {
-            frage: "Kann ich meine bestehenden Versicherungen einfach optimieren?",
-            antwort: "Ja, absolut! Ältere Verträge sind oft teurer und bieten schlechtere Leistungen als moderne Tarife. Ich prüfe deine bestehenden Policen kostenfrei. Oft sparen wir bei gleicher Leistung mehrere hundert Euro pro Jahr."
-        }
-    ];
 
-    const toggleFAQ = (index: number) => {
-        setOffenesFAQ(offenesFAQ === index ? null : index);
-    };
 
     const listVariants = {
         hidden: { opacity: 0 },
@@ -278,7 +253,7 @@ const Privatkunden = () => {
                         <h2 className="text-3xl md:text-5xl font-extrabold text-[#0a1930] tracking-tight mb-6">
                             Das private Schutzschild: Was wirklich wichtig ist
                         </h2>
-                        <p className="text-[#4a5568] text-lg font-normal">
+                        <p className="text-[#2d3748] text-lg font-medium">
                             Bevor du dir die einzelnen Absicherungen im Detail anschaust, hilft dir unser 3-Säulen-Modell und unsere goldenen Regeln, um die richtige Reihenfolge und Struktur zu verstehen.
                         </p>
                     </div>
@@ -288,25 +263,26 @@ const Privatkunden = () => {
                         <div className="bg-[#f8f9fc] border border-gray-100 rounded-3xl p-8 hover:shadow-md transition-shadow">
                             <span className="text-[#1e5adb] font-extrabold text-2xl mb-4 block">01</span>
                             <h3 className="text-xl font-extrabold text-[#0a1930] mb-3">Existenz sichern</h3>
-                            <p className="text-xs text-[#4a5568] font-normal leading-relaxed">
+                            <p className="text-sm text-[#2d3748] font-medium leading-relaxed">
                                 Absolut unersetzbar. Hierzu gehören alle Gefahren, die dich im schlimmsten Fall finanziell ruinieren können. Eine Privathaftpflicht und die Absicherung deiner Arbeitskraft (Einkommensschutz) haben oberste Priorität.
                             </p>
                         </div>
                         <div className="bg-[#f8f9fc] border border-gray-100 rounded-3xl p-8 hover:shadow-md transition-shadow">
                             <span className="text-[#1e5adb] font-extrabold text-2xl mb-4 block">02</span>
                             <h3 className="text-xl font-extrabold text-[#0a1930] mb-3">Werte schützen</h3>
-                            <p className="text-xs text-[#4a5568] font-normal leading-relaxed">
+                            <p className="text-sm text-[#2d3748] font-medium leading-relaxed">
                                 Dein Hab und Gut absichern. Hier schützen wir Sachwerte wie dein Zuhause, deine Möbel oder dein Auto (Hausrat, Kfz-Kasko). Versichert wird nur das, was du nicht ohne Weiteres selbst ersetzen kannst.
                             </p>
                         </div>
                         <div className="bg-[#f8f9fc] border border-gray-100 rounded-3xl p-8 hover:shadow-md transition-shadow">
                             <span className="text-[#1e5adb] font-extrabold text-2xl mb-4 block">03</span>
                             <h3 className="text-xl font-extrabold text-[#0a1930] mb-3">Zukunft planen</h3>
-                            <p className="text-xs text-[#4a5568] font-normal leading-relaxed">
+                            <p className="text-sm text-[#2d3748] font-medium leading-relaxed">
                                 Vermögen aufbauen und Vorsorge treffen. Von der privaten Altersvorsorge über smarte Investments bis hin zu Krankenzusatzversicherungen, um im Alter die beste Versorgung zu genießen.
                             </p>
                         </div>
                     </div>
+
 
                     {/* Die 3 Goldenen Regeln der Absicherung */}
                     <div className="bg-[#0a1930] rounded-[2.5rem] p-8 md:p-12 text-white relative overflow-hidden shadow-xl">
@@ -532,180 +508,151 @@ const Privatkunden = () => {
                 <BedarfsRechner modus="privatkunden" />
             </ScrollReveal>
 
-            {/* ─── FAQ AKKORDEON SEKTION ─── */}
-            <section className="py-28 bg-white relative border-b border-[#e2e8f0]">
-                <div className="max-w-4xl mx-auto px-4">
-                    <div className="text-center mb-16">
-                        <div className="w-12 h-12 bg-[#e8effd] rounded-xl flex items-center justify-center mb-4 mx-auto border border-[#d1e0f9]">
-                            <HelpCircle className="w-6 h-6 text-[#1e5adb]" />
-                        </div>
-                        <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight mb-4 text-[#0a1930]">Häufige Fragen (FAQs)</h2>
-                        <p className="text-[#4a5568] font-normal">Alles, was du zur privaten Absicherung wissen musst.</p>
-                    </div>
+            {/* ─── BU RATGEBER VERGLEICHSTABELLE ─── */}
+            <section id="bu-ratgeber" className="py-24 bg-[#f8f9fc] border-b border-[#e2e8f0]">
 
-                    <div className="space-y-4">
-                        {faqs.map((faq, index) => {
-                            const istOffen = offenesFAQ === index;
-                            return (
-                                <ScrollReveal key={index} direction="up" delay={index * 0.05}>
-                                    <div className="bg-white border border-[#e2e8f0] rounded-2xl overflow-hidden hover:border-gray-300 transition-colors shadow-sm">
-                                        <button
-                                            onClick={() => toggleFAQ(index)}
-                                            className="w-full px-6 py-5 flex items-center justify-between gap-4 text-left font-bold text-[#0a1930] hover:text-[#1e5adb] transition-colors"
-                                            aria-expanded={istOffen}
-                                        >
-                                            <span className="text-sm md:text-base font-semibold">{faq.frage}</span>
-                                            <motion.div
-                                                animate={{ rotate: istOffen ? 180 : 0 }}
-                                                transition={{ duration: 0.3 }}
-                                                className="text-[#718096] flex-shrink-0"
-                                            >
-                                                <ChevronDown className="w-5 h-5" />
-                                            </motion.div>
-                                        </button>
-                                        <AnimatePresence initial={false}>
-                                            {istOffen && (
-                                                <motion.div
-                                                    initial={{ height: 0, opacity: 0 }}
-                                                    animate={{ height: "auto", opacity: 1 }}
-                                                    exit={{ height: 0, opacity: 0 }}
-                                                    transition={{ duration: 0.3 }}
-                                                >
-                                                    <div className="px-6 pb-6 text-xs md:text-sm text-[#4a5568] font-normal leading-relaxed border-t border-[#e2e8f0] pt-4 bg-[#f8f9fc]">
-                                                        {faq.antwort}
-                                                    </div>
-                                                </motion.div>
-                                            )}
-                                        </AnimatePresence>
-                                    </div>
-                                </ScrollReveal>
-                            );
-                        })}
-                    </div>
-                </div>
-            </section>
-
-            {/* ─── BU ARTIKEL ─── */}
-            <section id="bu-ratgeber" className="py-24 bg-hintergrund-alt border-b border-[#e2e8f0]">
-                <div className="max-w-4xl mx-auto px-6">
+                <div className="max-w-[1650px] mx-auto px-6 lg:px-12">
                     <ScrollReveal direction="up">
-                        <div className="text-center mb-14">
-                            <span className="text-[#1e5adb] font-extrabold text-xs uppercase tracking-widest block mb-3">Ratgeber & Wissen</span>
-                            <h2 className="text-3xl md:text-5xl font-extrabold text-[#0a1930] tracking-tight mb-4">
-                                Berufsunfähigkeitsversicherung – <br className="hidden md:block" />
-                                <span className="text-[#1e5adb]">alles, was du wissen musst</span>
+                        <div className="text-center max-w-4xl mx-auto mb-16">
+                            <span className="text-[#1e5adb] font-black text-xs sm:text-sm uppercase tracking-widest block mb-3">Ratgeber & Kompaktwissen</span>
+                            <h2 className="text-3xl sm:text-5xl md:text-6xl font-black text-[#0a1930] tracking-tight mb-5">
+                                Berufsunfähigkeitsversicherung – <span className="text-[#1e5adb]">alles auf einen Blick</span>
                             </h2>
-                            <p className="text-[#4a5568] text-lg font-normal max-w-2xl mx-auto">
-                                Die BU ist eine der wichtigsten Absicherungen überhaupt – und wird von vielen unterschätzt. Hier findest du alle Fakten kompakt erklärt.
+                            <p className="text-base sm:text-xl text-[#2d3748] font-medium max-w-3xl mx-auto leading-relaxed">
+                                Die BU ist eine der wichtigsten Absicherungen überhaupt. Hier findest du alle Fakten übersichtlich in unserer Ratgeber-Tabelle zusammengefasst.
                             </p>
                         </div>
                     </ScrollReveal>
 
-                    <div className="space-y-10">
-                        {/* Block 1 */}
-                        <ScrollReveal direction="up" delay={0.05}>
-                            <div className="bg-white rounded-3xl border border-gray-100 p-8 md:p-10 shadow-sm">
-                                <h3 className="text-2xl font-extrabold text-[#0a1930] mb-4">Was ist eine Berufsunfähigkeitsversicherung?</h3>
-                                <div className="space-y-4 text-[#4a5568] text-sm md:text-base font-normal leading-relaxed">
-                                    <p>Die Berufsunfähigkeitsversicherung (BU) sichert dein Einkommen ab, wenn du deinen Beruf aus gesundheitlichen Gründen dauerhaft oder für längere Zeit nicht mehr ausüben kannst.</p>
-                                    <p>Du erhältst im Leistungsfall eine monatliche BU-Rente, die vertraglich festgelegt ist. Entscheidend ist dabei nicht irgendein Beruf, sondern deine zuletzt ausgeübte Tätigkeit.</p>
-                                    <p>Berufsunfähigkeit liegt in der Regel vor, wenn du deinen Beruf voraussichtlich zu mindestens 50 % nicht mehr ausüben kannst – und das über einen Zeitraum von mindestens sechs Monaten.</p>
-                                </div>
-                            </div>
-                        </ScrollReveal>
+                    <ScrollReveal direction="up" delay={0.05}>
+                        <div className="overflow-x-auto shadow-sm rounded-3xl border border-gray-200 bg-white mb-12">
+                            <table className="w-full text-left border-collapse min-w-[850px]">
+                                <thead>
+                                    <tr className="border-b-2 border-gray-300 bg-white">
+                                        <th className="py-6 px-8 font-black text-[#0a1930] text-base md:text-lg uppercase tracking-wider w-1/3">
+                                            Themenbereich / Frage
+                                        </th>
+                                        <th className="py-6 px-8 font-black text-[#0a1930] text-base md:text-lg uppercase tracking-wider w-2/3 bg-gray-50/80">
+                                            Erklärung & Absicherungs-Fakten
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody className="divide-y divide-gray-200 bg-white">
+                                    
+                                    {/* Zeile 1: Was ist eine BU */}
+                                    <tr className="bg-white hover:bg-gray-50/80 transition-colors">
+                                        <td className="py-6 px-8 font-black text-[#0a1930] text-base md:text-lg align-top">
+                                            Was ist eine Berufsunfähigkeitsversicherung?
+                                        </td>
+                                        <td className="py-6 px-8 text-base md:text-lg text-[#2d3748] font-semibold leading-relaxed align-top bg-gray-50/30">
+                                            <p className="mb-3">
+                                                Die BU sichert dein monatliches Einkommen ab, wenn du deinen Beruf aus gesundheitlichen Gründen (Krankheit, Unfall oder körperlicher Verschleiß) dauerhaft oder für mindestens 6 Monate nicht mehr ausüben kannst.
+                                            </p>
+                                            <p className="text-sm md:text-base text-[#1e5adb] font-extrabold">
+                                                ✓ Maßgeblich ist deine zuletzt ausgeübte Tätigkeit – keine abstrakte Verweisung auf andere Berufe.
+                                            </p>
+                                        </td>
+                                    </tr>
 
-                        {/* Block 2 */}
-                        <ScrollReveal direction="up" delay={0.08}>
-                            <div className="bg-white rounded-3xl border border-gray-100 p-8 md:p-10 shadow-sm">
-                                <h3 className="text-2xl font-extrabold text-[#0a1930] mb-4">Warum die BU so wichtig ist</h3>
-                                <p className="text-[#4a5568] text-sm md:text-base font-normal leading-relaxed mb-5">
-                                    Viele Menschen unterschätzen das Risiko, berufsunfähig zu werden. Dabei sind die häufigsten Ursachen heute nicht mehr nur Unfälle, sondern vor allem:
-                                </p>
-                                <ul className="space-y-2 mb-5">
-                                    {["Psychische Erkrankungen (z. B. Burnout, Depression)", "Rücken- und Gelenkerkrankungen", "Chronische Erkrankungen", "Krebs und schwere körperliche Einschränkungen"].map((item, i) => (
-                                        <li key={i} className="flex items-start gap-3 text-sm text-[#4a5568]">
-                                            <div className="w-5 h-5 rounded-full bg-[#e8effd] flex items-center justify-center flex-shrink-0 mt-0.5">
-                                                <Check className="w-3 h-3 text-[#1e5adb] stroke-[3]" />
+                                    {/* Zeile 2: Warum so wichtig */}
+                                    <tr className="bg-[#f8f9fc] hover:bg-gray-50/80 transition-colors">
+                                        <td className="py-6 px-8 font-black text-[#0a1930] text-base md:text-lg align-top">
+                                            Warum ist die BU so essenziell?
+                                        </td>
+                                        <td className="py-6 px-8 text-base md:text-lg text-[#2d3748] font-semibold leading-relaxed align-top">
+                                            <p className="mb-4">
+                                                Jeder 4. Arbeitnehmer wird im Laufe seines Erwerbslebens berufsunfähig. Die häufigsten Ursachen sind psychische Erkrankungen (Burnout/Depression), Krebs oder Rückenprobleme – Unfälle machen nur ca. 10% aus.
+                                            </p>
+                                            <div className="grid sm:grid-cols-2 gap-2 text-sm font-bold text-[#0a1930]">
+                                                <span className="flex items-center gap-2">✓ Psychische Erkrankungen (34%)</span>
+                                                <span className="flex items-center gap-2">✓ Krebs & Tumore (20%)</span>
+                                                <span className="flex items-center gap-2">✓ Skelett & Gelenke (20%)</span>
+                                                <span className="flex items-center gap-2">✓ Unfälle & Sonstiges (26%)</span>
                                             </div>
-                                            {item}
-                                        </li>
-                                    ))}
-                                </ul>
-                                <p className="text-[#4a5568] text-sm md:text-base font-normal leading-relaxed">
-                                    Die gesetzliche Absicherung reicht in den meisten Fällen nicht aus. Die Erwerbsminderungsrente fällt oft deutlich geringer aus als das bisherige Einkommen und ist an strenge Voraussetzungen gebunden.
-                                </p>
-                            </div>
-                        </ScrollReveal>
+                                        </td>
+                                    </tr>
 
-                        {/* Block 3 – Für wen */}
-                        <ScrollReveal direction="up" delay={0.1}>
-                            <div className="bg-white rounded-3xl border border-gray-100 p-8 md:p-10 shadow-sm">
-                                <h3 className="text-2xl font-extrabold text-[#0a1930] mb-6">Für wen ist eine BU sinnvoll?</h3>
-                                <div className="grid sm:grid-cols-2 gap-5">
-                                    {[
-                                        { gruppe: "Angestellte & Arbeitnehmer", text: "Ohne BU entsteht schnell eine große Einkommenslücke." },
-                                        { gruppe: "Selbstständige", text: "Hier besteht oft keine oder nur geringe staatliche Absicherung." },
-                                        { gruppe: "Studierende, Referendare & Berufseinsteiger", text: "Der frühe Abschluss bringt besonders günstige Beiträge und bessere Gesundheitschancen." },
-                                        { gruppe: "Lehrer & Beamte", text: "Für Lehrkräfte ist zusätzlich die Frage der Dienstunfähigkeit entscheidend. Die staatliche Absicherung greift oft erst später oder nur eingeschränkt." },
-                                    ].map((item, i) => (
-                                        <div key={i} className="bg-[#f8f9fc] rounded-2xl p-5 border border-gray-100">
-                                            <h4 className="font-extrabold text-sm text-[#0a1930] mb-2">{item.gruppe}</h4>
-                                            <p className="text-xs text-[#4a5568] font-normal leading-relaxed">{item.text}</p>
-                                        </div>
-                                    ))}
-                                </div>
-                            </div>
-                        </ScrollReveal>
-
-                        {/* Block 4 – Kriterien */}
-                        <ScrollReveal direction="up" delay={0.1}>
-                            <div className="bg-white rounded-3xl border border-gray-100 p-8 md:p-10 shadow-sm">
-                                <h3 className="text-2xl font-extrabold text-[#0a1930] mb-6">Wichtige Kriterien einer guten BU-Versicherung</h3>
-                                <p className="text-[#4a5568] text-sm mb-6 font-normal">Beim Abschluss solltest du nicht nur auf den Preis achten. Wichtiger sind die Vertragsbedingungen:</p>
-                                <div className="space-y-4">
-                                    {[
-                                        { nr: "1", titel: "Verzicht auf abstrakte Verweisung", text: "Du darfst im Leistungsfall nicht auf einen anderen Beruf verwiesen werden." },
-                                        { nr: "2", titel: "Realistische BU-Rente", text: "Die Rente sollte etwa 60–80 % deines Nettoeinkommens absichern." },
-                                        { nr: "3", titel: "Leistung ab 50 % Berufsunfähigkeit", text: "Schon bei teilweiser Einschränkung greift die Leistung." },
-                                        { nr: "4", titel: "Nachversicherungsgarantie", text: "Erhöhung der BU-Rente ohne erneute Gesundheitsprüfung." },
-                                        { nr: "5", titel: "Stabile Gesundheitsprüfung", text: "Saubere und transparente Annahmerichtlinien sind entscheidend." },
-                                    ].map((item) => (
-                                        <div key={item.nr} className="flex gap-4 items-start">
-                                            <div className="w-8 h-8 rounded-full bg-[#0a1930] text-white text-xs font-black flex items-center justify-center flex-shrink-0 mt-0.5">{item.nr}</div>
-                                            <div>
-                                                <h4 className="font-extrabold text-sm text-[#0a1930] mb-1">{item.titel}</h4>
-                                                <p className="text-xs text-[#4a5568] font-normal leading-relaxed">{item.text}</p>
+                                    {/* Zeile 3: Für wen sinnvoll */}
+                                    <tr className="bg-white hover:bg-gray-50/80 transition-colors">
+                                        <td className="py-6 px-8 font-black text-[#0a1930] text-base md:text-lg align-top">
+                                            Für wen ist eine BU sinnvoll?
+                                        </td>
+                                        <td className="py-6 px-8 text-base md:text-lg text-[#2d3748] font-semibold leading-relaxed align-top bg-gray-50/30">
+                                            <div className="grid sm:grid-cols-2 gap-4 text-sm md:text-base">
+                                                <div className="p-3.5 rounded-xl bg-white border border-gray-200">
+                                                    <h4 className="font-black text-[#0a1930] mb-1">Angestellte & Berufseinsteiger</h4>
+                                                    <p className="text-xs md:text-sm text-[#4a5568] font-medium">Schützt vor sofortigem Einkommensverlust bei Krankheit.</p>
+                                                </div>
+                                                <div className="p-3.5 rounded-xl bg-white border border-gray-200">
+                                                    <h4 className="font-black text-[#0a1930] mb-1">Studierende & Referendare</h4>
+                                                    <p className="text-xs md:text-sm text-[#4a5568] font-medium">Früher Abschluss bringt günstige Beiträge & saubere Gesundheit.</p>
+                                                </div>
+                                                <div className="p-3.5 rounded-xl bg-white border border-gray-200">
+                                                    <h4 className="font-black text-[#0a1930] mb-1">Selbstständige</h4>
+                                                    <p className="text-xs md:text-sm text-[#4a5568] font-medium">Hier besteht meist keinerlei staatlicher Absicherungsnetz.</p>
+                                                </div>
+                                                <div className="p-3.5 rounded-xl bg-white border border-gray-200">
+                                                    <h4 className="font-black text-[#0a1930] mb-1">Beamte & Anwärter</h4>
+                                                    <p className="text-xs md:text-sm text-[#4a5568] font-medium">Zwingend echte DU-Klausel für Dienstunfähigkeit erforderlich.</p>
+                                                </div>
                                             </div>
-                                        </div>
-                                    ))}
-                                </div>
-                            </div>
-                        </ScrollReveal>
+                                        </td>
+                                    </tr>
 
-                        {/* Block 5 – Fazit + CTA */}
-                        <ScrollReveal direction="up" delay={0.1}>
-                            <div className="bg-[#0a1930] rounded-3xl p-8 md:p-10 text-white relative overflow-hidden shadow-xl">
-                                <div className="absolute inset-0 bg-[#1e5adb]/10 blur-[80px] pointer-events-none" />
-                                <div className="relative z-10">
-                                    <span className="text-[#1e5adb] font-extrabold text-xs uppercase tracking-widest block mb-3">Fazit</span>
-                                    <h3 className="text-2xl font-extrabold mb-4">Warum du die BU nicht aufschieben solltest</h3>
-                                    <p className="text-slate-300 text-sm leading-relaxed mb-4 font-normal">
-                                        Die Berufsunfähigkeitsversicherung ist eine der wichtigsten Absicherungen überhaupt, da sie dein Einkommen schützt – also deine finanzielle Grundlage. Ein früher Abschluss sorgt nicht nur für niedrigere Beiträge, sondern auch für bessere Annahmechancen.
-                                    </p>
-                                    <p className="text-slate-300 text-sm leading-relaxed mb-8 font-normal">
-                                        Besonders für Lehrer, Referendare und junge Akademiker kann das einen entscheidenden Unterschied machen. Wenn du wissen willst, wie du dich individuell und korrekt absichern kannst, lohnt sich eine persönliche Prüfung deiner Situation – insbesondere bei Vorerkrankungen oder dem Start in den Beamtenstatus.
-                                    </p>
-                                    <a
-                                        href="/termin-vereinbaren"
-                                        className="inline-flex items-center gap-2 px-7 py-3.5 bg-marke-primaer text-white font-bold rounded-xl hover:bg-marke-primaer-hover transition-all shadow-lg"
-                                    >
-                                        Persönliche BU-Prüfung anfragen
-                                        <ArrowRight className="w-4 h-4" />
-                                    </a>
-                                </div>
-                            </div>
-                        </ScrollReveal>
-                    </div>
+                                    {/* Zeile 4: Die 5 Top-Kriterien */}
+                                    <tr className="bg-[#f8f9fc] hover:bg-gray-50/80 transition-colors">
+                                        <td className="py-6 px-8 font-black text-[#0a1930] text-base md:text-lg align-top">
+                                            Die 5 wichtigsten Qualitäts-Kriterien
+                                        </td>
+                                        <td className="py-6 px-8 text-base md:text-lg text-[#2d3748] font-semibold leading-relaxed align-top">
+                                            <ul className="space-y-3 text-sm md:text-base">
+                                                <li className="flex items-start gap-2.5">
+                                                    <span className="w-6 h-6 rounded-full bg-[#1e5adb] text-white text-xs font-black flex items-center justify-center flex-shrink-0 mt-0.5">1</span>
+                                                    <span><strong>Verzicht auf abstrakte Verweisung:</strong> Der Versicherer darf dich im Schadenfall auf keinen anderen Beruf verweisen.</span>
+                                                </li>
+                                                <li className="flex items-start gap-2.5">
+                                                    <span className="w-6 h-6 rounded-full bg-[#1e5adb] text-white text-xs font-black flex items-center justify-center flex-shrink-0 mt-0.5">2</span>
+                                                    <span><strong>60 % bis 80 % Netto-Rente:</strong> Absicherungshöhe muss zum aktuellen Lebensstandard passen.</span>
+                                                </li>
+                                                <li className="flex items-start gap-2.5">
+                                                    <span className="w-6 h-6 rounded-full bg-[#1e5adb] text-white text-xs font-black flex items-center justify-center flex-shrink-0 mt-0.5">3</span>
+                                                    <span><strong>Leistung ab 50 % Einschränkung:</strong> Schon bei halber Erwerbsunfähigkeit zahlt die Rente in voller Höhe.</span>
+                                                </li>
+                                                <li className="flex items-start gap-2.5">
+                                                    <span className="w-6 h-6 rounded-full bg-[#1e5adb] text-white text-xs font-black flex items-center justify-center flex-shrink-0 mt-0.5">4</span>
+                                                    <span><strong>Nachversicherungsgarantie:</strong> Rente bei Hochzeit, Gehaltssprung oder Nachwuchs ohne neue Gesundheitsprüfung erhöhen.</span>
+                                                </li>
+                                                <li className="flex items-start gap-2.5">
+                                                    <span className="w-6 h-6 rounded-full bg-[#1e5adb] text-white text-xs font-black flex items-center justify-center flex-shrink-0 mt-0.5">5</span>
+                                                    <span><strong>Anonyme Risikovoranfrage:</strong> Vorprüfung der Gesundheit ohneHIS-Eintragungsrisiko.</span>
+                                                </li>
+                                            </ul>
+                                        </td>
+                                    </tr>
+
+                                    {/* Zeile 5: Empfehlung & Fazit */}
+                                    <tr className="bg-white hover:bg-gray-50/80 transition-colors">
+                                        <td className="py-6 px-8 font-black text-[#0a1930] text-base md:text-lg align-top">
+                                            Fazit & Empfehlung von Sven Kegler
+                                        </td>
+                                        <td className="py-6 px-8 text-base md:text-lg text-[#0a1930] font-bold leading-relaxed align-top bg-gray-50/30">
+                                            <p className="mb-4">
+                                                Je früher du dich absicherst, desto günstiger ist der Beitrag und desto sauberer ist die Gesundheitsprüfung. Wir prüfen deine Situation anonym und neutral am Markt.
+                                            </p>
+                                            <a
+                                                href="#kontakt"
+                                                className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#1e5adb] text-white font-extrabold text-sm md:text-base rounded-xl hover:bg-[#1b50c7] transition-all shadow-md"
+                                            >
+                                                Persönliche BU-Prüfung vereinbaren
+                                                <ArrowRight className="w-5 h-5" />
+                                            </a>
+                                        </td>
+                                    </tr>
+
+                                </tbody>
+                            </table>
+                        </div>
+                    </ScrollReveal>
                 </div>
             </section>
 
@@ -733,7 +680,12 @@ const Privatkunden = () => {
                 </div>
             </section>
 
+            <ScrollReveal direction="up">
+                <FAQ zielgruppe="privat" />
+            </ScrollReveal>
+
             <KontaktBereich />
+
         </main>
     );
 };

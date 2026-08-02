@@ -16,14 +16,16 @@ import {
 } from '@/komponenten/home';
 import { KontaktBereich } from '@/komponenten/kontakt';
 import { ScrollReveal, StructuredData, UnterseitenHero } from '@/komponenten/layout';
-import { BedarfsRechner } from '@/komponenten/rechner';
+import { BedarfsRechner, BeihilfeRechner } from '@/komponenten/rechner';
+
 
 // Importiere die neu generierten Bilder fuer die Beamtenkarten
 import duImg       from '@/assets/bilder/beamte_du.webp';
 import pkvImg      from '@/assets/bilder/beamte_pkv.webp';
 import beihilfeImg from '@/assets/bilder/beamte_beihilfe.webp';
 import refImg      from '@/assets/bilder/beamte_ref.webp';
-import beamteHeroImg from '@/assets/bilder/hero_beamte_anwaerter.webp';
+import beamteHeroImg from '@/assets/bilder/011.jpeg';
+
 
 const METADATA = {
     title: "Dienstunfähigkeitsversicherung & PKV für Beamte | Online-Beratung",
@@ -286,10 +288,16 @@ const Beamte = () => {
                 </div>
             </section>
 
+            {/* ─── INTERAKTIVER BEIHILFE- & RESTKOSTEN-RECHNER ─── */}
+            <ScrollReveal direction="up">
+                <BeihilfeRechner />
+            </ScrollReveal>
+
             {/* ─── INTERAKTIVER LÜCKEN-CHECK ─── */}
             <ScrollReveal direction="up">
                 <BedarfsRechner modus="beamte" />
             </ScrollReveal>
+
 
             {/* ─── DETALLIERTE PRODUKT-SEKTIONEN (Abwechselndes Apple-Style Layout) ─── */}
             <section className="bg-white">
@@ -408,8 +416,9 @@ const Beamte = () => {
          
 
             <ScrollReveal direction="up">
-                <FAQ />
+                <FAQ zielgruppe="beamte" />
             </ScrollReveal>
+
 
             <ScrollReveal direction="up">
                 <KontaktBereich hintergrund="hellblau" />

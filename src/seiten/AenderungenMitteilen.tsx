@@ -4,7 +4,8 @@ import { Check, ArrowRight } from 'lucide-react';
 import FormularNav from '@/komponenten/kontakt/FormularNav';
 import { UnterseitenHero } from '@/komponenten/layout';
 import { usePageMetadata } from '@/hooks/usePageMetadata';
-import kontaktHeroImg from '@/assets/bilder/premium_hero_sven.webp';
+import kontaktHeroImg from '@/assets/bilder/013.jpeg';
+
 
 const METADATA = {
     title: "Änderungen mitteilen | Sven Kegler Versicherungsmakler",

@@ -274,25 +274,26 @@ const Gewerbekunden = () => {
                         <div className="bg-[#f8f9fc] border border-gray-100 rounded-3xl p-8 hover:shadow-md transition-shadow">
                             <span className="text-[#1e5adb] font-extrabold text-2xl mb-4 block">01</span>
                             <h3 className="text-xl font-extrabold text-[#0a1930] mb-3">Haftungs-Schutz</h3>
-                            <p className="text-xs text-[#4a5568] font-normal leading-relaxed">
+                            <p className="text-sm text-[#2d3748] font-medium leading-relaxed">
                                 Existenzsicherung deines Betriebs. Schutz vor Schadensersatzansprüchen Dritter (Kunden, Lieferanten oder Besucher). Die Betriebshaftpflicht ist die absolute Pflichtversicherung für jedes florierende Unternehmen.
                             </p>
                         </div>
                         <div className="bg-[#f8f9fc] border border-gray-100 rounded-3xl p-8 hover:shadow-md transition-shadow">
                             <span className="text-[#1e5adb] font-extrabold text-2xl mb-4 block">02</span>
                             <h3 className="text-xl font-extrabold text-[#0a1930] mb-3">Substanz-Schutz</h3>
-                            <p className="text-xs text-[#4a5568] font-normal leading-relaxed">
+                            <p className="text-sm text-[#2d3748] font-medium leading-relaxed">
                                 Deine Sachwerte und IT absichern. Hier schützen wir dein Inventar, deine teuren Spezialgeräte, Server, Warenlager und Geschäftsräume gegen Feuer, Einbruchdiebstahl, Vandalismus und Leitungswasser.
                             </p>
                         </div>
                         <div className="bg-[#f8f9fc] border border-gray-100 rounded-3xl p-8 hover:shadow-md transition-shadow">
                             <span className="text-[#1e5adb] font-extrabold text-2xl mb-4 block">03</span>
                             <h3 className="text-xl font-extrabold text-[#0a1930] mb-3">Liquiditäts-Schutz</h3>
-                            <p className="text-xs text-[#4a5568] font-normal leading-relaxed">
+                            <p className="text-sm text-[#2d3748] font-medium leading-relaxed">
                                 Den Zahlungsfluss aufrechterhalten. Sichert dein Überleben bei Rechtsstreitigkeiten (Rechtsschutz) oder deckt entgangene Gewinne und laufende Kosten bei Stillstand nach einem Schaden (Betriebsunterbrechung).
                             </p>
                         </div>
                     </div>
+
 
                     {/* Die 3 Goldenen Regeln der gewerblichen Absicherung */}
                     <div className="bg-[#0a1930] rounded-[2.5rem] p-8 md:p-12 text-white relative overflow-hidden shadow-xl">

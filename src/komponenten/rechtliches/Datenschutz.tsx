@@ -18,7 +18,8 @@ const Datenschutz = () => {
 
                 <h1 className="text-4xl md:text-5xl font-extrabold mb-12 text-text-haupt">Datenschutzerklärung</h1>
 
-                <div className="bg-white rounded-3xl p-8 md:p-12 shadow-[0_8px_30px_rgba(0,0,0,0.04)] border border-gray-100 prose prose-lg max-w-none text-text-neben space-y-8">
+                <div className="bg-white rounded-3xl p-8 md:p-12 shadow-[0_8px_30px_rgba(0,0,0,0.04)] border border-gray-100 prose prose-lg max-w-none text-[#2d3748] font-medium space-y-8">
+
 
                     <section>
                         <h2 className="text-2xl font-bold text-text-haupt mb-4 border-b pb-2">1. Datenschutz auf einen Blick</h2>

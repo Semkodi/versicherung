@@ -8,8 +8,13 @@
 }
 
 .heldenbereich__portrait--sven {
-  object-position: 70% 15%;
-  transform: translate(-80px, -0px) scale(1.);
+  left: auto;
+  right: 0;
+  width: 50%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center -5%;
+  transform: none;
 }
 
 .heldenbereich__portrait--privat {
@@ -18,9 +23,16 @@
 }
 
 .heldenbereich__portrait--beamte {
-  object-position: 70% 15%;
-  transform: translate(-60px, -0px) scale(1.);
+  left: auto;
+  right: 0;
+  width: 50%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center -5%;
+  transform: none;
 }
+
+
 
 .heldenbereich__verlauf {
   position: absolute;
