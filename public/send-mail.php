@@ -68,16 +68,27 @@ $htmlText = "
         table, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
         img { -ms-interpolation-mode: bicubic; border: 0; outline: none; text-decoration: none; }
         a { text-decoration: none; }
-        [data-ogsb] .weisser-header {
+        [data-ogsb] .weisser-header,
+        [data-ogsb] .x_weisser-header {
             background-color: #ffffff !important;
             background-image: linear-gradient(#ffffff, #ffffff) !important;
             background: #ffffff !important;
         }
-        [data-ogsc] .inhaber-text {
+        [data-ogsc] .inhaber-text,
+        [data-ogsc] .x_inhaber-text,
+        [data-ogsc] .inhaber-text span,
+        [data-ogsc] .x_inhaber-text span,
+        [data-ogsc] .weisser-header div,
+        [data-ogsc] .x_weisser-header div,
+        [data-ogsc] .weisser-header span,
+        [data-ogsc] .x_weisser-header span {
             color: #020A39 !important;
+            -webkit-text-fill-color: #020A39 !important;
         }
-        [data-ogsc] .header-titel {
+        [data-ogsc] .header-titel,
+        [data-ogsc] .x_header-titel {
             color: #0a1930 !important;
+            -webkit-text-fill-color: #0a1930 !important;
         }
     </style>
 </head>
@@ -89,8 +100,12 @@ $htmlText = "
                 <a href='https://simply-switch.de' target='_blank' style='text-decoration: none; display: inline-block; border: 0; outline: none; background: transparent;'>
                     <img src='https://simply-switch.de/logo_simply.png' alt='Simply Switch' width='200' style='width: 200px; max-width: 200px; height: auto; display: block; margin: 0 auto 10px auto; border: 0; outline: none; background-color: transparent;' />
                 </a>
-                <div class='inhaber-text' style='font-size: 14px; font-weight: 700; color: #020A39 !important; margin: 0 0 8px 0; cursor: default;'>Sven Kegler • Dein unabhängiger Versicherungsmakler</div>
-                <h2 class='header-titel' style='margin: 0; font-size: 17px; font-weight: 700; color: #0a1930 !important;'>Neue Online-Meldung über die Website</h2>
+                <div class='inhaber-text' style='font-size: 14px; font-weight: 700; color: #020A39 !important; -webkit-text-fill-color: #020A39 !important; margin: 0 0 8px 0; cursor: default;'>
+                    <!--[if mso]><font color="#020A39"><![endif]-->
+                    <span style='color: #020A39 !important; -webkit-text-fill-color: #020A39 !important; font-weight: 700;'>Sven Kegler • Dein unabhängiger Versicherungsmakler</span>
+                    <!--[if mso]></font><![endif]-->
+                </div>
+                <h2 class='header-titel' style='margin: 0; font-size: 17px; font-weight: 700; color: #0a1930 !important; -webkit-text-fill-color: #0a1930 !important;'>Neue Online-Meldung über die Website</h2>
                 <div style='font-size: 12px; color: #64748b; margin-top: 4px;'>Eingegangen am {$zeitstempel} Uhr</div>
             </td>
         </tr>
@@ -202,13 +217,22 @@ if ($mailErfolg) {
                 table, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
                 img { -ms-interpolation-mode: bicubic; border: 0; outline: none; text-decoration: none; }
                 a { text-decoration: none; }
-                [data-ogsb] .weisser-header {
+                [data-ogsb] .weisser-header,
+                [data-ogsb] .x_weisser-header {
                     background-color: #ffffff !important;
                     background-image: linear-gradient(#ffffff, #ffffff) !important;
                     background: #ffffff !important;
                 }
-                [data-ogsc] .inhaber-text {
+                [data-ogsc] .inhaber-text,
+                [data-ogsc] .x_inhaber-text,
+                [data-ogsc] .inhaber-text span,
+                [data-ogsc] .x_inhaber-text span,
+                [data-ogsc] .weisser-header div,
+                [data-ogsc] .x_weisser-header div,
+                [data-ogsc] .weisser-header span,
+                [data-ogsc] .x_weisser-header span {
                     color: #020A39 !important;
+                    -webkit-text-fill-color: #020A39 !important;
                 }
             </style>
         </head>
@@ -220,7 +244,11 @@ if ($mailErfolg) {
                         <a href='https://simply-switch.de' target='_blank' style='text-decoration: none; display: inline-block; border: 0; outline: none; background: transparent;'>
                             <img src='https://simply-switch.de/logo_simply.png' alt='Simply Switch' width='200' style='width: 200px; max-width: 200px; height: auto; display: block; margin: 0 auto 10px auto; border: 0; outline: none; background-color: transparent;' />
                         </a>
-                        <div class='inhaber-text' style='font-size: 14px; color: #020A39 !important; font-weight: 700; letter-spacing: 0.2px; cursor: default;'>Sven Kegler • Dein unabhängiger Versicherungsmakler</div>
+                        <div class='inhaber-text' style='font-size: 14px; color: #020A39 !important; -webkit-text-fill-color: #020A39 !important; font-weight: 700; letter-spacing: 0.2px; cursor: default;'>
+                            <!--[if mso]><font color="#020A39"><![endif]-->
+                            <span style='color: #020A39 !important; -webkit-text-fill-color: #020A39 !important; font-weight: 700;'>Sven Kegler • Dein unabhängiger Versicherungsmakler</span>
+                            <!--[if mso]></font><![endif]-->
+                        </div>
                     </td>
                 </tr>
                 
