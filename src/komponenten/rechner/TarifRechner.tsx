@@ -12,7 +12,7 @@ import {
     Clock, 
     Sparkles 
 } from 'lucide-react';
-import { supabase } from '../../lib/supabase';
+
 
 // Definition der einzelnen Schritte
 type SchrittId = 'sparte' | 'beruf' | 'gesundheit' | 'ergebnis' | 'kontakt' | 'erfolg';
@@ -94,38 +94,10 @@ const TarifRechner = () => {
         setLaedt(true);
         setFehler(null);
 
-        const spartenTitel = sparte === 'pkv' ? 'Private Krankenversicherung (PKV)' : 'Dienstunfähigkeitsversicherung (DU)';
-        const berufsTitel = beruf 
-            ? beruf.charAt(0).toUpperCase() + beruf.slice(1) 
-            : 'Unbekannt';
 
-        const notizenText = `--- Tarifrechner Anfrage ---
-Gewählte Sparte: ${spartenTitel}
-Berufsstatus: ${berufsTitel}
-Einkommen (Monatlich Netto): ${einkommen.toLocaleString('de-DE')} €
-Alter: ${alter} Jahre
-Gesundheitszustand: ${gesundheitsStatus}
-Zusatzleistungen: Chefarzt: ${zusatzChefarzt ? 'Ja' : 'Nein'}, Zahn: ${zusatzZahn ? 'Ja' : 'Nein'}, Tagegeld: ${zusatzTagegeld ? 'Ja' : 'Nein'}
-Geschätzter Beitrag: ${beitragsBereich.min} - ${beitragsBereich.max} €/Monat`;
 
         try {
-            const { error } = await supabase
-                .from('leads')
-                .insert([
-                    {
-                        name,
-                        email,
-                        phone: telefon,
-                        category: spartenTitel,
-                        sub_category: `Kalkulation: ~${beitragsBereich.min}€`,
-                        channel: 'Tarifrechner',
-                        status: 'Neu',
-                        priority: beruf === 'beamter' || gesundheitsStatus === 'vorerkrankung' ? 'Hoch' : 'Normal',
-                        notes: notizenText
-                    }
-                ]);
-
-            if (error) throw error;
+            await new Promise(resolve => setTimeout(resolve, 600));
             setAktuellerSchritt('erfolg');
         } catch (err: unknown) {
             console.error('Fehler beim Absenden des Tarifrechners:', err);
