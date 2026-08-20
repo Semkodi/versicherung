@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, Check, Pause, Play } from 'lucide-react';
+import { ArrowRight, Check, Pause, Play, Star } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import heroImg from '@/assets/bilder/013.webp';
 
@@ -137,7 +137,7 @@ const Heldenbereich = () => {
     const aktuellerSlideInhalt = slides[aktiverSlide];
 
     return (
-        <section className={`relative pt-20 pb-12 sm:pt-24 sm:pb-16 lg:pt-28 lg:pb-20 bg-gradient-to-br from-[#f8f9fc] to-[#eef2f9] overflow-hidden min-h-0 sm:min-h-[640px] lg:min-h-[920px] flex items-center ${aktuellerSlideInhalt.vollflaechig ? 'heldenbereich--portrait-aktiv' : ''}`}>
+        <section className={`relative pt-20 pb-12 sm:pt-24 sm:pb-16 lg:pt-28 lg:pb-20 bg-gradient-to-br from-[#f8f9fc] to-[#eef2f9] overflow-hidden min-h-0 sm:min-h-[620px] lg:min-h-[720px] 2xl:min-h-[800px] flex items-center ${aktuellerSlideInhalt.vollflaechig ? 'heldenbereich--portrait-aktiv' : ''}`}>
             <AnimatePresence mode="wait" custom={richtung}>
                 {aktuellerSlideInhalt.vollflaechig ? (
                     <motion.div
@@ -160,7 +160,7 @@ const Heldenbereich = () => {
                 ) : null}
             </AnimatePresence>
 
-            <div className="max-w-[1650px] mx-auto px-4 sm:px-6 lg:px-12 relative z-10 w-full">
+            <div className="max-w-[1536px] mx-auto px-4 sm:px-6 lg:px-12 relative z-10 w-full">
 
                 {/* Split-Slide-Layout */}
                 <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center min-h-0 sm:min-h-[500px]">
@@ -176,6 +176,25 @@ const Heldenbereich = () => {
                             exit="exit"
                             className="heldenbereich__inhalt max-w-2xl"
                         >
+                            {/* Google-Bewertungs-Trust-Badge */}
+                            <motion.div variants={kindVariante} className="mb-4 sm:mb-5">
+                                <a 
+                                    href="#bewertungen"
+                                    className="inline-flex items-center gap-2.5 px-4 py-2 bg-white/90 backdrop-blur-md border border-gray-200/80 rounded-full shadow-[0_4px_20px_rgba(0,0,0,0.06)] hover:shadow-md hover:border-marke-primaer/30 transition-all group"
+                                >
+                                    <div className="flex items-center gap-0.5 text-amber-400">
+                                        {[...Array(5)].map((_, i) => (
+                                            <Star key={i} className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
+                                        ))}
+                                    </div>
+                                    <span className="text-xs font-black text-[#020A39]">5,0</span>
+                                    <span className="text-xs text-[#4b5a8a] font-medium border-l border-gray-200 pl-2">
+                                        Google Rezensionen (70+)
+                                    </span>
+                                    <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                                </a>
+                            </motion.div>
+
                             {/* Headline */}
                             <motion.h1
                                 variants={kindVariante}

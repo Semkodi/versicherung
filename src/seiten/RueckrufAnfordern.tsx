@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Check, ArrowRight } from 'lucide-react';
+import { Check, ArrowRight, Loader2 } from 'lucide-react';
 import FormularNav from '@/komponenten/kontakt/FormularNav';
 import { UnterseitenHero } from '@/komponenten/layout';
 import { usePageMetadata } from '@/hooks/usePageMetadata';
+import { sendeFormular } from '@/lib/mailService';
 import kontaktHeroImg from '@/assets/bilder/013.webp';
 
 
@@ -25,9 +26,11 @@ const RueckrufAnfordern = () => {
     const [datenschutzAkzeptiert, setDatenschutzAkzeptiert] = useState(false);
     const [hcaptchaChecked, setHcaptchaChecked] = useState(false);
     const [wurdeGesendet, setWurdeGesendet] = useState(false);
+    const [wirdGesendet, setWirdGesendet] = useState(false);
+    const [sendefehler, setSendefehler] = useState<string | null>(null);
     const [honeypot, setHoneypot] = useState("");
 
-    const absenden = (e: React.FormEvent) => {
+    const absenden = async (e: React.FormEvent) => {
         e.preventDefault();
         
         if (honeypot) {
@@ -38,20 +41,26 @@ const RueckrufAnfordern = () => {
 
         if (!vorname || !nachname || !email || !telefon || !datenschutzAkzeptiert || !hcaptchaChecked) return;
 
-        const betreff = encodeURIComponent(`📞 Neuer Rückrufwunsch - ${vorname} ${nachname}`);
-        const text = encodeURIComponent(
-            `Hallo Sven,\n\nich möchte einen Rückruf anfordern.\n\n` +
-            `📅 Bevorzugtes Datum für Rückruf: ${datum || 'Möglichst bald'}\n` +
-            `⏰ Bevorzugtes Zeitfenster: ${uhrzeit || 'Möglichst bald'}\n\n` +
-            `👤 Meine Kontaktdaten:\n` +
-            `- Name: ${vorname} ${nachname}\n` +
-            `- E-Mail: ${email}\n` +
-            `- Telefon: ${telefon}\n\n` +
-            `📝 Anmerkungen:\n${nachricht || 'Keine Angabe'}\n`
-        );
+        setWirdGesendet(true);
+        setSendefehler(null);
 
-        window.location.href = `mailto:kegler@simply-switch.de?subject=${betreff}&body=${text}`;
-        setWurdeGesendet(true);
+        const ergebnis = await sendeFormular({
+            kategorie: 'Rückrufanforderung',
+            betreff: `📞 Neuer Rückrufwunsch: ${vorname} ${nachname}`,
+            name: `${vorname} ${nachname}`,
+            email: email,
+            telefon: telefon,
+            nachricht: `Bevorzugtes Datum: ${datum || 'Möglichst bald'}\nBevorzugtes Zeitfenster: ${uhrzeit || 'Möglichst bald'}\n\nAnmerkungen:\n${nachricht || 'Keine Angabe'}`,
+            honeypot: honeypot
+        });
+
+        setWirdGesendet(false);
+
+        if (ergebnis.erfolg) {
+            setWurdeGesendet(true);
+        } else {
+            setSendefehler(ergebnis.fehler || 'Übertragung fehlgeschlagen. Bitte versuche es erneut.');
+        }
     };
 
     return (
@@ -234,18 +243,34 @@ const RueckrufAnfordern = () => {
                                         </div>
                                     </div>
 
+                                    {/* Fehlermeldung */}
+                                    {sendefehler && (
+                                        <div className="text-red-600 text-xs font-semibold bg-red-50 p-3 rounded-lg border border-red-200">
+                                            {sendefehler}
+                                        </div>
+                                    )}
+
                                     {/* Absenden Button */}
                                     <button
                                         type="submit"
-                                        disabled={!vorname || !nachname || !email || !telefon || !datenschutzAkzeptiert || !hcaptchaChecked}
+                                        disabled={!vorname || !nachname || !email || !telefon || !datenschutzAkzeptiert || !hcaptchaChecked || wirdGesendet}
                                         className={`px-8 py-3.5 rounded-md font-bold text-sm flex items-center justify-center gap-2 transition-all ${
-                                            vorname && nachname && email && telefon && datenschutzAkzeptiert && hcaptchaChecked
+                                            vorname && nachname && email && telefon && datenschutzAkzeptiert && hcaptchaChecked && !wirdGesendet
                                                 ? 'bg-[#0253ee] hover:bg-[#020a39] text-white hover:shadow-md cursor-pointer'
                                                 : 'bg-gray-200 text-gray-400 cursor-not-allowed'
                                         }`}
                                     >
-                                        <span>Rückrufwunsch absenden</span>
-                                        <ArrowRight className="w-4 h-4" />
+                                        {wirdGesendet ? (
+                                            <>
+                                                <Loader2 className="w-4 h-4 animate-spin" />
+                                                <span>Wird gesendet...</span>
+                                            </>
+                                        ) : (
+                                            <>
+                                                <span>Rückrufwunsch absenden</span>
+                                                <ArrowRight className="w-4 h-4" />
+                                            </>
+                                        )}
                                     </button>
                                 </form>
                             ) : (
@@ -253,21 +278,24 @@ const RueckrufAnfordern = () => {
                                 <motion.div
                                     initial={{ opacity: 0, scale: 0.98 }}
                                     animate={{ opacity: 1, scale: 1 }}
-                                    className="border border-gray-150 rounded-lg p-10 md:p-16 text-center flex flex-col items-center justify-center"
+                                    className="border border-gray-150 rounded-lg p-10 md:p-16 text-center flex flex-col items-center justify-center bg-white shadow-sm"
                                 >
                                     <div className="w-20 h-20 rounded-full bg-green-50 flex items-center justify-center mb-8 border border-green-100">
                                         <Check className="w-10 h-10 text-green-600 stroke-[3]" />
                                     </div>
-                                    <h3 className="font-extrabold text-3xl text-[#020A39] mb-4 tracking-tight">Rückrufwunsch vorbereitet!</h3>
+                                    <h3 className="font-extrabold text-3xl text-[#020A39] mb-4 tracking-tight">Rückrufwunsch erfolgreich gesendet!</h3>
                                     <p className="text-gray-600 text-base max-w-lg mb-8 leading-relaxed font-normal">
-                                        Hallo <span className="font-bold text-[#020A39]">{vorname}</span>, deine E-Mail mit deinem Rückrufwunsch wurde erzeugt und in deinem E-Mail-Programm geöffnet.
+                                        Hallo <span className="font-bold text-[#020A39]">{vorname}</span>, deine Rückrufbitte ist direkt bei Sven Kegler eingegangen. Wir rufen dich pünktlich zum gewünschten Zeitpunkt unter deiner Nummer <span className="font-bold text-[#020A39]">{telefon}</span> an.
                                     </p>
                                     <button
                                         type="button"
-                                        onClick={() => setWurdeGesendet(false)}
-                                        className="font-bold text-sm text-[#0253ee] hover:underline"
+                                        onClick={() => {
+                                            setWurdeGesendet(false);
+                                            setSendefehler(null);
+                                        }}
+                                        className="font-bold text-sm text-[#0253ee] hover:underline cursor-pointer"
                                     >
-                                        Erneut anfragen
+                                        Weiteren Rückruf vereinbaren
                                     </button>
                                 </motion.div>
                             )}

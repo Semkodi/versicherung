@@ -119,9 +119,9 @@ const BlogWissen = () => {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
                 <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
                     <div className="max-w-2xl">
-                        <div className="inline-flex items-center gap-2 bg-[#e8effd] text-[#1e5adb] px-4 py-1.5 rounded-full mb-4 font-semibold text-xs uppercase tracking-wide">
+                        <span className="text-[#1e5adb] font-extrabold text-xs sm:text-sm uppercase tracking-widest block mb-3">
                             Blog & Ratgeber
-                        </div>
+                        </span>
                         <h2 className="text-3xl md:text-[2.5rem] font-extrabold text-[#0a1930] leading-tight mb-4">
                             Wissen für deine Sicherheit
                         </h2>

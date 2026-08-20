@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 
 import { ScrollReveal, StructuredData, UnterseitenHero } from '@/komponenten/layout';
-import { BedarfsRechner } from '@/komponenten/rechner';
+import { BedarfsRechner, ErsparnisRechner } from '@/komponenten/rechner';
 import { KontaktBereich } from '@/komponenten/kontakt';
 import { FAQ } from '@/komponenten/home';
 
@@ -347,8 +347,8 @@ const Privatkunden = () => {
                                     {/* Text- & Info-Container */}
                                     <div className={`w-full ${istGerade ? 'lg:order-2' : 'lg:order-1'}`}>
                                         <ScrollReveal direction="up">
-                                            {/* Badge */}
-                                            <div className="inline-flex items-center gap-2 bg-[#e8effd] text-[#1e5adb] px-4 py-2 rounded-full mb-6 font-semibold text-xs border border-[#d1e0f9] uppercase tracking-wider">
+                                            {/* Badge / Subline */}
+                                            <div className="flex items-center gap-2 text-[#1e5adb] font-extrabold text-xs sm:text-sm uppercase tracking-widest mb-3">
                                                 <p.icon className="w-4 h-4" />
                                                 <span>{p.untertitel}</span>
                                             </div>
@@ -655,6 +655,11 @@ const Privatkunden = () => {
                     </ScrollReveal>
                 </div>
             </section>
+
+            {/* ─── INTERAKTIVER ERSPARNIS-RECHNER ─── */}
+            <ScrollReveal direction="up">
+                <ErsparnisRechner />
+            </ScrollReveal>
 
             {/* ─── DUNKELBLAUER CTA ─── */}
             <section className="py-24 bg-hintergrund-alt relative">

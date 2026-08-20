@@ -53,7 +53,7 @@ const UnterseitenHero = ({
 
             <div className="unterseiten-hero__verlauf" aria-hidden="true" />
 
-            <div className="max-w-[1650px] mx-auto px-4 sm:px-6 lg:px-12 relative z-10 w-full">
+            <div className="max-w-[1536px] mx-auto px-4 sm:px-6 lg:px-12 relative z-10 w-full">
                 <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center min-h-0 sm:min-h-[500px]">
                     <motion.div
                         initial={{ opacity: 0, x: -40 }}

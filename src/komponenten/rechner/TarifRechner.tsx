@@ -10,8 +10,9 @@ import {
     UserCheck, 
     Activity, 
     Clock, 
-    Sparkles 
+    Loader2
 } from 'lucide-react';
+import { sendeFormular } from '@/lib/mailService';
 
 
 // Definition der einzelnen Schritte
@@ -44,32 +45,24 @@ const TarifRechner = () => {
 
     // Beitragsberechnung (Dynamische Demo-Formel für Premium-Feeling)
     const berechneBeitrag = () => {
-        if (!sparte) return { min: 0, max: 0 };
-        
-        let basis = sparte === 'pkv' ? 180 : 45;
-        
-        // Berufs-Multiplikatoren
-        if (beruf === 'beamter') basis *= 0.65; // Beihilfetarif ist günstiger
-        else if (beruf === 'selbststaendig') basis *= 1.2;
-        else if (beruf === 'student') basis *= 0.4;
+        let basis = sparte === 'pkv' ? 240 : 55;
+        if (beruf === 'beamter') basis *= 0.65;
+        if (beruf === 'student') basis *= 0.55;
+        if (beruf === 'selbststaendig') basis *= 1.25;
 
-        // Alters-Multiplikator
-        const altersFaktor = 1 + (alter - 18) * 0.025;
-        let berechnet = basis * altersFaktor;
+        // Altersfaktor
+        const altersFaktor = 1 + (alter - 18) * 0.022;
+        let gesamt = basis * altersFaktor;
 
-        // Gesundheits-Multiplikator
-        if (gesundheitsStatus === 'perfekt') berechnet *= 0.9;
-        else if (gesundheitsStatus === 'vorerkrankung') berechnet *= 1.35;
+        // Bausteine
+        if (zusatzChefarzt) gesamt += 35;
+        if (zusatzZahn) gesamt += 28;
+        if (zusatzTagegeld) gesamt += 18;
 
-        // Zusatzleistungen
-        if (zusatzChefarzt) berechnet += sparte === 'pkv' ? 35 : 10;
-        if (zusatzZahn) berechnet += sparte === 'pkv' ? 25 : 5;
-        if (zusatzTagegeld) berechnet += sparte === 'pkv' ? 15 : 15;
+        const minBeitrag = Math.round(gesamt * 0.88);
+        const maxBeitrag = Math.round(gesamt * 1.15);
 
-        return {
-            min: Math.round(berechnet),
-            max: Math.round(berechnet * 1.25)
-        };
+        return { min: minBeitrag, max: maxBeitrag };
     };
 
     const beitragsBereich = berechneBeitrag();
@@ -83,7 +76,7 @@ const TarifRechner = () => {
         setAktuellerSchritt(ziel);
     };
 
-    // Daten an Supabase senden
+    // Daten per Mail-Service senden
     const handleSenden = async (e: React.FormEvent) => {
         e.preventDefault();
         if (!name || !email || !telefon) {
@@ -94,11 +87,22 @@ const TarifRechner = () => {
         setLaedt(true);
         setFehler(null);
 
-
-
         try {
-            await new Promise(resolve => setTimeout(resolve, 600));
-            setAktuellerSchritt('erfolg');
+            const sparteLabel = sparte === 'pkv' ? 'Private Krankenversicherung (PKV)' : 'Dienstunfähigkeit (DU)';
+            const ergebnis = await sendeFormular({
+                kategorie: `Tarif-Rechner (${sparteLabel})`,
+                betreff: `🎯 Neue Tarif-Berechnung: ${sparteLabel} - ${name}`,
+                name: name,
+                email: email,
+                telefon: telefon,
+                nachricht: `Gewählte Sparte: ${sparteLabel}\nBerufsstatus: ${beruf || 'Keine Angabe'}\nAlter: ${alter} Jahre\nEinkommen/Rentenwunsch: ca. ${einkommen} €\nGesundheitsstatus: ${gesundheitsStatus}\n\nGewählte Zusatzoptionen:\n- Chefarzt / 1-Bett: ${zusatzChefarzt ? 'Ja' : 'Nein'}\n- Zahn-Premium: ${zusatzZahn ? 'Ja' : 'Nein'}\n- Krankentagegeld: ${zusatzTagegeld ? 'Ja' : 'Nein'}\n\nBerechneter Beitragsbereich: ca. ${beitragsBereich.min} € - ${beitragsBereich.max} € / Monat`
+            });
+
+            if (ergebnis.erfolg) {
+                setAktuellerSchritt('erfolg');
+            } else {
+                setFehler(ergebnis.fehler || 'Verbindungsfehler. Bitte versuche es noch einmal.');
+            }
         } catch (err: unknown) {
             console.error('Fehler beim Absenden des Tarifrechners:', err);
             setFehler('Verbindungsfehler. Bitte versuche es noch einmal oder kontaktiere uns direkt.');
@@ -123,8 +127,8 @@ const TarifRechner = () => {
 
             <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
                 <div className="text-center mb-16">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs font-bold tracking-[0.2em] uppercase text-marke-highlight mb-4">
-                        <Sparkles className="w-3.5 h-3.5" /> Premium-Konfigurator
+                    <span className="text-marke-highlight font-extrabold text-xs sm:text-sm uppercase tracking-widest block mb-3">
+                        Premium-Konfigurator
                     </span>
                     <h2 className="text-4xl md:text-6xl font-black mb-6 leading-tight">
                         Tarif-Finder & <br className="sm:hidden" />
@@ -469,13 +473,17 @@ const TarifRechner = () => {
                                         <button 
                                             type="submit"
                                             disabled={laedt}
-                                            className="flex items-center gap-2 px-8 py-3 bg-marke-primaer text-white rounded-xl text-sm font-bold hover:bg-marke-primaer/80 transition-all disabled:opacity-30"
+                                            className="flex items-center gap-2 px-8 py-3 bg-marke-primaer text-white rounded-xl text-sm font-bold hover:bg-marke-primaer/80 transition-all disabled:opacity-30 cursor-pointer"
                                         >
                                             {laedt ? (
-                                                <>Wird gesendet...</>
+                                                <>
+                                                    <Loader2 className="w-4 h-4 animate-spin" />
+                                                    <span>Wird gesendet...</span>
+                                                </>
                                             ) : (
                                                 <>
-                                                    Berechnung anfordern <Send className="w-4 h-4" />
+                                                    <span>Berechnung anfordern</span>
+                                                    <Send className="w-4 h-4" />
                                                 </>
                                             )}
                                         </button>

@@ -30,9 +30,9 @@ const UeberMich = () => {
                     {/* LINKE SEITE: TEXTDIREKT IM VERLAUF UNMITTELBAR AUF DEM BILD */}
                     <div className="max-w-xl">
                         <ScrollReveal direction="right">
-                            <div className="inline-flex items-center gap-2 bg-[#1e5adb]/10 text-[#1e5adb] px-4 py-1.5 rounded-full mb-6 font-extrabold text-xs uppercase tracking-wide border border-[#1e5adb]/20 backdrop-blur-md">
+                            <span className="text-[#1e5adb] font-extrabold text-xs sm:text-sm uppercase tracking-widest block mb-3">
                                 Wer steht hinter simply switch?
-                            </div>
+                            </span>
 
                             <h2 className="text-3xl sm:text-4xl md:text-5xl font-black mb-6 text-[#0a1930] leading-tight">
                                 Über mich – Dein Partner für eine{' '}

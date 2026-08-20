@@ -3,11 +3,9 @@ import {
     XCircle, 
     CheckCircle2, 
     ShieldAlert, 
-    Sparkles, 
     ArrowRight,
     FileCheck,
-    UserCheck,
-    Lock
+    UserCheck
 } from 'lucide-react';
 
 import { ScrollReveal } from '@/komponenten/layout';
@@ -93,8 +91,8 @@ export const VergleichMaklerDirekt: React.FC = () => {
                 
                 {/* ─── TEIL 1: DIREKTVERGLEICH ALS GROSSE VERGLEICHSTABELLE ─── */}
                 <div className="text-center max-w-4xl mx-auto mb-16">
-                    <span className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-[#1e5adb]/10 text-[#1e5adb] text-xs sm:text-sm font-black uppercase tracking-wider mb-5 border border-[#1e5adb]/20">
-                        <Lock className="w-4 h-4" /> Transparent erklärt
+                    <span className="text-[#1e5adb] font-extrabold text-xs sm:text-sm uppercase tracking-widest block mb-3">
+                        Transparent erklärt
                     </span>
                     <h2 className="text-3xl sm:text-5xl md:text-6xl font-black text-[#0a1930] tracking-tight leading-tight mb-5">
                         Warum ein maklergeführter Service <span className="bg-gradient-to-r from-[#1e5adb] to-[#4f46e5] bg-clip-text text-transparent">besser schützt</span>
@@ -167,8 +165,8 @@ export const VergleichMaklerDirekt: React.FC = () => {
 
                 {/* ─── TEIL 2: ECHTE SCHADENSBEISPIELE AUS DER PRAXIS ─── */}
                 <div className="text-center max-w-4xl mx-auto mb-16">
-                    <span className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-emerald-500/10 text-emerald-700 text-xs sm:text-sm font-black uppercase tracking-wider mb-5 border border-emerald-500/20">
-                        <Sparkles className="w-4 h-4" /> Schadensfall-Praxis
+                    <span className="text-emerald-700 font-extrabold text-xs sm:text-sm uppercase tracking-widest block mb-3">
+                        Schadensfall-Praxis
                     </span>
                     <h2 className="text-3xl sm:text-5xl md:text-6xl font-black text-[#0a1930] tracking-tight mb-5">
                         Aus der Praxis: <span className="text-emerald-600">Reale Schadensbeispiele</span>

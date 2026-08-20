@@ -418,7 +418,7 @@ export const FAQ: React.FC<FAQProps> = ({ zielgruppe = 'alle', standardKategorie
                 {/* Untere Hilfekarte */}
                 <div className="mt-16 bg-gradient-to-r from-[#0a1930] to-[#1e5adb] rounded-3xl p-8 sm:p-10 text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
                     <div>
-                        <span className="text-xs uppercase font-extrabold tracking-widest text-[#1e5adb] bg-white px-3 py-1 rounded-full mb-3 inline-block">
+                        <span className="text-xs uppercase font-extrabold tracking-widest text-blue-200 block mb-2">
                             Noch Fragen offen?
                         </span>
                         <h3 className="text-2xl sm:text-3xl font-black">

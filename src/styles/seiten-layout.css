@@ -1,90 +1,102 @@
+/* ─── SEITEN-LAYOUT CSS: RESPONSIVE & ULTRAWIDE (3440px) OPTIMIERT ─── */
+
 .unterseiten-hero {
   position: relative;
   display: flex;
-  min-height: 850px;
+  min-height: 580px;
   align-items: center;
   overflow: hidden;
-  padding: 7.5rem 0 4.5rem;
+  padding: 6.5rem 0 3.5rem;
   border-bottom: 1px solid #e2e8f0;
   background: linear-gradient(135deg, #f8f9fc 0%, #eef2f9 100%);
 }
-
 
 .unterseiten-hero__hintergrundbild {
   position: absolute;
   inset: 0;
   width: 100%;
-  height: 110%;
+  height: 100%;
   object-fit: cover;
-  object-position: 68% center;
   transform-origin: center top;
 }
 
-.unterseiten-hero__bild--privat {
-  object-position: 70% center;
-  transform: translateX(120px) scale(1.12);
+/* ─── DESKTOP (ab 1024px) ─── */
+@media (min-width: 1024px) {
+  .unterseiten-hero {
+    min-height: 640px;
+    padding: 7rem 0 4rem;
+  }
+
+  .unterseiten-hero__hintergrundbild {
+    left: auto;
+    right: 0;
+    width: 52%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .unterseiten-hero__bild--privat {
+    object-position: center center;
+    transform: none;
+  }
+
+  .unterseiten-hero__bild--beamte,
+  .unterseiten-hero__bild--kontakt,
+  .unterseiten-hero__bild--ueber-uns {
+    object-position: center 10%;
+    transform: none;
+  }
+
+  .unterseiten-hero__bild--gewerbe {
+    object-position: center center;
+    transform: none;
+  }
+
+  .unterseiten-hero__verlauf {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    background: linear-gradient(90deg, #f8f9fc 0%, rgba(248, 249, 252, 0.98) 42%, rgba(248, 249, 252, 0.75) 54%, rgba(248, 249, 252, 0) 65%);
+    pointer-events: none;
+  }
 }
 
-.unterseiten-hero__bild--beamte {
-  left: auto;
-  right: 0;
-  width: 50%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center -5%;
-  transform: none;
-}
+/* ─── ULTRAWIDE & GROSSE MONITORE (ab 1800px / 2560px / 3440px) ─── */
+@media (min-width: 1800px) {
+  .unterseiten-hero__hintergrundbild {
+    left: auto;
+    right: max(0px, calc(50% - 768px));
+    width: 50%;
+    max-width: 768px;
+    height: 100%;
+    object-fit: cover;
+  }
 
-
-.unterseiten-hero__bild--gewerbe {
-  object-position: 72% center;
-  transform: translateX(130px) scale(1.14);
-}
-
-.unterseiten-hero__bild--kontakt,
-.unterseiten-hero__bild--ueber-uns {
-  left: auto;
-  right: 0;
-  width: 50%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center -5%;
-  transform: none;
-}
-
-
-
-.unterseiten-hero__verlauf {
-  position: absolute;
-  z-index: 1;
-  inset: 0;
-  background: linear-gradient(90deg, #f8f9fc 0%, rgb(248 249 252 / 96%) 38%, rgb(248 249 252 / 68%) 50%, rgb(248 249 252 / 0%) 60%);
-  pointer-events: none;
+  .unterseiten-hero__verlauf {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(90deg, #f8f9fc 0%, rgba(248, 249, 252, 1) 45%, rgba(248, 249, 252, 0.85) 52%, rgba(248, 249, 252, 0) 62%);
+    pointer-events: none;
+  }
 }
 
 .unterseiten-hero__label {
-  display: inline-flex;
-  align-items: center;
-  margin-bottom: 1.5rem;
-  border: 1px solid #d1e0f9;
-  border-radius: 9999px;
-  background: #e8effd;
-  padding: 0.5rem 1rem;
-  color: #0253ee;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
+  display: inline-block;
+  margin-bottom: 1rem;
+  color: #1e5adb;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
   line-height: 1rem;
   text-transform: uppercase;
-  box-shadow: 0 1px 2px rgb(15 23 42 / 8%);
 }
 
 .unterseiten-hero--rot .unterseiten-hero__label {
-  border-color: #fee2e2;
-  background: #fef2f2;
   color: #ef4444;
 }
 
+/* ─── MOBILE & TABLET (bis 1023px) ─── */
 @media (max-width: 1023px) {
   .unterseiten-hero {
     min-height: auto;

@@ -16,8 +16,10 @@ import {
     Activity, 
     Key,
     Info,
-    X
+    X,
+    Loader2
 } from 'lucide-react';
+import { sendeFormular } from '@/lib/mailService';
 
 interface FrageSchritt {
     id: number;
@@ -34,6 +36,8 @@ const BedarfsRadar = () => {
     const [schritt, setSchritt] = useState(1);
     const [antworten, setAntworten] = useState<Record<number, string>>({});
     const [angebotGesendet, setAngebotGesendet] = useState(false);
+    const [wirdGesendet, setWirdGesendet] = useState(false);
+    const [sendefehler, setSendefehler] = useState<string | null>(null);
     const [kontaktInfo, setKontaktInfo] = useState("");
     const [honeypot, setHoneypot] = useState("");
 
@@ -221,7 +225,7 @@ const BedarfsRadar = () => {
         return { essentiell, empfehlenswert, optional };
     };
 
-    const anfrageSenden = (e: React.FormEvent) => {
+    const angebotAnfordern = async (e: React.FormEvent) => {
         e.preventDefault();
         
         if (honeypot) {
@@ -232,22 +236,30 @@ const BedarfsRadar = () => {
 
         if (!kontaktInfo) return;
 
-        const betreff = encodeURIComponent("Anfrage Bedarfs-Radar Auswertung - Sven Kegler");
+        setWirdGesendet(true);
+        setSendefehler(null);
+
         const bedarf = berechneBedarf();
         const essentiellListe = bedarf.essentiell.map(i => `- ${i.titel}`).join("\n");
         const empfehlenswertListe = bedarf.empfehlenswert.map(i => `- ${i.titel}`).join("\n");
         
-        const text = encodeURIComponent(
-            `Hallo Sven,\n\nich habe mein persönliches Bedarfs-Radar ausgefüllt und möchte gerne die kostenfreien Vergleiche anfordern.\n\n` +
-            `📊 Bedarfs-Radar Ergebnis:\n` +
-            `[Essentiell]\n${essentiellListe || 'Kein akuter Bedarf'}\n\n` +
-            `[Empfehlenswert]\n${empfehlenswertListe || 'Kein akuter Bedarf'}\n\n` +
-            `👤 Kontaktdaten:\n- Telefon/E-Mail: ${kontaktInfo}\n\n` +
-            `Bitte erstelle mir hierzu ein unverbindliches Angebot.\n\nFreundliche Grüße`
-        );
+        const ergebnis = await sendeFormular({
+            kategorie: 'Bedarfs-Radar Auswertung',
+            betreff: `📊 Neue Bedarfs-Radar Auswertung: ${kontaktInfo}`,
+            name: `Interessent (${kontaktInfo})`,
+            email: kontaktInfo.includes('@') ? kontaktInfo : 'keine-direkte-email@simply-switch.de',
+            telefon: !kontaktInfo.includes('@') ? kontaktInfo : undefined,
+            nachricht: `Bedarfs-Radar Ergebnis:\n\n[Essentiell]\n${essentiellListe || 'Kein akuter Bedarf'}\n\n[Empfehlenswert]\n${empfehlenswertListe || 'Kein akuter Bedarf'}\n\nKontaktangabe des Kunden: ${kontaktInfo}`,
+            honeypot: honeypot
+        });
 
-        window.location.href = `mailto:kegler@simply-switch.de?subject=${betreff}&body=${text}`;
-        setAngebotGesendet(true);
+        setWirdGesendet(false);
+
+        if (ergebnis.erfolg) {
+            setAngebotGesendet(true);
+        } else {
+            setSendefehler(ergebnis.fehler || 'Übertragung fehlgeschlagen. Bitte versuche es erneut.');
+        }
     };
 
     const aktuellesFragenobjekt = fragen.find(f => f.id === schritt);
@@ -431,7 +443,7 @@ const BedarfsRadar = () => {
 
                                         {/* Kontakt-Abschnitt - Clean Glassmorphism-Bordered Banner */}
                                         <form 
-                                            onSubmit={anfrageSenden}
+                                            onSubmit={angebotAnfordern}
                                             className="bg-[#0a1930] border border-blue-950 rounded-[2.5rem] p-10 flex flex-col lg:flex-row items-center justify-between gap-8 mt-16 shadow-[0_20px_50px_rgba(10,25,48,0.15)] relative overflow-hidden"
                                         >
                                             {/* Honeypot Spam-Schutz */}
@@ -454,7 +466,7 @@ const BedarfsRadar = () => {
                                                     <span>Kostenfreien Vergleich & Angebot sichern</span>
                                                 </h4>
                                                 <p className="text-sm text-blue-200 leading-relaxed font-medium">
-                                                    Wir filtern transparent die stärksten Tarife am Markt für deinen Bedarf heraus. Durch das Absenden öffnet sich dein E-Mail-Programm mit allen Details.
+                                                    Wir filtern transparent die stärksten Tarife am Markt für deinen Bedarf heraus. Deine Anfrage wird direkt digital an Sven Kegler übertragen.
                                                 </p>
                                             </div>
                                             <div className="flex flex-col sm:flex-row gap-4 w-full lg:w-auto flex-grow max-w-lg justify-end relative z-10">
@@ -473,30 +485,45 @@ const BedarfsRadar = () => {
                                                 </div>
                                                 <button
                                                     type="submit"
+                                                    disabled={wirdGesendet}
                                                     className={`py-4 px-8 rounded-2xl font-extrabold text-base flex items-center justify-center gap-2 transition-all duration-300 ${
-                                                        kontaktInfo 
+                                                        kontaktInfo && !wirdGesendet
                                                             ? 'bg-marke-primaer hover:bg-marke-primaer-hover text-white shadow-[0_4px_20px_rgba(10,25,48,0.3)] hover:-translate-y-0.5 active:scale-95 cursor-pointer'
                                                             : 'bg-marke-primaer text-white/80 opacity-60 hover:opacity-75 cursor-pointer'
                                                     }`}
                                                 >
-                                                    <span>Angebot anfordern</span>
-                                                    <ArrowRight className="w-5 h-5" />
+                                                    {wirdGesendet ? (
+                                                        <>
+                                                            <Loader2 className="w-5 h-5 animate-spin" />
+                                                            <span>Wird gesendet...</span>
+                                                        </>
+                                                    ) : (
+                                                        <>
+                                                            <span>Angebot anfordern</span>
+                                                            <ArrowRight className="w-5 h-5" />
+                                                        </>
+                                                    )}
                                                 </button>
                                             </div>
                                         </form>
+                                        {sendefehler && (
+                                            <div className="mt-4 text-red-300 text-xs font-semibold bg-red-950/60 p-3 rounded-xl border border-red-500/30 text-center relative z-10">
+                                                {sendefehler}
+                                            </div>
+                                        )}
                                     </>
                                 ) : (
-                                    // Erfolgs-Bildschirm - E-Mail mailto formatierte Bestätigung
+                                    // Erfolgs-Bildschirm - Direkte Bestätigung
                                     <div className="flex flex-col items-center justify-center py-16 text-center">
                                         <div className="w-16 h-16 rounded-full bg-[#10b981]/10 flex items-center justify-center mb-6 shadow-md border border-[#10b981]/20">
                                             <Check className="w-8 h-8 text-[#10b981] stroke-[3]" />
                                         </div>
-                                        <h3 className="font-extrabold text-2xl text-[#0a1930] mb-3 tracking-tight">Anfrage per E-Mail vorbereitet!</h3>
+                                        <h3 className="font-extrabold text-2xl text-[#0a1930] mb-3 tracking-tight">Anfrage erfolgreich übermittelt!</h3>
                                         <p className="text-[#4a5568] text-sm max-w-sm mb-6 leading-relaxed font-normal">
-                                            Vielen Dank! Deine E-Mail-Anfrage wurde erfolgreich generiert und in deinem E-Mail-Programm an <span className="font-bold text-[#0a1930]">kegler@simply-switch.de</span> geöffnet.
+                                            Vielen Dank! Deine Bedarfsanalyse wurde sicher direkt an Sven Kegler übermittelt.
                                         </p>
                                         <div className="bg-[#f8f9fc] border border-gray-100 rounded-2xl p-5 max-w-md text-xs text-[#718096] leading-relaxed shadow-sm font-normal">
-                                            Sollte sich dein Mail-Programm nicht automatisch geöffnet haben, sende uns deine Anfrage einfach direkt mit deinen Bedarfsdaten per Mail. Sven Kegler meldet sich innerhalb der nächsten 24 Stunden persönlich bei dir!
+                                            Sven Kegler wertet deine Angaben aus und erstellt dir den passenden Tarifvergleich. Wir melden uns innerhalb von 24 Stunden persönlich bei dir!
                                         </div>
                                         <button 
                                             type="button"

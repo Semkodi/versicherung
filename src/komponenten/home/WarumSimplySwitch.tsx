@@ -53,9 +53,9 @@ const WarumSimplySwitch = () => {
                         transition={{ duration: 0.8 }}
                         className="max-w-xl"
                     >
-                        <div className="inline-flex items-center gap-2 bg-[#1e5adb]/10 text-[#1e5adb] px-4 py-1.5 rounded-full mb-6 font-extrabold text-xs uppercase tracking-wide border border-[#1e5adb]/20 backdrop-blur-md">
+                        <span className="text-[#1e5adb] font-extrabold text-xs sm:text-sm uppercase tracking-widest block mb-3">
                             Deine Sicherheit
-                        </div>
+                        </span>
                         
                         <h2 className="text-3xl sm:text-4xl md:text-5xl font-black mb-6 text-[#0a1930] leading-tight">
                             Warum Sven Kegler und simply switch?

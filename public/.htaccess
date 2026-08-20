@@ -1,3 +1,6 @@
+# ─── DIRECTORY INDEX (index.html hat Vorrang vor WordPress index.php) ───
+DirectoryIndex index.html index.php
+
 # ─── SPA ROUTING (REACT ROUTER) ───
 <IfModule mod_rewrite.c>
   RewriteEngine On

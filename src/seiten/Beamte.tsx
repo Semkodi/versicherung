@@ -345,8 +345,8 @@ const Beamte = () => {
                                     {/* Text- & Info-Container */}
                                     <div className={`w-full ${istGerade ? 'lg:order-2' : 'lg:order-1'} ${p.video ? 'lg:col-span-2' : ''}`}>
                                         <ScrollReveal direction="up">
-                                            {/* Badge */}
-                                            <div className="inline-flex items-center gap-2 bg-[#e8effd] text-[#1e5adb] px-4 py-2 rounded-full mb-6 font-semibold text-xs border border-[#d1e0f9] uppercase tracking-wider">
+                                            {/* Badge / Subline */}
+                                            <div className="flex items-center gap-2 text-[#1e5adb] font-extrabold text-xs sm:text-sm uppercase tracking-widest mb-3">
                                                 <p.icon className="w-4 h-4" />
                                                 <span>{p.untertitel}</span>
                                             </div>

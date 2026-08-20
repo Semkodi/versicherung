@@ -8,7 +8,6 @@ import {
     Check, 
     ArrowRight, 
     Sparkles, 
-    Calculator,
     Users,
     MapPin,
     HelpCircle
@@ -65,8 +64,7 @@ export const BeihilfeRechner: React.FC = () => {
             <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
                 {/* Header Sektion */}
                 <div className="text-center max-w-3xl mx-auto mb-12">
-                    <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#1e5adb]/10 text-[#1e5adb] text-xs md:text-sm font-extrabold uppercase tracking-wider mb-4 border border-[#1e5adb]/20">
-                        <Calculator className="w-4 h-4" />
+                    <span className="text-[#1e5adb] font-extrabold text-xs sm:text-sm uppercase tracking-widest block mb-3">
                         Interaktiver Beihilfe- & Restkosten-Rechner
                     </span>
                     <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#0a1930] tracking-tight leading-tight mb-4">

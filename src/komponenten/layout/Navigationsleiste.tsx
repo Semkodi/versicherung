@@ -239,7 +239,7 @@ const Navigationsleiste = () => {
 
                 {/* Hauptnavigation - kompakt gehalten */}
                 <div className={`transition-all duration-200 ${istGescrollt ? 'py-1.5 sm:py-2 lg:py-2.5' : 'py-2 sm:py-2.5 lg:py-3'}`}>
-                    <div className="w-full max-w-[1650px] mx-auto px-4 sm:px-6 lg:px-10 flex items-center justify-between">
+                    <div className="w-full max-w-[1536px] mx-auto px-4 sm:px-6 lg:px-10 flex items-center justify-between">
                         {/* Logo */}
                         <Link
                             to="/"

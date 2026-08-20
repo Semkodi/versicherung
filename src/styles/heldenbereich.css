@@ -1,3 +1,5 @@
+/* ─── HELDENBEREICH CSS: RESPONSIVE & ULTRAWIDE (21:9 / 3440px / 4K) OPTIMIERT ─── */
+
 .heldenbereich__portrait {
   position: absolute;
   inset: 0;
@@ -7,53 +9,85 @@
   transform-origin: center top;
 }
 
+/* ─── DESKTOP (ab 1024px) ─── */
 @media (min-width: 1024px) {
-  .heldenbereich__portrait--sven {
+  .heldenbereich__portrait {
     left: auto;
     right: 0;
-    width: 50%;
+    width: 52%;
     height: 100%;
     object-fit: cover;
-    object-position: center -5%;
-    transform: none;
+  }
+
+  .heldenbereich__portrait--sven {
+    object-position: center 10%;
   }
 
   .heldenbereich__portrait--privat {
-    object-position: 70% 80%;
-    transform: translate(-60px, -0px) scale(1.);
+    object-position: center center;
+    transform: none;
   }
 
   .heldenbereich__portrait--beamte {
-    left: auto;
-    right: 0;
-    width: 50%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center -5%;
-    transform: none;
+    object-position: center 10%;
   }
 
   .heldenbereich__verlauf {
     position: absolute;
     inset: 0;
     z-index: 1;
-    background: linear-gradient(90deg, #f8f9fc 0%, rgb(248 249 252 / 96%) 38%, rgb(248 249 252 / 68%) 50%, rgb(248 249 252 / 0%) 60%);
+    background: linear-gradient(90deg, #f8f9fc 0%, rgba(248, 249, 252, 0.98) 42%, rgba(248, 249, 252, 0.75) 54%, rgba(248, 249, 252, 0) 65%);
     pointer-events: none;
   }
 
+  /* Keine festen Höhen, damit Typografie auf allen Auflösungen perfekt fließt */
   .heldenbereich__titel {
-    height: 310px;
+    min-height: auto;
   }
 
   .heldenbereich__beschreibung {
-    height: 145px;
+    min-height: auto;
   }
 
   .heldenbereich__checkliste {
-    height: 130px;
+    min-height: auto;
   }
 }
 
+/* ─── ULTRAWIDE & GROSSE MONITORE (ab 1800px / 2560px / 3440px) ─── */
+@media (min-width: 1800px) {
+  .heldenbereich__portrait {
+    /* Bindet das Bild harmonisch an die rechte Hälfte des zentrierten 1536px-Containers */
+    left: auto;
+    right: max(0px, calc(50% - 768px));
+    width: 50%;
+    max-width: 768px;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .heldenbereich__portrait--sven {
+    object-position: center 5%;
+  }
+
+  .heldenbereich__portrait--privat {
+    object-position: center center;
+  }
+
+  .heldenbereich__portrait--beamte {
+    object-position: center 5%;
+  }
+
+  .heldenbereich__verlauf {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(90deg, #f8f9fc 0%, rgba(248, 249, 252, 1) 45%, rgba(248, 249, 252, 0.85) 52%, rgba(248, 249, 252, 0) 62%);
+    pointer-events: none;
+  }
+}
+
+/* ─── MOBILE & TABLET (bis 1023px) ─── */
 @media (max-width: 1023px) {
   .heldenbereich__portrait {
     opacity: 0.9;
@@ -75,7 +109,7 @@
     inset: 0;
     z-index: 1;
     background: linear-gradient(90deg, rgba(248, 249, 252, 0.95) 0%, rgba(248, 249, 252, 0.70) 55%, rgba(248, 249, 252, 0.05) 100%),
-                linear-gradient(180deg, rgba(248, 249, 252, 0.05) 0%, rgba(248, 249, 252, 0.75) 100%);
+      linear-gradient(180deg, rgba(248, 249, 252, 0.05) 0%, rgba(248, 249, 252, 0.75) 100%);
     pointer-events: none;
   }
 }
