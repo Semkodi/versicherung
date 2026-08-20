@@ -74,7 +74,7 @@ $htmlText = "
             background: #ffffff !important;
         }
         [data-ogsc] .inhaber-text {
-            color: #1e5adb !important;
+            color: #020A39 !important;
         }
         [data-ogsc] .header-titel {
             color: #0a1930 !important;
@@ -89,7 +89,7 @@ $htmlText = "
                 <a href='https://simply-switch.de' target='_blank' style='text-decoration: none; display: inline-block; border: 0; outline: none; background: transparent;'>
                     <img src='https://simply-switch.de/logo_simply.png' alt='Simply Switch' width='200' style='width: 200px; max-width: 200px; height: auto; display: block; margin: 0 auto 10px auto; border: 0; outline: none; background-color: transparent;' />
                 </a>
-                <div class='inhaber-text' style='font-size: 14px; font-weight: 600; color: #1e5adb !important; margin: 0 0 8px 0; cursor: default;'>Sven Kegler • Dein unabhängiger Versicherungsmakler</div>
+                <div class='inhaber-text' style='font-size: 14px; font-weight: 700; color: #020A39 !important; margin: 0 0 8px 0; cursor: default;'>Sven Kegler • Dein unabhängiger Versicherungsmakler</div>
                 <h2 class='header-titel' style='margin: 0; font-size: 17px; font-weight: 700; color: #0a1930 !important;'>Neue Online-Meldung über die Website</h2>
                 <div style='font-size: 12px; color: #64748b; margin-top: 4px;'>Eingegangen am {$zeitstempel} Uhr</div>
             </td>
@@ -208,7 +208,7 @@ if ($mailErfolg) {
                     background: #ffffff !important;
                 }
                 [data-ogsc] .inhaber-text {
-                    color: #1e5adb !important;
+                    color: #020A39 !important;
                 }
             </style>
         </head>
@@ -220,7 +220,7 @@ if ($mailErfolg) {
                         <a href='https://simply-switch.de' target='_blank' style='text-decoration: none; display: inline-block; border: 0; outline: none; background: transparent;'>
                             <img src='https://simply-switch.de/logo_simply.png' alt='Simply Switch' width='200' style='width: 200px; max-width: 200px; height: auto; display: block; margin: 0 auto 10px auto; border: 0; outline: none; background-color: transparent;' />
                         </a>
-                        <div class='inhaber-text' style='font-size: 14px; color: #1e5adb !important; font-weight: 600; letter-spacing: 0.2px; cursor: default;'>Sven Kegler • Dein unabhängiger Versicherungsmakler</div>
+                        <div class='inhaber-text' style='font-size: 14px; color: #020A39 !important; font-weight: 700; letter-spacing: 0.2px; cursor: default;'>Sven Kegler • Dein unabhängiger Versicherungsmakler</div>
                     </td>
                 </tr>
                 
