@@ -56,51 +56,31 @@ if (empty($name) || (empty($email) && empty($telefon))) {
 // 3. E-Mail-Inhalt (HTML & Klartext) formatieren
 $htmlText = "
 <!DOCTYPE html>
-<html lang='de' xmlns:v='urn:schemas-microsoft-com:vml' xmlns:o='urn:schemas-microsoft-com:office:office'>
+<html lang='de'>
 <head>
     <meta charset='UTF-8'>
     <meta name='viewport' content='width=device-width, initial-scale=1.0'>
-    <meta name='color-scheme' content='light dark'>
-    <meta name='supported-color-schemes' content='light dark'>
+    <meta name='color-scheme' content='light'>
+    <meta name='supported-color-schemes' content='light'>
     <title>Neue Online-Meldung</title>
     <style>
-        :root { color-scheme: light dark; supported-color-schemes: light dark; }
+        :root { color-scheme: light; supported-color-schemes: light; }
         body, table, td, a { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
         table, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
         img { -ms-interpolation-mode: bicubic; border: 0; outline: none; text-decoration: none; }
         a { text-decoration: none; }
-        [data-ogsb] .weisser-header,
-        [data-ogsb] .x_weisser-header {
-            background-color: #ffffff !important;
-            background-image: url('https://simply-switch.de/weiss.png') !important;
-            background: #ffffff url('https://simply-switch.de/weiss.png') repeat !important;
-        }
-        [data-ogsc] .inhaber-text,
-        [data-ogsc] .x_inhaber-text,
-        [data-ogsc] .inhaber-text span,
-        [data-ogsc] .x_inhaber-text span {
-            color: #020A39 !important;
-            -webkit-text-fill-color: #020A39 !important;
-        }
-        [data-ogsc] .header-titel,
-        [data-ogsc] .x_header-titel {
-            color: #0a1930 !important;
-            -webkit-text-fill-color: #0a1930 !important;
-        }
     </style>
 </head>
-<body style='margin: 0; padding: 20px; background-color: #f7fafc; font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #1a202c;'>
+<body style='margin: 0; padding: 20px; background-color: #f8fafc; font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #1a202c;' bgcolor='#f8fafc'>
     <table role='presentation' cellspacing='0' cellpadding='0' border='0' align='center' width='100%' style='max-width: 600px; margin: 0 auto; background-color: #ffffff; border-radius: 12px; border: 1px solid #e2e8f0; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.05);' bgcolor='#ffffff'>
-        <!-- Weißer Header-Bereich mit absolutem Dark-Mode-Schutz über weiss.png -->
+        <!-- Weißer Header-Bereich -->
         <tr>
-            <td class='weisser-header' bgcolor='#ffffff' background='https://simply-switch.de/weiss.png' style='background-color: #ffffff !important; background-image: url(\"https://simply-switch.de/weiss.png\") !important; background: #ffffff url(\"https://simply-switch.de/weiss.png\") repeat !important; padding: 26px 20px 20px 20px; text-align: center; border-bottom: 2px solid #e8effd;'>
-                <a href='https://simply-switch.de' target='_blank' style='text-decoration: none; display: inline-block; border: 0; outline: none; background: transparent;'>
-                    <img src='https://simply-switch.de/logo_simply.png' alt='Simply Switch' width='200' style='width: 200px; max-width: 200px; height: auto; display: block; margin: 0 auto 10px auto; border: 0; outline: none; background-color: transparent;' />
+            <td bgcolor='#ffffff' style='background-color: #ffffff; padding: 28px 20px 22px 20px; text-align: center; border-bottom: 2px solid #e8effd;'>
+                <a href='https://simply-switch.de' target='_blank' style='text-decoration: none; display: inline-block; border: 0; outline: none;'>
+                    <img src='https://simply-switch.de/logo_simply.png' alt='Simply Switch' width='200' style='width: 200px; max-width: 200px; height: auto; display: block; margin: 0 auto 10px auto; border: 0; outline: none;' />
                 </a>
-                <div class='inhaber-text' style='font-size: 14px; font-weight: 700; color: #020A39 !important; -webkit-text-fill-color: #020A39 !important; margin: 0 0 8px 0; cursor: default;'>
-                    <span style='color: #020A39 !important; -webkit-text-fill-color: #020A39 !important; font-weight: 700;'>Sven Kegler • Dein unabhängiger Versicherungsmakler</span>
-                </div>
-                <h2 class='header-titel' style='margin: 0; font-size: 17px; font-weight: 700; color: #0a1930 !important; -webkit-text-fill-color: #0a1930 !important;'>Neue Online-Meldung über die Website</h2>
+                <div style='font-size: 14px; font-weight: 700; color: #0253ee; margin: 0 0 8px 0; cursor: default;'>Sven Kegler • Dein unabhängiger Versicherungsmakler</div>
+                <h2 style='margin: 0; font-size: 18px; font-weight: 700; color: #0a1930;'>Neue Online-Meldung über die Website</h2>
                 <div style='font-size: 12px; color: #64748b; margin-top: 4px;'>Eingegangen am {$zeitstempel} Uhr</div>
             </td>
         </tr>
@@ -109,28 +89,28 @@ $htmlText = "
                 <table role='presentation' cellspacing='0' cellpadding='0' border='0' width='100%' style='border-collapse: collapse; margin-bottom: 20px;'>
                     <tr>
                         <td style='padding: 10px 12px; border-bottom: 1px solid #edf2f7; font-size: 14px; font-weight: 600; color: #4a5568; width: 35%; background-color: #f8fafc;' bgcolor='#f8fafc'>Kategorie:</td>
-                        <td style='padding: 10px 12px; border-bottom: 1px solid #edf2f7; font-size: 14px;'><strong>{$kategorie}</strong></td>
+                        <td style='padding: 10px 12px; border-bottom: 1px solid #edf2f7; font-size: 14px; color: #1a202c;'><strong>{$kategorie}</strong></td>
                     </tr>
                     <tr>
                         <td style='padding: 10px 12px; border-bottom: 1px solid #edf2f7; font-size: 14px; font-weight: 600; color: #4a5568; width: 35%; background-color: #f8fafc;' bgcolor='#f8fafc'>Kunde / Absender:</td>
-                        <td style='padding: 10px 12px; border-bottom: 1px solid #edf2f7; font-size: 14px;'><strong>{$name}</strong></td>
+                        <td style='padding: 10px 12px; border-bottom: 1px solid #edf2f7; font-size: 14px; color: #1a202c;'><strong>{$name}</strong></td>
                     </tr>
                     <tr>
                         <td style='padding: 10px 12px; border-bottom: 1px solid #edf2f7; font-size: 14px; font-weight: 600; color: #4a5568; width: 35%; background-color: #f8fafc;' bgcolor='#f8fafc'>E-Mail-Adresse:</td>
-                        <td style='padding: 10px 12px; border-bottom: 1px solid #edf2f7; font-size: 14px;'><a href='mailto:{$email}' style='color: #1e5adb; text-decoration: none;'>{$email}</a></td>
+                        <td style='padding: 10px 12px; border-bottom: 1px solid #edf2f7; font-size: 14px;'><a href='mailto:{$email}' style='color: #0253ee; text-decoration: none; font-weight: 600;'>{$email}</a></td>
                     </tr>
-                    " . (!empty($telefon) ? "<tr><td style='padding: 10px 12px; border-bottom: 1px solid #edf2f7; font-size: 14px; font-weight: 600; color: #4a5568; width: 35%; background-color: #f8fafc;' bgcolor='#f8fafc'>Telefonnummer:</td><td style='padding: 10px 12px; border-bottom: 1px solid #edf2f7; font-size: 14px;'><a href='tel:{$telefon}' style='color: #1e5adb; text-decoration: none;'>{$telefon}</a></td></tr>" : "") . "
-                    " . (!empty($policenNummer) ? "<tr><td style='padding: 10px 12px; border-bottom: 1px solid #edf2f7; font-size: 14px; font-weight: 600; color: #4a5568; width: 35%; background-color: #f8fafc;' bgcolor='#f8fafc'>Versicherungsnummer:</td><td style='padding: 10px 12px; border-bottom: 1px solid #edf2f7; font-size: 14px;'>{$policenNummer}</td></tr>" : "") . "
-                    " . (!empty($schadensart) ? "<tr><td style='padding: 10px 12px; border-bottom: 1px solid #edf2f7; font-size: 14px; font-weight: 600; color: #4a5568; width: 35%; background-color: #f8fafc;' bgcolor='#f8fafc'>Schadensart:</td><td style='padding: 10px 12px; border-bottom: 1px solid #edf2f7; font-size: 14px;'>{$schadensart}</td></tr>" : "") . "
-                    " . (!empty($schadensdatum) ? "<tr><td style='padding: 10px 12px; border-bottom: 1px solid #edf2f7; font-size: 14px; font-weight: 600; color: #4a5568; width: 35%; background-color: #f8fafc;' bgcolor='#f8fafc'>Schadensdatum:</td><td style='padding: 10px 12px; border-bottom: 1px solid #edf2f7; font-size: 14px;'>{$schadensdatum}</td></tr>" : "") . "
+                    " . (!empty($telefon) ? "<tr><td style='padding: 10px 12px; border-bottom: 1px solid #edf2f7; font-size: 14px; font-weight: 600; color: #4a5568; width: 35%; background-color: #f8fafc;' bgcolor='#f8fafc'>Telefonnummer:</td><td style='padding: 10px 12px; border-bottom: 1px solid #edf2f7; font-size: 14px;'><a href='tel:{$telefon}' style='color: #0253ee; text-decoration: none; font-weight: 600;'>{$telefon}</a></td></tr>" : "") . "
+                    " . (!empty($policenNummer) ? "<tr><td style='padding: 10px 12px; border-bottom: 1px solid #edf2f7; font-size: 14px; font-weight: 600; color: #4a5568; width: 35%; background-color: #f8fafc;' bgcolor='#f8fafc'>Versicherungsnummer:</td><td style='padding: 10px 12px; border-bottom: 1px solid #edf2f7; font-size: 14px; color: #1a202c;'>{$policenNummer}</td></tr>" : "") . "
+                    " . (!empty($schadensart) ? "<tr><td style='padding: 10px 12px; border-bottom: 1px solid #edf2f7; font-size: 14px; font-weight: 600; color: #4a5568; width: 35%; background-color: #f8fafc;' bgcolor='#f8fafc'>Schadensart:</td><td style='padding: 10px 12px; border-bottom: 1px solid #edf2f7; font-size: 14px; color: #1a202c;'>{$schadensart}</td></tr>" : "") . "
+                    " . (!empty($schadensdatum) ? "<tr><td style='padding: 10px 12px; border-bottom: 1px solid #edf2f7; font-size: 14px; font-weight: 600; color: #4a5568; width: 35%; background-color: #f8fafc;' bgcolor='#f8fafc'>Schadensdatum:</td><td style='padding: 10px 12px; border-bottom: 1px solid #edf2f7; font-size: 14px; color: #1a202c;'>{$schadensdatum}</td></tr>" : "") . "
                 </table>
                 <div style='font-weight: 600; color: #2d3748; margin-top: 16px; font-size: 14px;'>Mitteilung / Details:</div>
-                <div style='background-color: #f8fafc; border-left: 4px solid #1e5adb; padding: 14px; margin-top: 8px; border-radius: 4px; font-size: 14px; white-space: pre-wrap; color: #1e293b;' bgcolor='#f8fafc'>" . nl2br($nachricht) . "</div>
+                <div style='background-color: #f8fafc; border-left: 4px solid #0253ee; padding: 14px 16px; margin-top: 8px; border-radius: 4px; font-size: 14px; white-space: pre-wrap; color: #1e293b; line-height: 1.6;' bgcolor='#f8fafc'>" . nl2br($nachricht) . "</div>
             </td>
         </tr>
         <tr>
-            <td bgcolor='#edf2f7' style='background-color: #edf2f7; padding: 14px 24px; font-size: 12px; color: #718096; text-align: center;'>
-                Diese Nachricht wurde sicher über das Online-Portal auf <a href='https://simply-switch.de' target='_blank' style='color: #1e5adb; text-decoration: none;'>simply-switch.de</a> versendet.
+            <td bgcolor='#f8fafc' style='background-color: #f8fafc; padding: 14px 24px; font-size: 12px; color: #718096; text-align: center; border-top: 1px solid #edf2f7;'>
+                Diese Nachricht wurde sicher über das Online-Portal auf <a href='https://simply-switch.de' target='_blank' style='color: #0253ee; text-decoration: none; font-weight: 600;'>simply-switch.de</a> versendet.
             </td>
         </tr>
     </table>
@@ -232,45 +212,30 @@ if (!empty($email) && filter_var($email, FILTER_VALIDATE_EMAIL) && stripos($emai
 
     $kundenHtml = "
     <!DOCTYPE html>
-    <html lang='de' xmlns:v='urn:schemas-microsoft-com:vml' xmlns:o='urn:schemas-microsoft-com:office:office'>
+    <html lang='de'>
     <head>
         <meta charset='UTF-8'>
         <meta name='viewport' content='width=device-width, initial-scale=1.0'>
-        <meta name='color-scheme' content='light dark'>
-        <meta name='supported-color-schemes' content='light dark'>
+        <meta name='color-scheme' content='light'>
+        <meta name='supported-color-schemes' content='light'>
         <title>Eingangsbestätigung Simply Switch</title>
         <style>
-            :root { color-scheme: light dark; supported-color-schemes: light dark; }
+            :root { color-scheme: light; supported-color-schemes: light; }
             body, table, td, a { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
             table, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
             img { -ms-interpolation-mode: bicubic; border: 0; outline: none; text-decoration: none; }
             a { text-decoration: none; }
-            [data-ogsb] .weisser-header,
-            [data-ogsb] .x_weisser-header {
-                background-color: #ffffff !important;
-                background-image: url('https://simply-switch.de/weiss.png') !important;
-                background: #ffffff url('https://simply-switch.de/weiss.png') repeat !important;
-            }
-            [data-ogsc] .inhaber-text,
-            [data-ogsc] .x_inhaber-text,
-            [data-ogsc] .inhaber-text span,
-            [data-ogsc] .x_inhaber-text span {
-                color: #020A39 !important;
-                -webkit-text-fill-color: #020A39 !important;
-            }
         </style>
     </head>
-    <body style='margin: 0; padding: 20px; background-color: #f8f9fc; font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #1e293b;'>
+    <body style='margin: 0; padding: 20px; background-color: #f8fafc; font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #1e293b;' bgcolor='#f8fafc'>
         <table role='presentation' cellspacing='0' cellpadding='0' border='0' align='center' width='100%' style='max-width: 580px; margin: 0 auto; background-color: #ffffff; border-radius: 14px; border: 1px solid #e2e8f0; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,0.05);' bgcolor='#ffffff'>
-            <!-- Header: Dauerhaft weisser Hintergrund mit absolutem Dark-Mode-Schutz über weiss.png -->
+            <!-- Header: Weißer Hintergrund -->
             <tr>
-                <td class='weisser-header' bgcolor='#ffffff' background='https://simply-switch.de/weiss.png' style='background-color: #ffffff !important; background-image: url(\"https://simply-switch.de/weiss.png\") !important; background: #ffffff url(\"https://simply-switch.de/weiss.png\") repeat !important; padding: 26px 20px 20px 20px; text-align: center; border-bottom: 2px solid #e8effd;'>
-                    <a href='https://simply-switch.de' target='_blank' style='text-decoration: none; display: inline-block; border: 0; outline: none; background: transparent;'>
-                        <img src='https://simply-switch.de/logo_simply.png' alt='Simply Switch' width='200' style='width: 200px; max-width: 200px; height: auto; display: block; margin: 0 auto 10px auto; border: 0; outline: none; background-color: transparent;' />
+                <td bgcolor='#ffffff' style='background-color: #ffffff; padding: 28px 20px 22px 20px; text-align: center; border-bottom: 2px solid #e8effd;'>
+                    <a href='https://simply-switch.de' target='_blank' style='text-decoration: none; display: inline-block; border: 0; outline: none;'>
+                        <img src='https://simply-switch.de/logo_simply.png' alt='Simply Switch' width='200' style='width: 200px; max-width: 200px; height: auto; display: block; margin: 0 auto 10px auto; border: 0; outline: none;' />
                     </a>
-                    <div class='inhaber-text' style='font-size: 14px; color: #020A39 !important; -webkit-text-fill-color: #020A39 !important; font-weight: 700; letter-spacing: 0.2px; cursor: default;'>
-                        <span style='color: #020A39 !important; -webkit-text-fill-color: #020A39 !important; font-weight: 700;'>Sven Kegler • Dein unabhängiger Versicherungsmakler</span>
-                    </div>
+                    <div style='font-size: 14px; color: #0253ee; font-weight: 700; letter-spacing: 0.2px; cursor: default;'>Sven Kegler • Dein unabhängiger Versicherungsmakler</div>
                 </td>
             </tr>
             
@@ -289,7 +254,7 @@ if (!empty($email) && filter_var($email, FILTER_VALIDATE_EMAIL) && stripos($emai
                     </p>
 
                     <p style='font-size: 14px; line-height: 1.65; color: #475569; margin: 0 0 16px 0;'>
-                        Sollte es sich um ein besonders dringendes Anliegen handeln oder du eine eilige Rückfrage haben, erreichst du mich auch jederzeit direkt telefonisch oder per WhatsApp unter <a href='tel:015127042547' style='color: #1e5adb; font-weight: 700; text-decoration: none;'>0151 27042547</a>.
+                        Sollte es sich um ein besonders dringendes Anliegen handeln oder du eine eilige Rückfrage haben, erreichst du mich auch jederzeit direkt telefonisch oder per WhatsApp unter <a href='tel:015127042547' style='color: #0253ee; font-weight: 700; text-decoration: none;'>0151 27042547</a>.
                     </p>
 
                     <div style='margin-top: 24px; padding-top: 18px; border-top: 1px solid #f1f5f9; font-size: 14px; color: #334155;'>
@@ -305,7 +270,7 @@ if (!empty($email) && filter_var($email, FILTER_VALIDATE_EMAIL) && stripos($emai
                 <td bgcolor='#f8f9fc' style='background-color: #f8f9fc; padding: 18px 20px; text-align: center; font-size: 12px; color: #64748b; border-top: 1px solid #e2e8f0; line-height: 1.5;'>
                     <strong style='color: #334155;'>simply switch Versicherungsmakler</strong><br>
                     Sven Kegler • Kirchstraße 10 • 65627 Elbtal<br>
-                    <a href='https://simply-switch.de' target='_blank' style='color: #1e5adb; text-decoration: none; font-weight: 600;'>www.simply-switch.de</a>
+                    <a href='https://simply-switch.de' target='_blank' style='color: #0253ee; text-decoration: none; font-weight: 600;'>www.simply-switch.de</a>
                 </td>
             </tr>
         </table>
