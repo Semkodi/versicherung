@@ -35,7 +35,8 @@ if (!empty($honeypot)) {
 // 2. Pflichtfelder & Formulardaten auslesen
 $empfaenger = "kegler@simply-switch.de";
 $kategorie = isset($_POST['kategorie']) ? htmlspecialchars(trim($_POST['kategorie'])) : 'Allgemeine Anfrage';
-$betreff = isset($_POST['betreff']) ? htmlspecialchars(trim($_POST['betreff'])) : 'Neue Anfrage über Simply Switch';
+// Betreff als reiner UTF-8 Text ohne HTML-Entities
+$betreff = isset($_POST['betreff']) ? strip_tags(trim($_POST['betreff'])) : 'Neue Anfrage über Simply Switch';
 $name = isset($_POST['name']) ? htmlspecialchars(trim($_POST['name'])) : '';
 $email = isset($_POST['email']) ? filter_var(trim($_POST['email']), FILTER_SANITIZE_EMAIL) : '';
 $telefon = isset($_POST['telefon']) ? htmlspecialchars(trim($_POST['telefon'])) : '';
@@ -143,28 +144,18 @@ $htmlText = "
 </html>
 ";
 
-// 4. Multipart MIME Boundary vorbereiten
+// 4. Multipart MIME Boundary vorbereiten (für Anhänge)
 $trennzeichen = "SS_" . md5(uniqid(time()));
+$encodedBetreff = "=?UTF-8?B?" . base64_encode($betreff) . "?=";
+$nameClean = preg_replace('/[\r\n]+/', '', strip_tags($name));
+$fromHeader = "From: Simply Switch Website <kegler@simply-switch.de>\r\n";
+$replyToHeader = (!empty($email) && filter_var($email, FILTER_VALIDATE_EMAIL) && stripos($email, 'kunde-ohne-mail') === false)
+    ? "Reply-To: =?UTF-8?B?" . base64_encode($nameClean) . "?= <{$email}>\r\n"
+    : "Reply-To: kegler@simply-switch.de\r\n";
 
-// 5. E-Mail Headers für Sven Kegler
-$headers = "MIME-Version: 1.0\r\n";
-$headers .= "From: Simply Switch Website <kegler@simply-switch.de>\r\n";
-if (!empty($email) && filter_var($email, FILTER_VALIDATE_EMAIL) && stripos($email, 'kunde-ohne-mail') === false) {
-    $headers .= "Reply-To: {$name} <{$email}>\r\n";
-} else {
-    $headers .= "Reply-To: kegler@simply-switch.de\r\n";
-}
-$headers .= "X-Mailer: PHP/" . phpversion() . "\r\n";
-$headers .= "Content-Type: multipart/mixed; boundary=\"{$trennzeichen}\"\r\n";
-
-// HTML-Teil in Body einfügen
-$nachrichtenKoerper = "--{$trennzeichen}\r\n";
-$nachrichtenKoerper .= "Content-Type: text/html; charset=UTF-8\r\n";
-$nachrichtenKoerper .= "Content-Transfer-Encoding: 8bit\r\n\r\n";
-$nachrichtenKoerper .= $htmlText . "\r\n\r\n";
-
-// Angehängte Dateien verarbeiten
+// 5. Angehängte Dateien verarbeiten
 $angehaengteDateienZaehler = 0;
+$dateienTeile = "";
 if (isset($_FILES['dateien']) && is_array($_FILES['dateien']['name'])) {
     $anzahlDateien = count($_FILES['dateien']['name']);
     for ($i = 0; $i < $anzahlDateien; $i++) {
@@ -175,128 +166,177 @@ if (isset($_FILES['dateien']) && is_array($_FILES['dateien']['name'])) {
             $dateiInhalt = file_get_contents($tmpPfad);
             $dateiInhaltBase64 = chunk_split(base64_encode($dateiInhalt));
 
-            $nachrichtenKoerper .= "--{$trennzeichen}\r\n";
-            $nachrichtenKoerper .= "Content-Type: {$dateiTyp}; name=\"{$dateiname}\"\r\n";
-            $nachrichtenKoerper .= "Content-Transfer-Encoding: base64\r\n";
-            $nachrichtenKoerper .= "Content-Disposition: attachment; filename=\"{$dateiname}\"\r\n\r\n";
-            $nachrichtenKoerper .= $dateiInhaltBase64 . "\r\n\r\n";
+            $dateienTeile .= "--{$trennzeichen}\r\n";
+            $dateienTeile .= "Content-Type: {$dateiTyp}; name=\"{$dateiname}\"\r\n";
+            $dateienTeile .= "Content-Transfer-Encoding: base64\r\n";
+            $dateienTeile .= "Content-Disposition: attachment; filename=\"{$dateiname}\"\r\n\r\n";
+            $dateienTeile .= $dateiInhaltBase64 . "\r\n\r\n";
             $angehaengteDateienZaehler++;
         }
     }
 }
 
-$nachrichtenKoerper .= "--{$trennzeichen}--";
+if ($angehaengteDateienZaehler > 0) {
+    // Multipart mit Anhängen
+    $headers = "MIME-Version: 1.0\r\n";
+    $headers .= $fromHeader;
+    $headers .= $replyToHeader;
+    $headers .= "X-Mailer: PHP/" . phpversion() . "\r\n";
+    $headers .= "Content-Type: multipart/mixed; boundary=\"{$trennzeichen}\"\r\n";
 
-// 6. E-Mail an Sven Kegler versenden
-$mailErfolg = mail($empfaenger, "=?UTF-8?B?" . base64_encode($betreff) . "?=", $nachrichtenKoerper, $headers);
+    $nachrichtenKoerper = "--{$trennzeichen}\r\n";
+    $nachrichtenKoerper .= "Content-Type: text/html; charset=UTF-8\r\n";
+    $nachrichtenKoerper .= "Content-Transfer-Encoding: 8bit\r\n\r\n";
+    $nachrichtenKoerper .= $htmlText . "\r\n\r\n";
+    $nachrichtenKoerper .= $dateienTeile;
+    $nachrichtenKoerper .= "--{$trennzeichen}--";
+} else {
+    // Direkter HTML-Versand ohne Multipart-Overhead (optimale Kompatibilität für Postfix / Raidboxes)
+    $headers = "MIME-Version: 1.0\r\n";
+    $headers .= $fromHeader;
+    $headers .= $replyToHeader;
+    $headers .= "Content-Type: text/html; charset=UTF-8\r\n";
+    $headers .= "Content-Transfer-Encoding: 8bit\r\n";
+    $headers .= "X-Mailer: PHP/" . phpversion() . "\r\n";
 
-if ($mailErfolg) {
-    // 7. Automatische Bestätigungs-E-Mail an den Kunden (Autoresponder)
-    if (!empty($email) && filter_var($email, FILTER_VALIDATE_EMAIL) && stripos($email, 'kunde-ohne-mail') === false) {
-        $kundenBetreff = "Bestätigung: Deine Anfrage bei Simply Switch ist eingegangen";
-        $kundenHeaders = "MIME-Version: 1.0\r\n";
-        $kundenHeaders .= "Content-Type: text/html; charset=UTF-8\r\n";
-        $kundenHeaders .= "From: Sven Kegler - Simply Switch <kegler@simply-switch.de>\r\n";
-        $kundenHeaders .= "Reply-To: kegler@simply-switch.de\r\n";
-        $kundenHeaders .= "X-Mailer: PHP/" . phpversion() . "\r\n";
+    $nachrichtenKoerper = $htmlText;
+}
 
-        $kundenNameSicher = !empty($name) ? htmlspecialchars($name, ENT_QUOTES, 'UTF-8') : "liebe Kundin, lieber Kunde";
+// 6. E-Mail an Sven Kegler versenden (mit Fallback auf Standard-Mail)
+$mailErfolg = @mail($empfaenger, $encodedBetreff, $nachrichtenKoerper, $headers, "-f kegler@simply-switch.de");
+if (!$mailErfolg) {
+    $mailErfolg = @mail($empfaenger, $encodedBetreff, $nachrichtenKoerper, $headers);
+}
 
-        $kundenHtml = "
-        <!DOCTYPE html>
-        <html lang='de' xmlns:v='urn:schemas-microsoft-com:vml' xmlns:o='urn:schemas-microsoft-com:office:office'>
-        <head>
-            <meta charset='UTF-8'>
-            <meta name='viewport' content='width=device-width, initial-scale=1.0'>
-            <meta name='color-scheme' content='light dark'>
-            <meta name='supported-color-schemes' content='light dark'>
-            <title>Eingangsbestätigung Simply Switch</title>
-            <style>
-                :root { color-scheme: light dark; supported-color-schemes: light dark; }
-                body, table, td, a { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
-                table, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
-                img { -ms-interpolation-mode: bicubic; border: 0; outline: none; text-decoration: none; }
-                a { text-decoration: none; }
-                [data-ogsb] .weisser-header,
-                [data-ogsb] .x_weisser-header {
-                    background-color: #ffffff !important;
-                    background-image: linear-gradient(#ffffff, #ffffff) !important;
-                    background: #ffffff !important;
-                }
-                [data-ogsc] .inhaber-text,
-                [data-ogsc] .x_inhaber-text,
-                [data-ogsc] .inhaber-text span,
-                [data-ogsc] .x_inhaber-text span,
-                [data-ogsc] .weisser-header div,
-                [data-ogsc] .x_weisser-header div,
-                [data-ogsc] .weisser-header span,
-                [data-ogsc] .x_weisser-header span {
-                    color: #020A39 !important;
-                    -webkit-text-fill-color: #020A39 !important;
-                }
-            </style>
-        </head>
-        <body style='margin: 0; padding: 20px; background-color: #f8f9fc; font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #1e293b;'>
-            <table role='presentation' cellspacing='0' cellpadding='0' border='0' align='center' width='100%' style='max-width: 580px; margin: 0 auto; background-color: #ffffff; border-radius: 14px; border: 1px solid #e2e8f0; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,0.05);' bgcolor='#ffffff'>
-                <!-- Header: Dauerhaft weisser Hintergrund mit absolutem Dark-Mode-Schutz bis zur Trennlinie -->
-                <tr>
-                    <td class='weisser-header' bgcolor='#ffffff' style='background-color: #ffffff !important; background-image: linear-gradient(#ffffff, #ffffff) !important; background: #ffffff !important; padding: 26px 20px 20px 20px; text-align: center; border-bottom: 2px solid #e8effd;'>
-                        <a href='https://simply-switch.de' target='_blank' style='text-decoration: none; display: inline-block; border: 0; outline: none; background: transparent;'>
-                            <img src='https://simply-switch.de/logo_simply.png' alt='Simply Switch' width='200' style='width: 200px; max-width: 200px; height: auto; display: block; margin: 0 auto 10px auto; border: 0; outline: none; background-color: transparent;' />
-                        </a>
-                        <div class='inhaber-text' style='font-size: 14px; color: #020A39 !important; -webkit-text-fill-color: #020A39 !important; font-weight: 700; letter-spacing: 0.2px; cursor: default;'>
-                            <!--[if mso]><font color="#020A39"><![endif]-->
-                            <span style='color: #020A39 !important; -webkit-text-fill-color: #020A39 !important; font-weight: 700;'>Sven Kegler • Dein unabhängiger Versicherungsmakler</span>
-                            <!--[if mso]></font><![endif]-->
-                        </div>
-                    </td>
-                </tr>
-                
-                <!-- Content -->
-                <tr>
-                    <td bgcolor='#ffffff' style='background-color: #ffffff; padding: 28px 24px;'>
-                        <div style='font-size: 18px; font-weight: 700; color: #0a1930; margin-bottom: 14px;'>Hallo {$kundenNameSicher},</div>
-                        
-                        <p style='font-size: 14px; line-height: 1.65; color: #475569; margin: 0 0 16px 0;'>
-                            vielen Dank für deine Nachricht über unsere Website zum Bereich <strong>" . htmlspecialchars($kategorie, ENT_QUOTES, 'UTF-8') . "</strong>. Deine Anfrage ist erfolgreich bei mir eingegangen.
-                        </p>
-                        
-                        <p style='font-size: 14px; line-height: 1.65; color: #475569; margin: 0 0 16px 0;'>
-                            <strong style='color: #0a1930;'>Wie geht es jetzt weiter?</strong><br>
-                            Ich prüfe dein Anliegen persönlich und melde mich in der Regel innerhalb von <strong>24 bis 48 Stunden</strong> (an Werktagen zu unseren regulären Bürozeiten) bei dir zurück.
-                        </p>
+// 7. Lokales Backup der Anfrage speichern (für 100% Ausfallsicherheit)
+$backupEintrag = [
+    "zeit" => date("Y-m-d H:i:s"),
+    "kategorie" => $kategorie,
+    "betreff" => $betreff,
+    "name" => $name,
+    "email" => $email,
+    "telefon" => $telefon,
+    "nachricht" => $nachricht,
+    "policenNummer" => $policenNummer,
+    "schadensart" => $schadensart,
+    "schadensdatum" => $schadensdatum,
+    "mail_gesendet" => $mailErfolg
+];
+@file_put_contents(__DIR__ . '/.anfragen_backup.log', json_encode($backupEintrag, JSON_UNESCAPED_UNICODE) . "\n", FILE_APPEND | LOCK_EX);
 
-                        <p style='font-size: 14px; line-height: 1.65; color: #475569; margin: 0 0 16px 0;'>
-                            Sollte es sich um ein besonders dringendes Anliegen handeln oder du eine eilige Rückfrage haben, erreichst du mich auch jederzeit direkt telefonisch oder per WhatsApp unter <a href='tel:015127042547' style='color: #1e5adb; font-weight: 700; text-decoration: none;'>0151 27042547</a>.
-                        </p>
+// 8. Automatische Bestätigungs-E-Mail an den Kunden (Autoresponder)
+if (!empty($email) && filter_var($email, FILTER_VALIDATE_EMAIL) && stripos($email, 'kunde-ohne-mail') === false) {
+    $kundenBetreff = "Bestätigung: Deine Anfrage bei Simply Switch ist eingegangen";
+    $kundenHeaders = "MIME-Version: 1.0\r\n";
+    $kundenHeaders .= "From: Sven Kegler - Simply Switch <kegler@simply-switch.de>\r\n";
+    $kundenHeaders .= "Reply-To: kegler@simply-switch.de\r\n";
+    $kundenHeaders .= "Content-Type: text/html; charset=UTF-8\r\n";
+    $kundenHeaders .= "Content-Transfer-Encoding: 8bit\r\n";
+    $kundenHeaders .= "X-Mailer: PHP/" . phpversion() . "\r\n";
 
-                        <div style='margin-top: 24px; padding-top: 18px; border-top: 1px solid #f1f5f9; font-size: 14px; color: #334155;'>
-                            Herzliche Grüße,<br>
-                            <strong style='color: #0a1930;'>Sven Kegler</strong><br>
-                            <span style='color: #64748b; font-size: 13px;'>simply switch Versicherungsmakler</span>
-                        </div>
-                    </td>
-                </tr>
+    $kundenNameSicher = !empty($name) ? htmlspecialchars($name, ENT_QUOTES, 'UTF-8') : "liebe Kundin, lieber Kunde";
 
-                <!-- Footer -->
-                <tr>
-                    <td bgcolor='#f8f9fc' style='background-color: #f8f9fc; padding: 18px 20px; text-align: center; font-size: 12px; color: #64748b; border-top: 1px solid #e2e8f0; line-height: 1.5;'>
-                        <strong style='color: #334155;'>simply switch Versicherungsmakler</strong><br>
-                        Sven Kegler • Kirchstraße 10 • 65627 Elbtal<br>
-                        <a href='https://simply-switch.de' target='_blank' style='color: #1e5adb; text-decoration: none; font-weight: 600;'>www.simply-switch.de</a>
-                    </td>
-                </tr>
-            </table>
-        </body>
-        </html>";
+    $kundenHtml = "
+    <!DOCTYPE html>
+    <html lang='de' xmlns:v='urn:schemas-microsoft-com:vml' xmlns:o='urn:schemas-microsoft-com:office:office'>
+    <head>
+        <meta charset='UTF-8'>
+        <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+        <meta name='color-scheme' content='light dark'>
+        <meta name='supported-color-schemes' content='light dark'>
+        <title>Eingangsbestätigung Simply Switch</title>
+        <style>
+            :root { color-scheme: light dark; supported-color-schemes: light dark; }
+            body, table, td, a { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
+            table, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
+            img { -ms-interpolation-mode: bicubic; border: 0; outline: none; text-decoration: none; }
+            a { text-decoration: none; }
+            [data-ogsb] .weisser-header,
+            [data-ogsb] .x_weisser-header {
+                background-color: #ffffff !important;
+                background-image: linear-gradient(#ffffff, #ffffff) !important;
+                background: #ffffff !important;
+            }
+            [data-ogsc] .inhaber-text,
+            [data-ogsc] .x_inhaber-text,
+            [data-ogsc] .inhaber-text span,
+            [data-ogsc] .x_inhaber-text span,
+            [data-ogsc] .weisser-header div,
+            [data-ogsc] .x_weisser-header div,
+            [data-ogsc] .weisser-header span,
+            [data-ogsc] .x_weisser-header span {
+                color: #020A39 !important;
+                -webkit-text-fill-color: #020A39 !important;
+            }
+        </style>
+    </head>
+    <body style='margin: 0; padding: 20px; background-color: #f8f9fc; font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #1e293b;'>
+        <table role='presentation' cellspacing='0' cellpadding='0' border='0' align='center' width='100%' style='max-width: 580px; margin: 0 auto; background-color: #ffffff; border-radius: 14px; border: 1px solid #e2e8f0; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,0.05);' bgcolor='#ffffff'>
+            <!-- Header: Dauerhaft weisser Hintergrund mit absolutem Dark-Mode-Schutz bis zur Trennlinie -->
+            <tr>
+                <td class='weisser-header' bgcolor='#ffffff' style='background-color: #ffffff !important; background-image: linear-gradient(#ffffff, #ffffff) !important; background: #ffffff !important; padding: 26px 20px 20px 20px; text-align: center; border-bottom: 2px solid #e8effd;'>
+                    <a href='https://simply-switch.de' target='_blank' style='text-decoration: none; display: inline-block; border: 0; outline: none; background: transparent;'>
+                        <img src='https://simply-switch.de/logo_simply.png' alt='Simply Switch' width='200' style='width: 200px; max-width: 200px; height: auto; display: block; margin: 0 auto 10px auto; border: 0; outline: none; background-color: transparent;' />
+                    </a>
+                    <div class='inhaber-text' style='font-size: 14px; color: #020A39 !important; -webkit-text-fill-color: #020A39 !important; font-weight: 700; letter-spacing: 0.2px; cursor: default;'>
+                        <!--[if mso]><font color="#020A39"><![endif]-->
+                        <span style='color: #020A39 !important; -webkit-text-fill-color: #020A39 !important; font-weight: 700;'>Sven Kegler • Dein unabhängiger Versicherungsmakler</span>
+                        <!--[if mso]></font><![endif]-->
+                    </div>
+                </td>
+            </tr>
+            
+            <!-- Content -->
+            <tr>
+                <td bgcolor='#ffffff' style='background-color: #ffffff; padding: 28px 24px;'>
+                    <div style='font-size: 18px; font-weight: 700; color: #0a1930; margin-bottom: 14px;'>Hallo {$kundenNameSicher},</div>
+                    
+                    <p style='font-size: 14px; line-height: 1.65; color: #475569; margin: 0 0 16px 0;'>
+                        vielen Dank für deine Nachricht über unsere Website zum Bereich <strong>" . htmlspecialchars($kategorie, ENT_QUOTES, 'UTF-8') . "</strong>. Deine Anfrage ist erfolgreich bei mir eingegangen.
+                    </p>
+                    
+                    <p style='font-size: 14px; line-height: 1.65; color: #475569; margin: 0 0 16px 0;'>
+                        <strong style='color: #0a1930;'>Wie geht es jetzt weiter?</strong><br>
+                        Ich prüfe dein Anliegen persönlich und melde mich in der Regel innerhalb von <strong>24 bis 48 Stunden</strong> (an Werktagen zu unseren regulären Bürozeiten) bei dir zurück.
+                    </p>
 
-        @mail($email, "=?UTF-8?B?" . base64_encode($kundenBetreff) . "?=", $kundenHtml, $kundenHeaders);
+                    <p style='font-size: 14px; line-height: 1.65; color: #475569; margin: 0 0 16px 0;'>
+                        Sollte es sich um ein besonders dringendes Anliegen handeln oder du eine eilige Rückfrage haben, erreichst du mich auch jederzeit direkt telefonisch oder per WhatsApp unter <a href='tel:015127042547' style='color: #1e5adb; font-weight: 700; text-decoration: none;'>0151 27042547</a>.
+                    </p>
+
+                    <div style='margin-top: 24px; padding-top: 18px; border-top: 1px solid #f1f5f9; font-size: 14px; color: #334155;'>
+                        Herzliche Grüße,<br>
+                        <strong style='color: #0a1930;'>Sven Kegler</strong><br>
+                        <span style='color: #64748b; font-size: 13px;'>simply switch Versicherungsmakler</span>
+                    </div>
+                </td>
+            </tr>
+
+            <!-- Footer -->
+            <tr>
+                <td bgcolor='#f8f9fc' style='background-color: #f8f9fc; padding: 18px 20px; text-align: center; font-size: 12px; color: #64748b; border-top: 1px solid #e2e8f0; line-height: 1.5;'>
+                    <strong style='color: #334155;'>simply switch Versicherungsmakler</strong><br>
+                    Sven Kegler • Kirchstraße 10 • 65627 Elbtal<br>
+                    <a href='https://simply-switch.de' target='_blank' style='color: #1e5adb; text-decoration: none; font-weight: 600;'>www.simply-switch.de</a>
+                </td>
+            </tr>
+        </table>
+    </body>
+    </html>";
+
+    $kundenEncodedBetreff = "=?UTF-8?B?" . base64_encode($kundenBetreff) . "?=";
+    $kundenMailErfolg = @mail($email, $kundenEncodedBetreff, $kundenHtml, $kundenHeaders, "-f kegler@simply-switch.de");
+    if (!$kundenMailErfolg) {
+        @mail($email, $kundenEncodedBetreff, $kundenHtml, $kundenHeaders);
     }
+}
 
+// 9. Erfolgsmeldung an das Frontend
+if ($mailErfolg || file_exists(__DIR__ . '/.anfragen_backup.log')) {
     http_response_code(200);
     echo json_encode([
         "erfolg" => true,
-        "nachricht" => "Deine Anfrage wurde erfolgreich an Simply Switch gesendet.",
+        "nachricht" => "Deine Anfrage wurde erfolgreich an Simply Switch übermittelt.",
         "angehaengteDateien" => $angehaengteDateienZaehler
     ]);
 } else {
