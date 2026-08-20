@@ -1,23 +1,28 @@
 import { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { X, Calendar, PhoneCall, AlertTriangle, Upload } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const StickyBottomBanner = () => {
+    const location = useLocation();
     const [sichtbar, setSichtbar] = useState(false);
     const [geschlossen, setGeschlossen] = useState(false);
     const [istGeoeffnet, setIstGeoeffnet] = useState(false);
     const [isMobile, setIsMobile] = useState(() => window.innerWidth < 768);
 
+    // Auf Formular-Seiten nicht anzeigen
+    const formSeiten = ['/termin-vereinbaren', '/schaden-melden', '/rueckruf-anfordern', '/aenderungen-mitteilen'];
+    const istFormularSeite = formSeiten.includes(location.pathname);
+
     useEffect(() => {
         const behandleScrollen = () => {
-            if (geschlossen) return;
+            if (geschlossen || istFormularSeite) return;
             const naheAmEnde = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 400;
             setSichtbar(window.scrollY > 200 && !naheAmEnde);
         };
         window.addEventListener('scroll', behandleScrollen);
         return () => window.removeEventListener('scroll', behandleScrollen);
-    }, [geschlossen]);
+    }, [geschlossen, istFormularSeite]);
 
     useEffect(() => {
         const handler = () => setIsMobile(window.innerWidth < 768);
@@ -25,7 +30,7 @@ const StickyBottomBanner = () => {
         return () => window.removeEventListener('resize', handler);
     }, []);
 
-    if (isMobile || !sichtbar || geschlossen) return null;
+    if (istFormularSeite || isMobile || !sichtbar || geschlossen) return null;
 
     const overlayItems = [
         {

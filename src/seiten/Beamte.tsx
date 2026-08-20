@@ -24,12 +24,12 @@ import duImg       from '@/assets/bilder/beamte_du.webp';
 import pkvImg      from '@/assets/bilder/beamte_pkv.webp';
 import beihilfeImg from '@/assets/bilder/beamte_beihilfe.webp';
 import refImg      from '@/assets/bilder/beamte_ref.webp';
-import beamteHeroImg from '@/assets/bilder/011.jpeg';
+import beamteHeroImg from '@/assets/bilder/011.webp';
 
 
 const METADATA = {
-    title: "Dienstunfähigkeitsversicherung & PKV für Beamte | Online-Beratung",
-    description: "Exklusive Tarife für Beamte & Anwärter. Echte DU-Klausel, Beihilfe-Kompensation & Anwärtertarife deutschlandweit online vergleichen.",
+    title: "PKV & Dienstunfähigkeit für Beamte | Simply Switch – Sven Kegler",
+    description: "Exklusive Tarife für Beamte & Anwärter bei Simply Switch. Echte DU-Klausel, Beihilfe-Kompensation & Anwärtertarife unabhängig vergleichen.",
 };
 
 const SCHEMA_DATA = {
@@ -40,12 +40,12 @@ const SCHEMA_DATA = {
     "provider": {
         "@type": "InsuranceAgency",
         "name": "simply switch Versicherungsmakler Sven Kegler",
-        "url": "https://simply-switch.de/versicherung/",
+        "url": "https://simply-switch.de/",
         "telephone": "+496436921334"
     },
     "serviceType": "Versicherungsberatung für Beamte",
     "areaServed": { "@type": "Country", "name": "DE" },
-    "url": "https://simply-switch.de/versicherung/beamte",
+    "url": "https://simply-switch.de/beamte",
     "hasOfferCatalog": {
         "@type": "OfferCatalog",
         "name": "Beamten-Absicherungen",

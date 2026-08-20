@@ -43,16 +43,23 @@ export const usePageMetadata = (config: MetadataConfig) => {
         setMetaTag('name', 'description', config.description);
 
         // 3. Canonical Link setzen (deutschlandweite Haupt-URL)
-        const canonicalUrl = `https://simply-switch.de/versicherung${ort.pathname === '/' ? '' : ort.pathname}`;
+        const canonicalUrl = `https://simply-switch.de${ort.pathname === '/' ? '' : ort.pathname}`;
         setLinkTag('canonical', canonicalUrl);
 
-        // 4. Open Graph Meta-Tags für Social Media Sharing (WhatsApp, LinkedIn, etc.)
+        // 4. Open Graph Meta-Tags für Social Media Sharing (WhatsApp, LinkedIn, iMessage, etc.)
+        const sharingImage = config.ogImage || 'https://simply-switch.de/assets/logo_simply.png';
         setMetaTag('property', 'og:title', config.ogTitle || config.title);
         setMetaTag('property', 'og:description', config.ogDescription || config.description);
         setMetaTag('property', 'og:url', canonicalUrl);
         setMetaTag('property', 'og:type', config.type || 'website');
-        if (config.ogImage) {
-            setMetaTag('property', 'og:image', config.ogImage);
-        }
+        setMetaTag('property', 'og:image', sharingImage);
+        setMetaTag('property', 'og:locale', 'de_DE');
+        setMetaTag('property', 'og:site_name', 'Simply Switch - Sven Kegler Versicherungsmakler');
+
+        // 5. Twitter Card Meta-Tags
+        setMetaTag('name', 'twitter:card', 'summary_large_image');
+        setMetaTag('name', 'twitter:title', config.ogTitle || config.title);
+        setMetaTag('name', 'twitter:description', config.ogDescription || config.description);
+        setMetaTag('name', 'twitter:image', sharingImage);
     }, [config, ort.pathname]);
 };

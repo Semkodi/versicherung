@@ -1,10 +1,15 @@
 import React, { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import FormularNav from '@/komponenten/kontakt/FormularNav';
-import { UnterseitenHero, ScrollReveal } from '@/komponenten/layout';
-import { VergleichMaklerDirekt } from '@/komponenten/home';
+import { UnterseitenHero } from '@/komponenten/layout';
+import { usePageMetadata } from '@/hooks/usePageMetadata';
 
-import schadenHeroImg from '@/assets/bilder/013.jpeg';
+import schadenHeroImg from '@/assets/bilder/013.webp';
+
+const METADATA = {
+    title: "Schaden online melden | 24/7 Service | Simply Switch",
+    description: "Melde deinen Versicherungsschaden schnell und unkompliziert online bei Simply Switch. Sven Kegler übernimmt die komplette Regulierung mit der Versicherung.",
+};
 
 import { 
     Check, 
@@ -33,6 +38,7 @@ interface SchadenDatei {
 }
 
 const SchadenMelden = () => {
+    usePageMetadata(METADATA);
     const [schritt, setSchritt] = useState(1);
     const [schadensart, setSchadensart] = useState("");
     const [beschreibung, setBeschreibung] = useState("");
@@ -693,12 +699,6 @@ const SchadenMelden = () => {
                 </div>
             </section>
 
-
-            
-            {/* Schadensbeispiele & Makler-vs-Portal Vergleich */}
-            <ScrollReveal direction="up">
-                <VergleichMaklerDirekt />
-            </ScrollReveal>
 
             {/* Raster zur Alternativ-Navigation */}
             <FormularNav />

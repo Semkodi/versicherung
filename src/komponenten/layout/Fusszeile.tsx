@@ -77,6 +77,15 @@ const Fusszeile = () => {
                             <ul className="space-y-3.5 text-gray-400 text-sm">
                                 <li><Link to="/ueber-uns" className="hover:text-white transition-colors">Über uns</Link></li>
                                 <li><Link to="/termin-vereinbaren" className="hover:text-white transition-colors">Kontakt</Link></li>
+                                <li>
+                                    <button
+                                        type="button"
+                                        onClick={() => window.dispatchEvent(new CustomEvent('open-chatbot'))}
+                                        className="hover:text-white transition-colors cursor-pointer text-left flex items-center gap-1.5"
+                                    >
+                                        <span>💬 Digitaler Berater (Chat)</span>
+                                    </button>
+                                </li>
                                 <li><Link to="/schaden-melden" className="text-marke-highlight hover:text-white hover:underline transition-all duration-300 font-semibold">⚠️ Schaden melden</Link></li>
                             </ul>
                         </div>

@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence, useScroll, useMotionValueEvent } from 'framer-motion';
-import { Menu, X, User, ChevronDown, ShieldAlert, Home, ShieldCheck, GraduationCap, Mail, FileCheck, LogIn } from 'lucide-react';
+import { Menu, X, User, ChevronDown, ShieldAlert, Home, ShieldCheck, GraduationCap, Mail, FileCheck, LogIn, Phone, MessageSquare } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import logo from '@/assets/bilder/logo_simply.png';
 
@@ -8,12 +8,11 @@ import logo from '@/assets/bilder/logo_simply.png';
 interface NavSubItem { name: string; pfad: string; }
 interface NavLink { name: string; pfad: string; icon: React.ReactNode; sub?: NavSubItem[]; }
 
-// Moderne Dropdown-Komponente mit Framer Motion für den Desktop-Header (nicht gescrollt)
+// Moderne Dropdown-Komponente mit Framer Motion für den Desktop-Header
 const DropdownMenu = ({ link, aktiv }: { link: NavLink; aktiv: boolean }) => {
     const [offen, setOffen] = useState(false);
     const ref = useRef<HTMLDivElement>(null);
 
-    // Schließen bei Klick außerhalb
     useEffect(() => {
         const handler = (e: MouseEvent) => {
             if (ref.current && !ref.current.contains(e.target as Node)) {
@@ -27,15 +26,16 @@ const DropdownMenu = ({ link, aktiv }: { link: NavLink; aktiv: boolean }) => {
     return (
         <div
             ref={ref}
-            className="relative py-2"
+            className="relative py-1"
             onMouseEnter={() => setOffen(true)}
             onMouseLeave={() => setOffen(false)}
         >
             {/* Trigger-Link */}
             <Link
                 to={link.pfad}
-                className={`relative text-base font-bold transition-colors flex items-center gap-1.5 pb-1 ${aktiv ? 'text-[#1e5adb]' : 'text-text-haupt hover:text-[#1e5adb]'
-                    }`}
+                className={`relative text-[15px] font-bold transition-colors flex items-center gap-1.5 pb-1 ${
+                    aktiv ? 'text-[#1e5adb]' : 'text-text-haupt hover:text-[#1e5adb]'
+                }`}
             >
                 {link.name}
                 <motion.span
@@ -49,7 +49,7 @@ const DropdownMenu = ({ link, aktiv }: { link: NavLink; aktiv: boolean }) => {
                     <motion.span
                         layoutId="nav-indikator"
                         className="absolute bottom-0 left-0 right-0 h-[2.5px] bg-[#1e5adb] rounded-full"
-                        transition={{ type: 'spring' as const, stiffness: 500, damping: 35 }}
+                        transition={{ type: 'spring', stiffness: 500, damping: 35 }}
                     />
                 )}
             </Link>
@@ -61,35 +61,35 @@ const DropdownMenu = ({ link, aktiv }: { link: NavLink; aktiv: boolean }) => {
                         initial={{ scaleY: 0, opacity: 0.6 }}
                         animate={{ scaleY: 1, opacity: 1 }}
                         exit={{ scaleY: 0, opacity: 0 }}
-                        transition={{ duration: 0.28, ease: [0.32, 0.72, 0, 1] }}
+                        transition={{ duration: 0.22, ease: [0.32, 0.72, 0, 1] }}
                         style={{
                             transformOrigin: 'top center',
                             minWidth: '18rem',
                         }}
-                        className="absolute top-full left-1/2 -translate-x-1/2 mt-3 z-50"
+                        className="absolute top-full left-1/2 -translate-x-1/2 mt-2 z-50"
                     >
-                        <div className="bg-white border border-gray-200/50 rounded-2xl shadow-[0_16px_48px_rgba(2,10,57,0.08)] overflow-hidden">
+                        <div className="bg-white border border-gray-200/70 rounded-2xl shadow-[0_16px_48px_rgba(2,10,57,0.12)] overflow-hidden">
                             <div className="h-[2px] w-full bg-gradient-to-r from-[#1e5adb] via-[#3b7ef8] to-[#0253ee]" />
-                            <div className="py-2.5 px-1">
+                            <div className="py-2 px-1">
                                 {link.sub!.map((subItem, idx) => (
                                     <motion.span
                                         key={subItem.name}
-                                        initial={{ opacity: 0, y: -10 }}
+                                        initial={{ opacity: 0, y: -6 }}
                                         animate={{ opacity: 1, y: 0 }}
                                         transition={{
-                                            delay: 0.05 + idx * 0.055,
-                                            duration: 0.22,
+                                            delay: 0.03 + idx * 0.04,
+                                            duration: 0.18,
                                             ease: [0.22, 1, 0.36, 1],
                                         }}
                                         style={{ display: 'block' }}
                                     >
                                         {subItem.name === 'Kontakt aufnehmen' && (
-                                            <span className="block mx-4 my-2 border-t border-gray-100" />
+                                            <span className="block mx-4 my-1.5 border-t border-gray-100" />
                                         )}
                                         <Link
                                             to={subItem.pfad}
                                             onClick={() => setOffen(false)}
-                                            className={`group flex items-center gap-3.5 px-4 py-2.5 text-[15px] font-bold transition-all duration-200 rounded-xl hover:translate-x-1 ${
+                                            className={`group flex items-center gap-3 px-3.5 py-2 text-sm font-semibold transition-all duration-200 rounded-xl hover:translate-x-1 ${
                                                 subItem.name === 'Kontakt aufnehmen'
                                                     ? 'text-[#1e5adb] hover:bg-[#e8effd]/70'
                                                     : 'text-gray-600 hover:text-[#1e5adb] hover:bg-[#1e5adb]/5'
@@ -118,15 +118,35 @@ const Navigationsleiste = () => {
     const [expandedMenu, setExpandedMenu] = useState<string | null>(null);
 
     const aktuellerOrt = useLocation();
-    const istStartseite = aktuellerOrt.pathname === '/' || aktuellerOrt.pathname === '/versicherung/' || aktuellerOrt.pathname === '/versicherung';
+    const istStartseite = aktuellerOrt.pathname === '/';
 
     const { scrollY } = useScroll();
 
     useMotionValueEvent(scrollY, "change", (latest) => {
-        setIstGescrollt(latest > 100);
+        setIstGescrollt(latest > 60);
         const gesamtHoehe = document.documentElement.scrollHeight - window.innerHeight;
         setScrollFortschritt(gesamtHoehe > 0 ? Math.min(100, Math.round((latest / gesamtHoehe) * 100)) : 0);
     });
+
+    // Menü schließen bei Routenwechsel (während Render)
+    const [prevOrt, setPrevOrt] = useState(aktuellerOrt.pathname);
+    if (prevOrt !== aktuellerOrt.pathname) {
+        setPrevOrt(aktuellerOrt.pathname);
+        setMenueOffen(false);
+        setExpandedMenu(null);
+    }
+
+    // Body Scroll sperren wenn mobiles Menü geöffnet ist
+    useEffect(() => {
+        if (menueOffen) {
+            document.body.style.overflow = 'hidden';
+        } else {
+            document.body.style.overflow = '';
+        }
+        return () => {
+            document.body.style.overflow = '';
+        };
+    }, [menueOffen]);
 
     const toggleMenu = () => {
         setMenueOffen(!menueOffen);
@@ -139,11 +159,11 @@ const Navigationsleiste = () => {
 
     const handleNavClick = (pfad: string) => {
         const [pfadName, hashPart] = pfad.split('#');
-        if (aktuellerOrt.pathname === pfadName || (pfadName === '/' && (aktuellerOrt.pathname === '/versicherung' || aktuellerOrt.pathname === '/versicherung/'))) {
+        if (aktuellerOrt.pathname === pfadName) {
             if (hashPart) {
                 const element = document.getElementById(hashPart);
                 if (element) {
-                    const yOffset = -120;
+                    const yOffset = -90;
                     const y = element.getBoundingClientRect().top + window.scrollY + yOffset;
                     window.scrollTo({ top: y, behavior: 'smooth' });
                 }
@@ -200,75 +220,27 @@ const Navigationsleiste = () => {
         }
     ];
 
-    // Varianten für das schwebende Popup-Menü
-    const menuVariants = {
-        closed: {
-            opacity: 0,
-            scale: 0.8,
-            y: -50,
-            transition: {
-                type: "spring" as const,
-                stiffness: 300,
-                damping: 30,
-                when: "afterChildren",
-                staggerChildren: 0.05,
-                staggerDirection: -1
-            }
-        },
-        open: {
-            opacity: 1,
-            scale: 1,
-            y: 0,
-            transition: {
-                type: "spring" as const,
-                stiffness: 300,
-                damping: 30,
-                when: "beforeChildren",
-                staggerChildren: 0.1
-            }
-        }
-    };
-
-    const itemVariants = {
-        closed: {
-            y: 20,
-            opacity: 0,
-            scale: 0.8
-        },
-        open: {
-            y: 0,
-            opacity: 1,
-            scale: 1,
-            transition: {
-                type: "spring" as const,
-                stiffness: 400,
-                damping: 25
-            }
-        }
-    };
-
-
     return (
         <>
-            {/* Desktop & Normaler Header - bleibt beim Scrollen fixiert und wird kleiner */}
+            {/* Header: Immer schlank & kompakt von Anfang an */}
             <header
-                className={`fixed w-full z-50 top-0 left-0 right-0 border-b transition-all duration-300 ${
+                className={`fixed w-full z-50 top-0 left-0 right-0 border-b transition-all duration-200 ${
                     istGescrollt 
-                        ? 'bg-[#dde1e6]/95 backdrop-blur-md shadow-md border-gray-300/60' 
-                        : 'bg-[#dde1e6] border-gray-300/40'
+                        ? 'bg-[#dde1e6]/95 backdrop-blur-md shadow-md border-gray-300/70' 
+                        : 'bg-[#dde1e6] border-gray-300/50'
                 }`}
             >
-                {/* Scroll-Fortschrittsbalken am unteren Rand der Navbar */}
+                {/* Scroll-Fortschrittsbalken */}
                 <motion.div
-                    className="absolute bottom-0 left-0 h-[3px] bg-gradient-to-r from-[#1e5adb] via-[#3b7ef8] to-[#0253ee] z-50 origin-left rounded-r-full"
+                    className="absolute bottom-0 left-0 h-[2.5px] bg-gradient-to-r from-[#1e5adb] via-[#3b7ef8] to-[#0253ee] z-50 origin-left rounded-r-full"
                     style={{ width: `${scrollFortschritt}%` }}
                     transition={{ ease: 'linear', duration: 0.1 }}
                 />
 
-                {/* Hauptnavigation */}
-                <div className={`transition-all duration-300 ${istGescrollt ? 'py-2 md:py-3' : 'py-4 md:py-6'}`}>
-                    <div className="w-full px-4 md:px-8 flex items-center justify-between">
-                        {/* Logo ganz links */}
+                {/* Hauptnavigation - kompakt gehalten */}
+                <div className={`transition-all duration-200 ${istGescrollt ? 'py-1.5 sm:py-2 lg:py-2.5' : 'py-2 sm:py-2.5 lg:py-3'}`}>
+                    <div className="w-full max-w-[1650px] mx-auto px-4 sm:px-6 lg:px-10 flex items-center justify-between">
+                        {/* Logo */}
                         <Link
                             to="/"
                             className="flex items-center shrink-0 relative z-10"
@@ -277,14 +249,12 @@ const Navigationsleiste = () => {
                             <img
                                 src={logo}
                                 alt="simply switch logo"
-                                className={`w-auto object-contain transition-all duration-300 ${
-                                    istGescrollt ? 'h-12 md:h-14' : 'h-20 md:h-24'
-                                }`}
+                                className="w-auto object-contain transition-all duration-200 h-9 sm:h-10 lg:h-12"
                             />
                         </Link>
 
                         {/* Desktop-Navigation in der Mitte */}
-                        <nav className="hidden lg:flex items-center gap-10 xl:gap-14">
+                        <nav className="hidden lg:flex items-center gap-7 xl:gap-10">
                             {navigationsLinks.map((link) => {
                                 const aktiv = link.pfad === '/'
                                     ? aktuellerOrt.pathname === '/'
@@ -312,17 +282,16 @@ const Navigationsleiste = () => {
                                             key={link.name}
                                             to={link.pfad}
                                             onClick={() => handleNavClick(link.pfad)}
-                                            className={`relative text-base font-bold transition-colors pb-1 ${istAktiv
-                                                    ? 'text-[#1e5adb]'
-                                                    : 'text-text-haupt hover:text-[#1e5adb]'
-                                                }`}
+                                            className={`relative text-[15px] font-bold transition-colors pb-1 ${
+                                                istAktiv ? 'text-[#1e5adb]' : 'text-text-haupt hover:text-[#1e5adb]'
+                                            }`}
                                         >
                                             {link.name}
                                             {istAktiv && (
                                                 <motion.span
                                                     layoutId="nav-indikator"
                                                     className="absolute bottom-0 left-0 right-0 h-[2.5px] bg-[#1e5adb] rounded-full"
-                                                    transition={{ type: 'spring' as const, stiffness: 500, damping: 35 }}
+                                                    transition={{ type: 'spring', stiffness: 500, damping: 35 }}
                                                 />
                                             )}
                                         </Link>
@@ -334,17 +303,16 @@ const Navigationsleiste = () => {
                                         key={link.name}
                                         to={link.pfad}
                                         onClick={() => handleNavClick(link.pfad)}
-                                        className={`relative text-base font-bold transition-colors pb-1 ${aktiv
-                                                ? 'text-[#1e5adb]'
-                                                : 'text-text-haupt hover:text-[#1e5adb]'
-                                            }`}
+                                        className={`relative text-[15px] font-bold transition-colors pb-1 ${
+                                            aktiv ? 'text-[#1e5adb]' : 'text-text-haupt hover:text-[#1e5adb]'
+                                        }`}
                                     >
                                         {link.name}
                                         {aktiv && (
                                             <motion.span
                                                 layoutId="nav-indikator"
                                                 className="absolute bottom-0 left-0 right-0 h-[2.5px] bg-[#1e5adb] rounded-full"
-                                                transition={{ type: 'spring' as const, stiffness: 500, damping: 35 }}
+                                                transition={{ type: 'spring', stiffness: 500, damping: 35 }}
                                             />
                                         )}
                                     </Link>
@@ -356,186 +324,213 @@ const Navigationsleiste = () => {
                         <div className="hidden lg:flex items-center gap-3">
                             <Link
                                 to="/schaden-melden"
-                                className="flex items-center gap-2 px-5 py-2.5 bg-orange-500 hover:bg-orange-600 text-white text-sm font-bold rounded-lg transition-all duration-300 shadow-md hover:shadow-lg"
+                                className="flex items-center gap-1.5 px-4 py-2 bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold rounded-lg transition-all duration-200 shadow-sm hover:shadow-md"
                             >
-                                <ShieldAlert className="w-4 h-4 text-red-200" />
+                                <ShieldAlert className="w-3.5 h-3.5 text-orange-200" />
                                 <span>Schaden melden</span>
                             </Link>
                             <a
                                 href="https://login.simplr.de/"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex items-center gap-2 px-5 py-2.5 bg-marke-primaer text-white text-sm font-semibold rounded-lg hover:bg-marke-primaer-hover transition-colors"
+                                className="flex items-center gap-1.5 px-4 py-2 bg-marke-primaer text-white text-xs font-semibold rounded-lg hover:bg-marke-primaer-hover transition-colors shadow-sm"
                             >
                                 <span>Kundenlogin</span>
-                                <User className="w-4 h-4" />
+                                <LogIn className="w-3.5 h-3.5" />
                             </a>
                         </div>
 
-                        {/* Mobile Menü Button (wird bei Topbar angezeigt) */}
+                        {/* Mobile & Tablet Hamburger Button */}
                         <button
-                            className="lg:hidden p-2 text-text-haupt hover:bg-gray-50 rounded-lg transition-colors cursor-pointer"
+                            type="button"
+                            className="lg:hidden p-2 text-text-haupt hover:bg-gray-200/70 active:bg-gray-300/80 rounded-xl transition-colors cursor-pointer flex items-center justify-center"
                             onClick={toggleMenu}
                             aria-label={menueOffen ? 'Menü schließen' : 'Menü öffnen'}
                             aria-expanded={menueOffen}
                         >
-                            {menueOffen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+                            {menueOffen ? <X className="w-6 h-6 text-gray-800" /> : <Menu className="w-6 h-6 text-gray-800" />}
                         </button>
                     </div>
                 </div>
             </header>
 
-            {/* Schwebender Hamburger Button nicht mehr benötigt, da Leiste fixiert bleibt */}
-
-            {/* Schwebendes Popup-Menü */}
+            {/* Modernes, scrollbares Slide-Over Mobile & Tablet Menü */}
             <AnimatePresence>
                 {menueOffen && (
                     <>
-                        {/* Backdrop */}
+                        {/* Dunkles Backdrop mit Blur */}
                         <motion.div
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
                             exit={{ opacity: 0 }}
-                            className="fixed inset-0 bg-[#0a1930]/40 backdrop-blur-md z-45"
+                            transition={{ duration: 0.2 }}
+                            className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[9998]"
                             onClick={toggleMenu}
                         />
 
-                        {/* Menü-Container */}
+                        {/* Slide-in Menü Container von Rechts */}
                         <motion.div
-                            variants={menuVariants}
-                            initial="closed"
-                            animate="open"
-                            exit="closed"
-                            className="fixed top-24 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-lg"
+                            initial={{ x: '100%' }}
+                            animate={{ x: 0 }}
+                            exit={{ x: '100%' }}
+                            transition={{ type: 'spring', damping: 28, stiffness: 300 }}
+                            className="fixed top-0 right-0 bottom-0 w-full max-w-sm sm:max-w-md bg-white z-[9999] shadow-2xl flex flex-col overflow-hidden"
                         >
-                            <div className="relative bg-white/95 border border-white/20 rounded-[2.5rem] p-8 shadow-2xl backdrop-blur-xl">
-                                {/* Schließen Button */}
-                                <motion.button
+                            {/* Menü Header */}
+                            <div className="p-4 sm:p-5 border-b border-gray-100 flex items-center justify-between bg-gray-50/70">
+                                <img
+                                    src={logo}
+                                    alt="simply switch logo"
+                                    className="h-8 sm:h-9 w-auto object-contain"
+                                />
+                                <button
                                     onClick={toggleMenu}
-                                    className="absolute top-6 right-6 p-2 text-text-haupt hover:text-red-500 rounded-full hover:bg-gray-100 cursor-pointer"
-                                    whileHover={{ scale: 1.1, rotate: 90 }}
-                                    whileTap={{ scale: 0.9 }}
+                                    className="p-2 text-gray-600 hover:text-gray-900 hover:bg-gray-200/80 rounded-full transition-colors cursor-pointer"
+                                    aria-label="Menü schließen"
                                 >
                                     <X className="w-5 h-5" />
-                                </motion.button>
+                                </button>
+                            </div>
 
-                                {/* Menüpunkte */}
-                                <div className="space-y-4 mt-8">
-                                    {navigationsLinks.map((item) => (
-                                        <motion.div
-                                            key={item.name}
-                                            variants={itemVariants}
-                                            whileHover={{ scale: 1.01, x: 4 }}
-                                            whileTap={{ scale: 0.99 }}
-                                            className="w-full"
-                                        >
-                                            {item.sub ? (
-                                                <div>
-                                                    <button
-                                                        onClick={() => toggleExpand(item.name)}
-                                                        className="flex items-center justify-between w-full p-4 rounded-2xl hover:bg-gray-50 transition-colors group cursor-pointer text-left"
-                                                    >
-                                                        <div className="flex items-center space-x-4">
-                                                            <div className="text-[#1e5adb] group-hover:scale-110 transition-transform">
-                                                                {item.icon}
-                                                            </div>
-                                                            <span className="text-lg font-bold text-text-haupt group-hover:text-[#1e5adb] transition-colors">
-                                                                {item.name}
-                                                            </span>
-                                                        </div>
-                                                        <ChevronDown className={`w-5 h-5 text-gray-400 transition-transform ${expandedMenu === item.name ? 'rotate-180' : ''}`} />
-                                                    </button>
-                                                    
-                                                    <AnimatePresence>
-                                                        {expandedMenu === item.name && (
-                                                            <motion.div
-                                                                initial={{ height: 0, opacity: 0 }}
-                                                                animate={{ height: 'auto', opacity: 1 }}
-                                                                exit={{ height: 0, opacity: 0 }}
-                                                                className="pl-12 space-y-2 mt-2 overflow-hidden border-l border-gray-100 ml-6"
-                                                            >
-                                                                {item.sub.map((subItem, idx) => (
-                                                                    <Link
-                                                                        key={idx}
-                                                                        to={subItem.pfad}
-                                                                        onClick={toggleMenu}
-                                                                        className="block py-2 text-base font-semibold text-gray-600 hover:text-[#1e5adb] transition-colors"
-                                                                    >
-                                                                        {subItem.name}
-                                                                    </Link>
-                                                                ))}
-                                                            </motion.div>
-                                                        )}
-                                                    </AnimatePresence>
-                                                </div>
-                                            ) : (
-                                                <Link
-                                                    to={item.pfad}
-                                                    onClick={() => {
-                                                        handleNavClick(item.pfad);
-                                                        toggleMenu();
-                                                    }}
-                                                    className="flex items-center space-x-4 p-4 rounded-2xl hover:bg-gray-50 transition-colors group"
+                            {/* Scrollbarer Navigationsbereich */}
+                            <div className="flex-1 overflow-y-auto px-4 py-4 space-y-1.5">
+                                {navigationsLinks.map((item) => {
+                                    const istAktiv = item.pfad === '/'
+                                        ? aktuellerOrt.pathname === '/'
+                                        : (item.pfad === '/ueber-uns'
+                                            ? aktuellerOrt.pathname === '/ueber-uns'
+                                            : aktuellerOrt.pathname.startsWith(item.pfad.split('#')[0]));
+
+                                    if (item.sub) {
+                                        const isExpanded = expandedMenu === item.name;
+                                        return (
+                                            <div key={item.name} className="rounded-xl overflow-hidden">
+                                                <button
+                                                    onClick={() => toggleExpand(item.name)}
+                                                    className={`flex items-center justify-between w-full p-3 rounded-xl transition-colors cursor-pointer text-left ${
+                                                        istAktiv ? 'bg-blue-50/80 text-[#1e5adb]' : 'hover:bg-gray-50 text-gray-800'
+                                                    }`}
                                                 >
-                                                    <div className="text-[#1e5adb] group-hover:scale-110 transition-transform">
-                                                        {item.icon}
+                                                    <div className="flex items-center gap-3">
+                                                        <div className={istAktiv ? 'text-[#1e5adb]' : 'text-gray-500'}>
+                                                            {item.icon}
+                                                        </div>
+                                                        <span className="text-base font-bold">
+                                                            {item.name}
+                                                        </span>
                                                     </div>
-                                                    <span className="text-lg font-bold text-text-haupt group-hover:text-[#1e5adb] transition-colors">
-                                                        {item.name}
-                                                    </span>
-                                                </Link>
-                                            )}
-                                        </motion.div>
-                                    ))}
-                                    
-                                    {/* Schaden Melden & Kundenlogin im mobilen Menü */}
-                                    <motion.div variants={itemVariants} className="pt-4 border-t border-gray-100 grid grid-cols-2 gap-4">
+                                                    <ChevronDown
+                                                        className={`w-4 h-4 transition-transform duration-200 ${
+                                                            isExpanded ? 'rotate-180 text-[#1e5adb]' : 'text-gray-400'
+                                                        }`}
+                                                    />
+                                                </button>
+
+                                                {/* Akkordeon Unterpunkte */}
+                                                <AnimatePresence>
+                                                    {isExpanded && (
+                                                        <motion.div
+                                                            initial={{ height: 0, opacity: 0 }}
+                                                            animate={{ height: 'auto', opacity: 1 }}
+                                                            exit={{ height: 0, opacity: 0 }}
+                                                            transition={{ duration: 0.2 }}
+                                                            className="pl-9 pr-2 py-1 space-y-1 bg-gray-50/50 rounded-b-xl border-l-2 border-[#1e5adb] ml-4 my-1"
+                                                        >
+                                                            {item.sub.map((subItem) => (
+                                                                <Link
+                                                                    key={subItem.name}
+                                                                    to={subItem.pfad}
+                                                                    onClick={() => {
+                                                                        handleNavClick(subItem.pfad);
+                                                                        toggleMenu();
+                                                                    }}
+                                                                    className={`block py-2 px-2 text-sm font-semibold rounded-lg transition-colors ${
+                                                                        subItem.name === 'Kontakt aufnehmen'
+                                                                            ? 'text-[#1e5adb] font-bold hover:bg-blue-100/50'
+                                                                            : 'text-gray-600 hover:text-[#1e5adb] hover:bg-white'
+                                                                    }`}
+                                                                >
+                                                                    {subItem.name}
+                                                                </Link>
+                                                            ))}
+                                                        </motion.div>
+                                                    )}
+                                                </AnimatePresence>
+                                            </div>
+                                        );
+                                    }
+
+                                    return (
+                                        <Link
+                                            key={item.name}
+                                            to={item.pfad}
+                                            onClick={() => {
+                                                handleNavClick(item.pfad);
+                                                toggleMenu();
+                                            }}
+                                            className={`flex items-center gap-3 p-3 rounded-xl transition-colors ${
+                                                istAktiv
+                                                    ? 'bg-blue-50 text-[#1e5adb] font-bold'
+                                                    : 'text-gray-800 hover:bg-gray-50 font-semibold'
+                                            }`}
+                                        >
+                                            <div className={istAktiv ? 'text-[#1e5adb]' : 'text-gray-500'}>
+                                                {item.icon}
+                                            </div>
+                                            <span className="text-base">
+                                                {item.name}
+                                            </span>
+                                        </Link>
+                                    );
+                                })}
+
+                                {/* Schnellaktionen im mobilen Menü */}
+                                <div className="pt-4 mt-3 border-t border-gray-100 space-y-2.5">
+                                    <span className="text-[11px] font-bold uppercase tracking-wider text-gray-400 px-2 block">
+                                        Schnellzugriff
+                                    </span>
+                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                                         <Link
                                             to="/schaden-melden"
                                             onClick={toggleMenu}
-                                            className="flex items-center justify-center gap-2 py-3 bg-orange-500 hover:bg-orange-600 text-white text-sm font-bold rounded-xl transition-all shadow-sm"
+                                            className="flex items-center justify-center gap-2 py-2.5 px-3 bg-orange-500 hover:bg-orange-600 text-white text-sm font-bold rounded-xl transition-all shadow-sm active:scale-98"
                                         >
-                                            <ShieldAlert className="w-4 h-4 text-red-200" />
-                                            <span>Schaden</span>
+                                            <ShieldAlert className="w-4 h-4 text-orange-200" />
+                                            <span>Schaden melden</span>
                                         </Link>
                                         <a
                                             href="https://login.simplr.de/"
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="flex items-center justify-center gap-2 py-3 bg-marke-primaer text-white text-sm font-semibold rounded-xl hover:bg-marke-primaer-hover transition-all"
+                                            className="flex items-center justify-center gap-2 py-2.5 px-3 bg-marke-primaer hover:bg-marke-primaer-hover text-white text-sm font-semibold rounded-xl transition-all shadow-sm active:scale-98"
                                         >
                                             <span>Kundenlogin</span>
                                             <LogIn className="w-4 h-4" />
                                         </a>
-                                    </motion.div>
+                                    </div>
+                                    <button
+                                        type="button"
+                                        onClick={() => {
+                                            toggleMenu();
+                                            window.dispatchEvent(new CustomEvent('open-chatbot'));
+                                        }}
+                                        className="w-full flex items-center justify-center gap-2 py-2.5 px-3 bg-blue-50/90 hover:bg-blue-100/90 text-[#1e5adb] text-sm font-bold rounded-xl transition-all border border-blue-200/60 shadow-xs cursor-pointer active:scale-98"
+                                    >
+                                        <MessageSquare className="w-4 h-4" />
+                                        <span>Digitaler Berater (Chat)</span>
+                                    </button>
                                 </div>
+                            </div>
 
-                                {/* Deko-Elemente */}
-                                <motion.div
-                                    className="absolute -top-2 -left-2 w-4 h-4 bg-[#1e5adb] rounded-full"
-                                    animate={{
-                                        scale: [1, 1.2, 1],
-                                        opacity: [0.5, 1, 0.5]
-                                    }}
-                                    transition={{
-                                        duration: 2,
-                                        repeat: Infinity,
-                                        ease: "easeInOut"
-                                    }}
-                                />
-                                <motion.div
-                                    className="absolute -bottom-2 -right-2 w-3 h-3 bg-orange-400 rounded-full"
-                                    animate={{
-                                        scale: [1, 1.3, 1],
-                                        opacity: [0.3, 0.8, 0.3]
-                                    }}
-                                    transition={{
-                                        duration: 2.5,
-                                        repeat: Infinity,
-                                        ease: "easeInOut",
-                                        delay: 0.5
-                                    }}
-                                />
+                            {/* Menü Footer mit Kontaktdaten */}
+                            <div className="p-4 border-t border-gray-100 bg-gray-50/80">
+                                <a
+                                    href="tel:+496436921334"
+                                    className="flex items-center justify-center gap-2 py-2 text-xs font-semibold text-gray-600 hover:text-[#1e5adb] transition-colors"
+                                >
+                                    <Phone className="w-3.5 h-3.5 text-[#1e5adb]" />
+                                    <span>Tel: 06436 921 334</span>
+                                </a>
                             </div>
                         </motion.div>
                     </>

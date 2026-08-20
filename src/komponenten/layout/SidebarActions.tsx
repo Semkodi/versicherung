@@ -1,9 +1,14 @@
 import { Calendar } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 
 const SidebarActions = () => {
+    const location = useLocation();
+
+    // Auf der Terminvereinbaren-Seite selbst ausblenden
+    if (location.pathname === '/termin-vereinbaren') return null;
+
     return (
-        <div className="fixed right-0 top-[60%] -translate-y-1/2 z-50 flex flex-col gap-1 items-end select-none">
+        <div className="fixed right-0 top-[60%] -translate-y-1/2 z-40 flex flex-col gap-1 items-end select-none">
 
             {/* Termin */}
             <Link

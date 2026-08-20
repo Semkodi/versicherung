@@ -2,18 +2,23 @@ import { useState } from 'react';
 
 type Variant = 'A' | 'B';
 
-export default function useVariant(): { variant: Variant; setVariant: (v: Variant) => void } {
-    const [variant, setVariantState] = useState<Variant>(() => {
+function getInitialVariant(): Variant {
+    try {
         if (typeof window === 'undefined') return 'A';
-        try {
-            const url = new URL(window.location.href);
-            const param = url.searchParams.get('variant');
-            const stored = localStorage.getItem('site_variant');
-            return (param === 'B' || stored === 'B') ? 'B' : 'A';
-        } catch {
-            return 'A';
+        const url = new URL(window.location.href);
+        const param = url.searchParams.get('variant');
+        const stored = localStorage.getItem('site_variant');
+        if (param === 'B' || stored === 'B') {
+            return 'B';
         }
-    });
+        return 'A';
+    } catch {
+        return 'A';
+    }
+}
+
+export default function useVariant(): { variant: Variant; setVariant: (v: Variant) => void } {
+    const [variant, setVariantState] = useState<Variant>(getInitialVariant);
 
     const setVariant = (v: Variant) => {
         try {

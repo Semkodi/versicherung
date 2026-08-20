@@ -4,12 +4,12 @@ import { Check, ArrowRight } from 'lucide-react';
 import FormularNav from '@/komponenten/kontakt/FormularNav';
 import { UnterseitenHero } from '@/komponenten/layout';
 import { usePageMetadata } from '@/hooks/usePageMetadata';
-import kontaktHeroImg from '@/assets/bilder/013.jpeg';
+import kontaktHeroImg from '@/assets/bilder/013.webp';
 
 
 const METADATA = {
-    title: "Termin vereinbaren | Sven Kegler Versicherungsmakler",
-    description: "Vereinbare deinen Wunschtermin zur Online-Videoberatung, Telefonberatung oder einem persönlichen Gespräch vor Ort in Elbtal.",
+    title: "Wunschtermin vereinbaren | Simply Switch – Sven Kegler",
+    description: "Vereinbare deinen Wunschtermin bei Simply Switch zur Online-Videoberatung, Telefonberatung oder einem persönlichen Gespräch vor Ort in Elbtal.",
 };
 
 const TerminVereinbaren = () => {
@@ -76,36 +76,36 @@ const TerminVereinbaren = () => {
             />
             
             {/* Formular & Kontakt-Info */}
-            <section id="terminformular" className="py-16 bg-hintergrund-alt relative scroll-mt-24">
-                <div className="max-w-[1650px] mx-auto px-6 lg:px-12 relative z-10">
-                    <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+            <section id="terminformular" className="py-12 sm:py-16 pb-24 bg-hintergrund-alt relative scroll-mt-24">
+                <div className="max-w-[1650px] mx-auto px-3 sm:px-6 lg:px-12 relative z-10">
+                    <div className="grid lg:grid-cols-12 gap-8 lg:gap-16 items-start">
                         
                         {/* Formular-Spalte (Links) */}
                         <div className="lg:col-span-8">
-                            <h2 className="text-4xl md:text-5xl font-normal text-[#020A39] tracking-tight">
+                            <h2 className="text-3xl sm:text-4xl md:text-5xl font-normal text-[#020A39] tracking-tight">
                                 Termin vereinbaren
                             </h2>
-                            <div className="w-16 h-[3px] bg-[#0253ee] mt-4 mb-6" />
+                            <div className="w-16 h-[3px] bg-[#0253ee] mt-3 sm:mt-4 mb-6" />
 
-                            <p className="text-gray-600 text-sm md:text-base leading-relaxed mb-10 max-w-3xl">
+                            <p className="text-gray-600 text-sm md:text-base leading-relaxed mb-8 max-w-3xl">
                                 Wir sind für dich da bei der Suche nach der passenden Versicherungslösung, bei der Verwaltung deiner Unterlagen und natürlich auch im Schadensfall. Buche deinen Wunschtermin direkt online über Calendly oder sende uns eine individuelle Anfrage über das Formular.
                             </p>
 
                             {/* Tab-Auswahl */}
-                            <div className="flex bg-gray-100 p-1.5 rounded-2xl max-w-md mb-8 border border-gray-200/80">
+                            <div className="flex bg-gray-100 p-1.5 rounded-2xl max-w-md mb-6 sm:mb-8 border border-gray-200/80">
                                 <button
                                     onClick={() => setAktiverTab('calendly')}
-                                    className={`flex-1 py-3 text-sm font-bold rounded-xl transition-all cursor-pointer ${
+                                    className={`flex-1 py-2.5 sm:py-3 text-xs sm:text-sm font-bold rounded-xl transition-all cursor-pointer ${
                                         aktiverTab === 'calendly'
                                             ? 'bg-white text-[#0253ee] shadow-sm'
                                             : 'text-gray-500 hover:text-gray-900'
                                     }`}
                                 >
-                                    Online Wunschtermin buchen
+                                    Online Wunschtermin
                                 </button>
                                 <button
                                     onClick={() => setAktiverTab('formular')}
-                                    className={`flex-1 py-3 text-sm font-bold rounded-xl transition-all cursor-pointer ${
+                                    className={`flex-1 py-2.5 sm:py-3 text-xs sm:text-sm font-bold rounded-xl transition-all cursor-pointer ${
                                         aktiverTab === 'formular'
                                             ? 'bg-white text-[#0253ee] shadow-sm'
                                             : 'text-gray-500 hover:text-gray-900'
@@ -116,15 +116,15 @@ const TerminVereinbaren = () => {
                             </div>
 
                             {aktiverTab === 'calendly' ? (
-                                <div className="w-full bg-white rounded-3xl border border-gray-200/60 overflow-hidden shadow-sm p-1.5">
+                                <div className="w-full bg-white rounded-2xl sm:rounded-3xl border border-gray-200/70 overflow-hidden shadow-sm">
                                     <iframe
-                                        src="https://calendly.com/kegler/dein-persoenliches-gespraech-mit-sven?hide_landing_page_details=1&hide_gdpr_banner=1"
+                                        src="https://calendly.com/kegler/dein-persoenliches-gespraech-mit-sven?hide_landing_page_details=1&hide_gdpr_banner=1&primary_color=0253ee"
                                         width="100%"
-                                        height="900px"
+                                        height="100%"
                                         frameBorder="0"
                                         title="Calendly Terminvereinbarung"
-                                        className="w-full rounded-2xl"
-                                        scrolling="no"
+                                        className="w-full h-[850px] sm:h-[950px] md:h-[1050px] lg:h-[900px] rounded-2xl border-0"
+                                        scrolling="auto"
                                     />
                                 </div>
                             ) : !wurdeGesendet ? (
@@ -342,8 +342,9 @@ const TerminVereinbaren = () => {
                                 <div className="border-t border-gray-200 pt-6">
                                     <h5 className="font-bold text-xs text-gray-900 uppercase tracking-wider mb-3">Bürozeiten / Erreichbarkeit</h5>
                                     <p className="text-xs text-gray-500 leading-relaxed font-normal">
-                                        Montag – Freitag: 08:30 – 18:00 Uhr <br />
-                                        Sowie nach individueller Vereinbarung auch am Abend oder Wochenende.
+                                        Montag – Donnerstag: 10:00 – 17:00 Uhr <br />
+                                        Freitag: 10:00 – 13:00 Uhr <br />
+                                        Sowie nach Vereinbarung am Abend oder Wochenende.
                                     </p>
                                 </div>
                             </div>

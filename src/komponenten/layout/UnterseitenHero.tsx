@@ -53,8 +53,8 @@ const UnterseitenHero = ({
 
             <div className="unterseiten-hero__verlauf" aria-hidden="true" />
 
-            <div className="max-w-[1650px] mx-auto px-6 lg:px-12 relative z-10 w-full">
-                <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center min-h-[530px]">
+            <div className="max-w-[1650px] mx-auto px-4 sm:px-6 lg:px-12 relative z-10 w-full">
+                <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center min-h-0 sm:min-h-[500px]">
                     <motion.div
                         initial={{ opacity: 0, x: -40 }}
                         animate={{ opacity: 1, x: 0 }}
@@ -65,7 +65,7 @@ const UnterseitenHero = ({
                             {label}
                         </span>
 
-                        <h1 className="text-[2.4rem] md:text-[3.5rem] lg:text-[4.2rem] font-extrabold text-text-haupt leading-[1.15] mb-6 tracking-tight">
+                        <h1 className="text-2xl sm:text-4xl lg:text-[4.2rem] font-extrabold text-text-haupt leading-[1.2] lg:leading-[1.15] mb-4 sm:mb-6 tracking-tight">
                             {titel}<br />
                             <span className={istRot
                                 ? 'bg-gradient-to-r from-red-500 to-rose-600 bg-clip-text text-transparent'
@@ -75,7 +75,7 @@ const UnterseitenHero = ({
                             </span>
                         </h1>
 
-                        <p className="text-base md:text-xl text-text-neben mb-8 max-w-xl font-normal leading-relaxed">
+                        <p className="text-base md:text-xl text-text-neben mb-6 sm:mb-8 max-w-xl font-normal leading-relaxed">
                             {beschreibung}
                         </p>
 

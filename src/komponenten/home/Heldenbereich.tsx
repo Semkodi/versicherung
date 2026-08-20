@@ -2,10 +2,10 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, Check, Pause, Play } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import heroImg from '@/assets/bilder/013.jpeg';
+import heroImg from '@/assets/bilder/013.webp';
 
 import privatImg from '@/assets/bilder/haftpflicht_card.webp';
-import beamteImg from '@/assets/bilder/011.jpeg';
+import beamteImg from '@/assets/bilder/011.webp';
 
 import '@/styles/heldenbereich.css';
 
@@ -137,7 +137,7 @@ const Heldenbereich = () => {
     const aktuellerSlideInhalt = slides[aktiverSlide];
 
     return (
-        <section className={`relative pt-40 pb-24 md:pt-122 md:pb-2 bg-gradient-to-br from-[#f8f9fc] to-[#eef2f9] overflow-hidden min-h-[900px] lg:min-h-[1050px] flex items-center ${aktuellerSlideInhalt.vollflaechig ? 'heldenbereich--portrait-aktiv' : ''}`}>
+        <section className={`relative pt-20 pb-12 sm:pt-24 sm:pb-16 lg:pt-28 lg:pb-20 bg-gradient-to-br from-[#f8f9fc] to-[#eef2f9] overflow-hidden min-h-0 sm:min-h-[640px] lg:min-h-[920px] flex items-center ${aktuellerSlideInhalt.vollflaechig ? 'heldenbereich--portrait-aktiv' : ''}`}>
             <AnimatePresence mode="wait" custom={richtung}>
                 {aktuellerSlideInhalt.vollflaechig ? (
                     <motion.div
@@ -160,10 +160,10 @@ const Heldenbereich = () => {
                 ) : null}
             </AnimatePresence>
 
-            <div className="max-w-[1650px] mx-auto px-6 lg:px-12 relative z-10 w-full">
+            <div className="max-w-[1650px] mx-auto px-4 sm:px-6 lg:px-12 relative z-10 w-full">
 
                 {/* Split-Slide-Layout */}
-                <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center min-h-[530px]">
+                <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center min-h-0 sm:min-h-[500px]">
 
                     {/* LINKE SEITE: Text schiebt von links herein */}
                     <AnimatePresence mode="wait" custom={richtung}>
@@ -179,7 +179,7 @@ const Heldenbereich = () => {
                             {/* Headline */}
                             <motion.h1
                                 variants={kindVariante}
-                                className="heldenbereich__titel text-[2.4rem] md:text-[3.5rem] lg:text-[4.2rem] font-extrabold text-[#020A39] leading-[1.15] mb-6 tracking-tight"
+                                className="heldenbereich__titel text-2xl sm:text-4xl lg:text-[4rem] font-extrabold text-[#020A39] leading-[1.2] lg:leading-[1.15] mb-4 sm:mb-6 tracking-tight"
                             >
                                 {variant === 'A' ? (
                                     <>
@@ -201,7 +201,7 @@ const Heldenbereich = () => {
                             {/* Beschreibung */}
                             <motion.p
                                 variants={kindVariante}
-                                className="heldenbereich__beschreibung text-base md:text-xl text-[#4b5a8a] mb-8 max-w-xl font-normal leading-relaxed"
+                                className="heldenbereich__beschreibung text-base md:text-xl text-[#4b5a8a] mb-6 sm:mb-8 max-w-xl font-normal leading-relaxed"
                             >
                                 {aktuellerSlideInhalt.description}
                             </motion.p>

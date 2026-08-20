@@ -49,7 +49,7 @@ const Datenschutz = () => {
 
                         <h3 className="text-xl font-bold text-text-haupt mt-6 mb-3">Analyse-Tools und Tools von Drittanbietern</h3>
                         <p className="leading-relaxed">
-                            Beim Besuch unserer Website kann Ihr Surf-Verhalten statistisch ausgewertet werden. Das geschieht vor allem mit Cookies und mit sogenannten Analyseprogrammen. Die Analyse Ihres Surf-Verhaltens erfolgt in der Regel anonym. Sie können dieser Analyse widersprechen.
+                            Auf dieser Website werden aktuell keine Analyse- oder Tracking-Tools eingesetzt. Es findet keine statistische Auswertung Ihres Surf-Verhaltens statt.
                         </p>
                     </section>
 
@@ -97,6 +97,11 @@ const Datenschutz = () => {
                     <section>
                         <h2 className="text-2xl font-bold text-text-haupt mb-4 border-b pb-2">3. Datenerfassung auf unserer Website</h2>
 
+                        <h3 className="text-xl font-bold text-text-haupt mt-6 mb-3">Hosting</h3>
+                        <p className="leading-relaxed">
+                            Diese Website wird bei der Raidboxes GmbH, Adenauerallee 6, 48145 Münster, gehostet. Die Server stehen in Deutschland. Beim Besuch der Website erfasst Raidboxes automatisch sogenannte Server-Logfiles, die Ihr Browser übermittelt (z.B. IP-Adresse, Datum und Uhrzeit der Anfrage, Browsertyp). Eine Übermittlung Ihrer Daten in Länder außerhalb der EU/des EWR findet dabei nicht statt. Die Verarbeitung erfolgt auf Grundlage unseres berechtigten Interesses an einer sicheren und zuverlässigen Bereitstellung der Website (Art. 6 Abs. 1 lit. f DSGVO).
+                        </p>
+
                         <h3 className="text-xl font-bold text-text-haupt mt-6 mb-3">Cookies</h3>
                         <p className="leading-relaxed">
                             Die Internetseiten verwenden teilweise so genannte Cookies. Cookies sind kleine Textdateien, die auf Ihrem Rechner abgelegt werden und die Ihr Browser speichert. Sie richten keinen Schaden an. Die meisten sind “Session-Cookies”, die nach dem Ende des Besuchs gelöscht werden. Cookies, die technisch notwendig sind (berechtigtes Interesse), werden auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO gespeichert.
@@ -111,14 +116,15 @@ const Datenschutz = () => {
                         <p className="leading-relaxed">
                             Wenn Sie uns per E-Mail oder Telefon kontaktieren, wird Ihre Anfrage bei uns gespeichert und verarbeitet. Die Verarbeitung erfolgt auf Grundlage von Art. 6 Abs. 1 lit. b DSGVO zur Erfüllung vertraglicher/vorvertraglicher Maßnahmen oder aufgrund berechtigten Interesses.
                         </p>
-                    </section>
 
-                    <section>
-                        <h2 className="text-2xl font-bold text-text-haupt mb-4 border-b pb-2">4. Plugins und Tools</h2>
-
-                        <h3 className="text-xl font-bold text-text-haupt mt-6 mb-3">Vimeo</h3>
+                        <h3 className="text-xl font-bold text-text-haupt mt-6 mb-3">Chatbot</h3>
                         <p className="leading-relaxed">
-                            Unsere Website nutzt Plugins des Videoportals Vimeo. Anbieter ist die Vimeo Inc., 555 West 18th Street, New York, New York 10011, USA. Beim Besuch unserer mit Vimeo ausgestatteten Seiten wird eine Verbindung zu Vimeo-Servern hergestellt. Dies stellt ein berechtigtes Interesse i.S.d. Art. 6 Abs. 1 lit. f DSGVO dar. Weitere Informationen finden Sie in der <a href="https://vimeo.com/privacy" target="_blank" rel="noopener noreferrer" className="text-marke-primaer hover:underline">Datenschutzerklärung von Vimeo</a>.
+                            Auf unserer Website steht Ihnen ein Chatbot zur Verfügung, über den Sie eine Anfrage stellen können. Dabei fragt der Chatbot Ihren Namen, Ihre E-Mail-Adresse und Ihre Telefonnummer ab. Diese Angaben werden ausschließlich dazu verwendet, ein E-Mail-Programm mit einer vorausgefüllten Nachricht an uns zu öffnen (Art. 6 Abs. 1 lit. a DSGVO); eine Speicherung Ihrer Daten in einer Datenbank findet nicht statt. Die weitere Verarbeitung erfolgt wie bei einer regulären E-Mail-Anfrage.
+                        </p>
+
+                        <h3 className="text-xl font-bold text-text-haupt mt-6 mb-3">Video-Inhalte</h3>
+                        <p className="leading-relaxed">
+                            Videos auf dieser Website werden lokal von unserem eigenen Server ausgeliefert. Es findet keine Einbindung von Drittanbieter-Videoportalen (z.B. YouTube oder Vimeo) statt, sodass beim Abspielen keine Verbindung zu externen Servern aufgebaut wird.
                         </p>
                     </section>
 

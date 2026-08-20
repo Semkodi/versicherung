@@ -106,7 +106,7 @@ function AppInhalt() {
 // Einstiegskomponente der Anwendung
 function App() {
   return (
-    <Router basename="/versicherung">
+    <Router>
       <ScrollToTop />
       <AppInhalt />
     </Router>

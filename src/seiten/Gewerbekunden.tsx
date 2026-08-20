@@ -15,7 +15,7 @@ import {
     Scale,
     Check
 } from 'lucide-react';
-import { ScrollReveal, UnterseitenHero } from '@/komponenten/layout';
+import { ScrollReveal, UnterseitenHero, StructuredData } from '@/komponenten/layout';
 import { KontaktBereich } from '@/komponenten/kontakt';
 
 // Importiere die neu generierten Bilder fuer die Karten
@@ -26,8 +26,34 @@ import rechtImg     from '@/assets/bilder/recht_card.webp';
 import selbststaendigeCardImg from '@/assets/bilder/selbststaendige_card_v2.webp';
 
 const METADATA = {
-    title: "Betriebshaftpflicht & Cyber-Schutz für Selbstständige | Online",
-    description: "Die Risiko-Matrix für Unternehmer, Freiberufler & IT. Gewerbeversicherungen transparent vergleichen und digital verwalten.",
+    title: "Gewerbeversicherung & Betriebshaftpflicht | Simply Switch – Sven Kegler",
+    description: "Gewerbeversicherungen für Selbstständige, Freiberufler & KMU bei Simply Switch. Betriebshaftpflicht, Cyber-Schutz & Inhaltsversicherung optimal absichern.",
+};
+
+const SCHEMA_DATA = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Gewerbeversicherung & Schutz für Selbstständige",
+    "description": "Maßgeschneiderte Gewerbeversicherungen für Selbstständige, Freiberufler und kleine bis mittlere Unternehmen (KMU).",
+    "provider": {
+        "@type": "InsuranceAgency",
+        "name": "simply switch Versicherungsmakler Sven Kegler",
+        "url": "https://simply-switch.de/",
+        "telephone": "+496436921334"
+    },
+    "serviceType": "Gewerbeversicherungsberatung",
+    "areaServed": { "@type": "Country", "name": "DE" },
+    "url": "https://simply-switch.de/gewerbekunden",
+    "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Gewerbliche Absicherungen",
+        "itemListElement": [
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Betriebshaftpflichtversicherung" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Gewerbliche Inhaltsversicherung" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Flottenversicherung & Fuhrpark" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Gewerblicher Rechtsschutz & Cyber" } }
+        ]
+    }
 };
 
 // Typdefinitionen fuer FAQs, Branchen und Leistungen
@@ -237,8 +263,25 @@ const Gewerbekunden = () => {
         }
     };
 
+    const faqSchemaData = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": faqs.map(item => ({
+            "@type": "Question",
+            "name": item.frage,
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": item.antwort
+            }
+        }))
+    };
+
     return (
         <main className="relative z-10 overflow-hidden bg-white text-[#2d3748]">
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchemaData) }}
+            />
             <UnterseitenHero
                 label="Risikoanalyse für dein Business"
                 titel="Sichere dein Lebenswerk"
@@ -521,6 +564,7 @@ const Gewerbekunden = () => {
             </section>
 
             <KontaktBereich />
+            <StructuredData data={SCHEMA_DATA as unknown as Record<string, unknown>} />
         </main>
     );
 };

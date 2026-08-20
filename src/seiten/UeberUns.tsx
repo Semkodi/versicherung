@@ -9,20 +9,19 @@ import {
 } from 'lucide-react';
 
 import { ScrollReveal, UnterseitenHero, StructuredData } from '@/komponenten/layout';
-import { 
-    UeberMich, 
-    SoArbeiteIch, 
-    VergleichMaklerDirekt, 
-    Bewertungen, 
-    VertrauensLeiste 
+import {
+    UeberMich,
+    SoArbeiteIch,
+    Bewertungen,
+    VertrauensLeiste
 } from '@/komponenten/home';
 import { KontaktBereich } from '@/komponenten/kontakt';
-import ueberUnsHeroImg from '@/assets/bilder/013.jpeg';
+import ueberUnsHeroImg from '@/assets/bilder/013.webp';
 
 
 const METADATA = {
-    title: "Über uns | Sven Kegler Versicherungsmakler",
-    description: "Lerne Sven Kegler kennen – freier Versicherungsmakler und Inhaber von simply switch. Seit fast 20 Jahren ehrliche, unabhängige & digitale Beratung.",
+    title: "Über Simply Switch & Sven Kegler | Dein persönlicher Makler",
+    description: "Lerne Sven Kegler und das Konzept von Simply Switch kennen: Unabhängige Maklerberatung auf Augenhöhe – modern, transparent und persönlich.",
 };
 
 const SCHEMA_DATA = {
@@ -30,7 +29,7 @@ const SCHEMA_DATA = {
     "@type": "InsuranceAgency",
     "name": "simply switch Versicherungsmakler Sven Kegler",
     "description": "Unabhängiger Versicherungsmakler für Privatkunden, Gewerbekunden und Beamte. Digital & persönlich.",
-    "url": "https://simply-switch.de/versicherung/ueber-uns",
+    "url": "https://simply-switch.de/ueber-uns",
     "telephone": "+496436921334",
     "founder": {
         "@type": "Person",
@@ -165,9 +164,6 @@ const UeberUns: React.FC = () => {
 
             {/* ─── DER BERATUNGSPROZESS (SO ARBEITE ICH) ─── */}
             <SoArbeiteIch hintergrund="weiss" />
-
-            {/* ─── MAKLER STÄRKE & SCHADENSBEISPIELE TABELLE ─── */}
-            <VergleichMaklerDirekt />
 
             {/* ─── KUNDENBEWERTUNGEN ─── */}
             <Bewertungen />

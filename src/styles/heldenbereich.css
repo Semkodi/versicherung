@@ -2,47 +2,45 @@
   position: absolute;
   inset: 0;
   width: 100%;
-  height: 110%;
+  height: 100%;
   object-fit: cover;
   transform-origin: center top;
 }
 
-.heldenbereich__portrait--sven {
-  left: auto;
-  right: 0;
-  width: 50%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center -5%;
-  transform: none;
-}
-
-.heldenbereich__portrait--privat {
-  object-position: 70% 80%;
-  transform: translate(-60px, -0px) scale(1.);
-}
-
-.heldenbereich__portrait--beamte {
-  left: auto;
-  right: 0;
-  width: 50%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center -5%;
-  transform: none;
-}
-
-
-
-.heldenbereich__verlauf {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: linear-gradient(90deg, #f8f9fc 0%, rgb(248 249 252 / 96%) 38%, rgb(248 249 252 / 68%) 50%, rgb(248 249 252 / 0%) 60%);
-  pointer-events: none;
-}
-
 @media (min-width: 1024px) {
+  .heldenbereich__portrait--sven {
+    left: auto;
+    right: 0;
+    width: 50%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center -5%;
+    transform: none;
+  }
+
+  .heldenbereich__portrait--privat {
+    object-position: 70% 80%;
+    transform: translate(-60px, -0px) scale(1.);
+  }
+
+  .heldenbereich__portrait--beamte {
+    left: auto;
+    right: 0;
+    width: 50%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center -5%;
+    transform: none;
+  }
+
+  .heldenbereich__verlauf {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(90deg, #f8f9fc 0%, rgb(248 249 252 / 96%) 38%, rgb(248 249 252 / 68%) 50%, rgb(248 249 252 / 0%) 60%);
+    pointer-events: none;
+  }
+
   .heldenbereich__titel {
     height: 310px;
   }
@@ -57,14 +55,27 @@
 }
 
 @media (max-width: 1023px) {
-  .heldenbereich__verlauf {
-    background: linear-gradient(90deg, rgb(248 249 252 / 98%) 0%, rgb(248 249 252 / 85%) 35%, rgb(248 249 252 / 0%) 65%);
+  .heldenbereich__portrait {
+    opacity: 0.9;
+    object-position: 85% 20%;
+    transform: none;
   }
 
   .heldenbereich__portrait--sven,
-  .heldenbereich__portrait--privat,
   .heldenbereich__portrait--beamte {
-    object-position: 58% top;
-    transform: none;
+    object-position: 80% 10%;
+  }
+
+  .heldenbereich__portrait--privat {
+    object-position: 75% 50%;
+  }
+
+  .heldenbereich__verlauf {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(90deg, rgba(248, 249, 252, 0.95) 0%, rgba(248, 249, 252, 0.70) 55%, rgba(248, 249, 252, 0.05) 100%),
+                linear-gradient(180deg, rgba(248, 249, 252, 0.05) 0%, rgba(248, 249, 252, 0.75) 100%);
+    pointer-events: none;
   }
 }

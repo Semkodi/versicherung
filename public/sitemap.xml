@@ -1,42 +1,62 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://simply-switch.de/versicherung/</loc>
+    <loc>https://simply-switch.de/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.00</priority>
   </url>
   <url>
-    <loc>https://simply-switch.de/versicherung/beamte</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
-  </url>
-  <url>
-    <loc>https://simply-switch.de/versicherung/privatkunden</loc>
+    <loc>https://simply-switch.de/beamte</loc>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://simply-switch.de/versicherung/gewerbekunden</loc>
+    <loc>https://simply-switch.de/privatkunden</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://simply-switch.de/gewerbekunden</loc>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
-    <loc>https://simply-switch.de/versicherung/schaden-melden</loc>
+    <loc>https://simply-switch.de/ueber-uns</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://simply-switch.de/termin-vereinbaren</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://simply-switch.de/rueckruf-anfordern</loc>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://simply-switch.de/versicherung/impressum</loc>
+    <loc>https://simply-switch.de/aenderungen-mitteilen</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://simply-switch.de/schaden-melden</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://simply-switch.de/impressum</loc>
     <changefreq>yearly</changefreq>
     <priority>0.30</priority>
   </url>
   <url>
-    <loc>https://simply-switch.de/versicherung/datenschutz</loc>
+    <loc>https://simply-switch.de/datenschutz</loc>
     <changefreq>yearly</changefreq>
     <priority>0.30</priority>
   </url>
   <url>
-    <loc>https://simply-switch.de/versicherung/cookies</loc>
+    <loc>https://simply-switch.de/cookies</loc>
     <changefreq>yearly</changefreq>
     <priority>0.30</priority>
   </url>

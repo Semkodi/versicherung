@@ -1,6 +1,6 @@
 import { Heart, ShieldCheck, Smartphone, LogIn } from 'lucide-react';
 
-import profilBild from '@/assets/bilder/012.jpeg';
+import profilBild from '@/assets/bilder/012.webp';
 import { ScrollReveal } from '@/komponenten/layout';
 
 // Badges fuer Google und Apple

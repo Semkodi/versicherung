@@ -1,10 +1,10 @@
 .unterseiten-hero {
   position: relative;
   display: flex;
-  min-height: 1050px;
+  min-height: 850px;
   align-items: center;
   overflow: hidden;
-  padding: 10rem 0 6rem;
+  padding: 7.5rem 0 4.5rem;
   border-bottom: 1px solid #e2e8f0;
   background: linear-gradient(135deg, #f8f9fc 0%, #eef2f9 100%);
 }
@@ -88,7 +88,7 @@
 @media (max-width: 1023px) {
   .unterseiten-hero {
     min-height: auto;
-    padding: 10rem 0 6rem;
+    padding: 5.5rem 0 3rem;
   }
 
   .unterseiten-hero__hintergrundbild,
@@ -97,11 +97,17 @@
   .unterseiten-hero__bild--gewerbe,
   .unterseiten-hero__bild--kontakt,
   .unterseiten-hero__bild--ueber-uns {
-    object-position: 58% top;
+    opacity: 0.9;
+    object-position: 80% 10%;
     transform: none;
   }
 
   .unterseiten-hero__verlauf {
-    background: linear-gradient(90deg, rgb(248 249 252 / 98%) 0%, rgb(248 249 252 / 85%) 35%, rgb(248 249 252 / 0%) 65%);
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(90deg, rgba(248, 249, 252, 0.95) 0%, rgba(248, 249, 252, 0.70) 55%, rgba(248, 249, 252, 0.05) 100%),
+                linear-gradient(180deg, rgba(248, 249, 252, 0.05) 0%, rgba(248, 249, 252, 0.75) 100%);
+    pointer-events: none;
   }
 }

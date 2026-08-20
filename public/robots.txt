@@ -1,7 +1,6 @@
 User-agent: *
-Allow: /versicherung
-Allow: /versicherung/
-Disallow: /versicherung/dashboard
-Disallow: /versicherung/login
+Allow: /
+Disallow: /dashboard
+Disallow: /login
 
-Sitemap: https://simply-switch.de/versicherung/sitemap.xml
+Sitemap: https://simply-switch.de/sitemap.xml

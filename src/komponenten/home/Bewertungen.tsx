@@ -244,6 +244,10 @@ const Bewertungen = () => {
                     </div>
                 </div>
 
+                <p className="text-center text-gray-400 text-xs max-w-2xl mx-auto -mt-4 mb-4">
+                    Alle dargestellten Bewertungen stammen unverändert aus verifizierten Google-Rezensionen. Es werden keine Bewertungen gekauft, gefiltert oder verändert.
+                </p>
+
                 <style>{`
                     .mask-gradient {
                         mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);

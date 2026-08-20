@@ -27,8 +27,8 @@ import kfzImg          from '@/assets/bilder/kfz_card.webp';
 import privatHeroImg  from '@/assets/bilder/premium_privatkunden.webp';
 
 const METADATA = {
-    title: "Private Versicherungen online vergleichen | Simply Switch",
-    description: "Haftpflicht, Einkommensschutz & Hausrat bedarfsgerecht absichern. Transparenter Marktvergleich & digitale Betreuung in ganz Deutschland.",
+    title: "Private Versicherungen unabhängig vergleichen | Simply Switch",
+    description: "Transparenter Versicherungsvergleich für Privatkunden bei Simply Switch. Haftpflicht, Hausrat, Rechtsschutz & Vorsorge mit Best-Leistungsgarantie.",
 };
 
 const SCHEMA_DATA = {
@@ -41,12 +41,12 @@ const SCHEMA_DATA = {
             "provider": {
                 "@type": "InsuranceAgency",
                 "name": "simply switch Versicherungsmakler Sven Kegler",
-                "url": "https://simply-switch.de/versicherung/",
+                "url": "https://simply-switch.de/",
                 "telephone": "+496436921334"
             },
             "serviceType": "Private Versicherungsberatung",
             "areaServed": { "@type": "Country", "name": "DE" },
-            "url": "https://simply-switch.de/versicherung/privatkunden"
+            "url": "https://simply-switch.de/privatkunden"
         },
         {
             "@type": "FAQPage",

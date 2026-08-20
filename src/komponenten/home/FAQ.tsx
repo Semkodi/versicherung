@@ -224,8 +224,32 @@ export const FAQ: React.FC<FAQProps> = ({ zielgruppe = 'alle', standardKategorie
         ? 'Alles zu Haftpflicht, Einkommensschutz, Wechsel und Schadensservice – auf den Punkt aufbereitet.'
         : 'Transparente Antworten auf alle Fragen rund um Versicherungen, Beihilfe, Kündigung und Betreuung.';
 
+    // Strukturiertes FAQPage-Schema für Google Rich Snippets
+    const faqSchemaData = useMemo(() => {
+        const items = zielgruppe === 'alle' 
+            ? FAQ_DATEN 
+            : FAQ_DATEN.filter(item => !item.zielgruppe || item.zielgruppe.includes(zielgruppe));
+
+        return {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": items.map(item => ({
+                "@type": "Question",
+                "name": item.frage,
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": item.antwort
+                }
+            }))
+        };
+    }, [zielgruppe]);
+
     return (
         <section id="faq" className="py-24 md:py-32 bg-white relative border-b border-[#e2e8f0] scroll-mt-20">
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchemaData) }}
+            />
             {/* Deko-Elemente im Hintergrund */}
             <div className="absolute top-0 right-0 w-96 h-96 bg-[#1e5adb]/5 blur-[120px] rounded-full pointer-events-none" />
             <div className="absolute bottom-0 left-0 w-96 h-96 bg-[#4f46e5]/5 blur-[120px] rounded-full pointer-events-none" />

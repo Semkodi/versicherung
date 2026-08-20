@@ -4,12 +4,12 @@ import { Check, ArrowRight } from 'lucide-react';
 import FormularNav from '@/komponenten/kontakt/FormularNav';
 import { UnterseitenHero } from '@/komponenten/layout';
 import { usePageMetadata } from '@/hooks/usePageMetadata';
-import kontaktHeroImg from '@/assets/bilder/013.jpeg';
+import kontaktHeroImg from '@/assets/bilder/013.webp';
 
 
 const METADATA = {
-    title: "Änderungen mitteilen | Sven Kegler Versicherungsmakler",
-    description: "Teile uns deine neue Anschrift, geänderte Bankdaten (IBAN) oder Namensänderungen bequem online mit.",
+    title: "Vertragsänderung online mitteilen | Service | Simply Switch",
+    description: "Neue Adresse, Bankverbindung oder Tarifanpassung? Teile Simply Switch deine Vertragsänderungen einfach und sicher digital mit.",
 };
 
 const AenderungenMitteilen = () => {
@@ -307,8 +307,9 @@ const AenderungenMitteilen = () => {
                                 <div className="border-t border-gray-200 pt-6">
                                     <h5 className="font-bold text-xs text-gray-900 uppercase tracking-wider mb-3">Bürozeiten / Erreichbarkeit</h5>
                                     <p className="text-xs text-gray-500 leading-relaxed font-normal">
-                                        Montag – Freitag: 08:30 – 18:00 Uhr <br />
-                                        Sowie nach individueller Vereinbarung auch am Abend oder Wochenende.
+                                        Montag – Donnerstag: 10:00 – 17:00 Uhr <br />
+                                        Freitag: 10:00 – 13:00 Uhr <br />
+                                        Sowie nach Vereinbarung am Abend oder Wochenende.
                                     </p>
                                 </div>
                             </div>
