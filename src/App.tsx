@@ -105,8 +105,12 @@ function AppInhalt() {
 
 // Einstiegskomponente der Anwendung
 function App() {
+  const basisPfad = typeof window !== 'undefined' && window.location.pathname.startsWith('/versicherung')
+    ? '/versicherung'
+    : undefined;
+
   return (
-    <Router>
+    <Router basename={basisPfad}>
       <ScrollToTop />
       <AppInhalt />
     </Router>

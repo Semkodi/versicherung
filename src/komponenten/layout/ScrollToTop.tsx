@@ -3,34 +3,63 @@ import { useLocation } from "react-router-dom";
 
 /**
  * ScrollToTop-Komponente
- * Scrollt die Seite bei einem normalen Routenwechsel nach ganz oben (0, 0).
- * Falls ein Hash (Anker wie #hausrat) in der URL existiert, wird sanft (smooth)
- * zu der entsprechenden ID auf der Seite gescrollt.
+ * Scrollt beim Laden und bei Routenwechseln immer sicher nach ganz oben in den Heldenbereich (0, 0).
+ * Falls ein Hash (z. B. #bedarfsradar) in der URL existiert, wird sanft dorthin gescrollt.
  */
 const ScrollToTop = () => {
   const { pathname, hash } = useLocation();
 
+  // 1. Manuelle Scroll-Wiederherstellung sicherstellen (Browser-Standard überschreiben)
+  useEffect(() => {
+    try {
+      if (typeof window !== 'undefined' && 'scrollRestoration' in window.history) {
+        window.history.scrollRestoration = 'manual';
+      }
+    } catch {
+      // Ignorieren falls vom Browser blockiert
+    }
+
+    const handleBeforeUnload = () => {
+      try {
+        window.scrollTo(0, 0);
+      } catch {
+        // Fallback
+      }
+    };
+
+    window.addEventListener('beforeunload', handleBeforeUnload);
+    return () => {
+      window.removeEventListener('beforeunload', handleBeforeUnload);
+    };
+  }, []);
+
+  // 2. Bei Routenwechsel oder Reload immer nach oben (oder zum Hash)
   useEffect(() => {
     if (hash) {
-      // Wenn ein Hash vorhanden ist (z.B. #hausrat), extrahieren wir die ID
       const id = hash.replace('#', '');
-      
-      // Kurze Verzögerung, um sicherzustellen, dass die neue Seite bereits gerendert ist
       const scrollTimer = setTimeout(() => {
-        const element = document.getElementById(id);
-        if (element) {
-          // Berechne einen kleinen Offset nach oben (z.B. wegen der fixierten Navigationsleiste)
-          const yOffset = -120; // 120px Platz für den Header lassen
-          const y = element.getBoundingClientRect().top + window.scrollY + yOffset;
-          
-          window.scrollTo({ top: y, behavior: "smooth" });
+        try {
+          const element = document.getElementById(id);
+          if (element) {
+            const yOffset = -100;
+            const y = element.getBoundingClientRect().top + window.scrollY + yOffset;
+            window.scrollTo({ top: y, behavior: "smooth" });
+          }
+        } catch {
+          window.scrollTo(0, 0);
         }
       }, 150);
 
       return () => clearTimeout(scrollTimer);
     } else {
-      // Wenn kein Hash vorhanden ist, scrollen wir standardmäßig nach ganz oben
+      // Standardkonformes, fehlerfreies Scrollen nach ganz oben (0, 0)
       window.scrollTo(0, 0);
+      
+      const timer = setTimeout(() => {
+        window.scrollTo(0, 0);
+      }, 20);
+
+      return () => clearTimeout(timer);
     }
   }, [pathname, hash]);
 
