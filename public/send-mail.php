@@ -45,10 +45,10 @@ $schadensart = isset($_POST['schadensart']) ? htmlspecialchars(trim($_POST['scha
 $schadensdatum = isset($_POST['schadensdatum']) ? htmlspecialchars(trim($_POST['schadensdatum'])) : '';
 $zeitstempel = date("d.m.Y H:i:s");
 
-// Mindestvalidierung
-if (empty($name) || empty($email)) {
+// Mindestvalidierung: Name und mindestens eine Kontaktmöglichkeit (E-Mail oder Telefon)
+if (empty($name) || (empty($email) && empty($telefon))) {
     http_response_code(400);
-    echo json_encode(["erfolg" => false, "fehler" => "Bitte gib mindestens deinen Namen und deine E-Mail-Adresse an."]);
+    echo json_encode(["erfolg" => false, "fehler" => "Bitte gib deinen Namen sowie eine E-Mail-Adresse oder Telefonnummer an."]);
     exit;
 }
 
@@ -62,21 +62,24 @@ $htmlText = "
         body { font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.6; color: #1a202c; background-color: #f7fafc; margin: 0; padding: 20px; }
         .container { max-width: 650px; margin: 0 auto; background: #ffffff; border-radius: 12px; border: 1px solid #e2e8f0; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
         .header { background: #0a1930; color: #ffffff; padding: 24px; text-align: left; }
-        .header h2 { margin: 0; font-size: 20px; font-weight: 600; color: #ffffff; }
-        .header span { color: #f28b0c; font-weight: 700; }
+        .header h2 { margin: 8px 0 0 0; font-size: 19px; font-weight: 600; color: #ffffff; }
         .body { padding: 28px; }
         .info-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
         .info-table td { padding: 10px 12px; border-bottom: 1px solid #edf2f7; font-size: 14px; }
         .info-table td.label { font-weight: 600; color: #4a5568; width: 35%; background: #f8fafc; }
-        .message-box { background: #f8fafc; border-left: 4px solid #f28b0c; padding: 16px; margin-top: 20px; border-radius: 4px; font-size: 14px; white-space: pre-wrap; }
+        .message-box { background: #f8fafc; border-left: 4px solid #1e5adb; padding: 16px; margin-top: 20px; border-radius: 4px; font-size: 14px; white-space: pre-wrap; color: #1e293b; }
         .footer { background: #edf2f7; padding: 14px 28px; font-size: 12px; color: #718096; text-align: center; }
+        .footer a { color: #1e5adb; text-decoration: none; }
     </style>
 </head>
 <body>
     <div class='container'>
         <div class='header'>
-            <h2>Simply <span>Switch</span> - Neue Online-Meldung</h2>
-            <div style='font-size: 13px; opacity: 0.85; margin-top: 4px;'>Eingegangen am {$zeitstempel} Uhr</div>
+            <a href='https://simply-switch.de' target='_blank' style='text-decoration: none; display: inline-block;'>
+                <img src='https://simply-switch.de/logo_simply.png' alt='Simply Switch' style='height: 38px; width: auto; max-width: 180px; display: block; border: 0;' />
+            </a>
+            <h2>Neue Online-Meldung über die Website</h2>
+            <div style='font-size: 13px; opacity: 0.85; margin-top: 4px; color: #cbd5e1;'>Eingegangen am {$zeitstempel} Uhr</div>
         </div>
         <div class='body'>
             <table class='info-table'>
@@ -90,9 +93,9 @@ $htmlText = "
                 </tr>
                 <tr>
                     <td class='label'>E-Mail-Adresse:</td>
-                    <td><a href='mailto:{$email}'>{$email}</a></td>
+                    <td><a href='mailto:{$email}' style='color: #1e5adb; text-decoration: none;'>{$email}</a></td>
                 </tr>
-                " . (!empty($telefon) ? "<tr><td class='label'>Telefonnummer:</td><td><a href='tel:{$telefon}'>{$telefon}</a></td></tr>" : "") . "
+                " . (!empty($telefon) ? "<tr><td class='label'>Telefonnummer:</td><td><a href='tel:{$telefon}' style='color: #1e5adb; text-decoration: none;'>{$telefon}</a></td></tr>" : "") . "
                 " . (!empty($policenNummer) ? "<tr><td class='label'>Versicherungsnummer:</td><td>{$policenNummer}</td></tr>" : "") . "
                 " . (!empty($schadensart) ? "<tr><td class='label'>Schadensart:</td><td>{$schadensart}</td></tr>" : "") . "
                 " . (!empty($schadensdatum) ? "<tr><td class='label'>Schadensdatum:</td><td>{$schadensdatum}</td></tr>" : "") . "
@@ -102,7 +105,7 @@ $htmlText = "
             <div class='message-box'>" . nl2br($nachricht) . "</div>
         </div>
         <div class='footer'>
-            Diese Nachricht wurde sicher über das Online-Portal auf simply-switch.de versendet.
+            Diese Nachricht wurde sicher über das Online-Portal auf <a href='https://simply-switch.de' target='_blank'>simply-switch.de</a> versendet.
         </div>
     </div>
 </body>
@@ -175,7 +178,7 @@ $mailErfolg = mail($empfaenger, "=?UTF-8?B?" . base64_encode($betreff) . "?=", $
 
 if ($mailErfolg) {
     // 7. Automatische Bestätigungs-E-Mail an den Kunden (Autoresponder)
-    if (!empty($email) && filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    if (!empty($email) && filter_var($email, FILTER_VALIDATE_EMAIL) && stripos($email, 'kunde-ohne-mail') === false) {
         $kundenBetreff = "Bestätigung: Deine Anfrage bei Simply Switch ist eingegangen";
         $kundenHeaders = "MIME-Version: 1.0\r\n";
         $kundenHeaders .= "Content-Type: text/html; charset=UTF-8\r\n";
@@ -194,50 +197,52 @@ if ($mailErfolg) {
                 body { font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #f8f9fc; margin: 0; padding: 24px; color: #1e293b; }
                 .container { max-width: 600px; margin: 0 auto; background: #ffffff; border-radius: 16px; overflow: hidden; border: 1px solid #e2e8f0; box-shadow: 0 4px 20px rgba(0,0,0,0.05); }
                 .header { background: linear-gradient(135deg, #0a1930 0%, #1e5adb 100%); padding: 32px 24px; text-align: center; color: #ffffff; }
-                .header h1 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.5px; }
-                .header p { margin: 6px 0 0 0; font-size: 13px; color: #cbd5e1; }
+                .header-logo { display: inline-block; text-decoration: none; margin-bottom: 12px; }
+                .header-logo img { height: 46px; width: auto; max-width: 220px; display: block; border: 0; margin: 0 auto; }
+                .header p { margin: 6px 0 0 0; font-size: 13px; color: #cbd5e1; font-weight: 500; }
                 .content { padding: 32px 24px; }
                 .badge { display: inline-block; background: #ecfdf5; color: #059669; border: 1px solid #a7f3d0; padding: 4px 12px; border-radius: 9999px; font-size: 11px; font-weight: 700; text-transform: uppercase; margin-bottom: 16px; }
-                .greeting { font-size: 18px; font-weight: 700; color: #0f172a; margin-bottom: 12px; }
-                .text { font-size: 14px; line-height: 1.6; color: #475569; margin-bottom: 20px; }
-                .card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; margin: 20px 0; }
-                .card-title { font-size: 12px; font-weight: 800; text-transform: uppercase; color: #64748b; letter-spacing: 0.5px; margin-bottom: 8px; }
+                .greeting { font-size: 18px; font-weight: 700; color: #0f172a; margin-bottom: 14px; }
+                .text { font-size: 14px; line-height: 1.65; color: #475569; margin-bottom: 16px; }
                 .footer { background: #f1f5f9; padding: 20px 24px; text-align: center; font-size: 12px; color: #64748b; border-top: 1px solid #e2e8f0; }
-                .contact-box { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 10px; padding: 14px; margin-top: 20px; font-size: 13px; color: #1e40af; }
+                .footer a { color: #1e5adb; text-decoration: none; font-weight: 600; }
             </style>
         </head>
         <body>
             <div class='container'>
                 <div class='header'>
-                    <h1>simply switch</h1>
+                    <a href='https://simply-switch.de' target='_blank' class='header-logo' title='Zur Website von Simply Switch'>
+                        <img src='https://simply-switch.de/logo_simply.png' alt='simply switch Logo' />
+                    </a>
                     <p>Sven Kegler • Dein unabhängiger Versicherungsmakler</p>
                 </div>
                 <div class='content'>
                     <span class='badge'>✓ Eingangsbestätigung</span>
                     <div class='greeting'>Hallo {$kundenNameSicher},</div>
+                    
                     <div class='text'>
-                        vielen Dank für deine Nachricht über unsere Website. Deine Anfrage ist erfolgreich bei mir eingegangen.
+                        vielen Dank für deine Nachricht über unsere Website zum Bereich <strong>" . htmlspecialchars($kategorie, ENT_QUOTES, 'UTF-8') . "</strong>. Deine Anfrage ist erfolgreich bei mir eingegangen.
                     </div>
                     
-                    <div class='card'>
-                        <div class='card-title'>Übermittelte Kategorie:</div>
-                        <p style='margin: 0; font-size: 14px; font-weight: 700; color: #1e5adb;'>" . htmlspecialchars($kategorie, ENT_QUOTES, 'UTF-8') . "</p>
-                    </div>
-
                     <div class='text'>
                         <strong>Wie geht es jetzt weiter?</strong><br>
                         Ich prüfe dein Anliegen persönlich und melde mich in der Regel innerhalb von <strong>24 bis 48 Stunden</strong> (an Werktagen zu unseren regulären Bürozeiten) bei dir zurück.
                     </div>
 
-                    <div class='contact-box'>
-                        <strong>📞 Dringendes Anliegen oder Notfall?</strong><br>
-                        Du erreichst mich auch direkt telefonisch oder per WhatsApp unter: <strong>0151 27042547</strong>
+                    <div class='text'>
+                        Sollte es sich um ein besonders dringendes Anliegen handeln oder du eine eilige Rückfrage haben, erreichst du mich auch jederzeit direkt telefonisch oder per WhatsApp unter <a href='tel:015127042547' style='color: #1e5adb; font-weight: 700; text-decoration: none;'>0151 27042547</a>.
+                    </div>
+
+                    <div style='margin-top: 28px; padding-top: 20px; border-top: 1px solid #f1f5f9; font-size: 14px; color: #334155;'>
+                        Herzliche Grüße,<br>
+                        <strong>Sven Kegler</strong><br>
+                        <span style='color: #64748b; font-size: 13px;'>simply switch Versicherungsmakler</span>
                     </div>
                 </div>
                 <div class='footer'>
                     <strong>simply switch Versicherungsmakler</strong><br>
                     Sven Kegler • Kirchstraße 10 • 65627 Elbtal<br>
-                    <a href='https://simply-switch.de' style='color: #1e5adb; text-decoration: none;'>www.simply-switch.de</a>
+                    <a href='https://simply-switch.de' target='_blank'>www.simply-switch.de</a>
                 </div>
             </div>
         </body>

@@ -205,7 +205,7 @@ const SchadenMelden = () => {
         setSendefehler(null);
 
         const schadensartLabel = schadensarten.find(s => s.wert === schadensart)?.label || schadensart.toUpperCase();
-        const betreff = `⚠️ Neue Schadensmeldung - ${schadensartLabel}`;
+        const betreff = `⚠️ Neue Schadensmeldung - ${schadensartLabel} (${name})`;
 
         const echteDateien = dateien
             .map(d => d.file)

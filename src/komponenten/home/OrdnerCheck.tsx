@@ -1,6 +1,7 @@
 import React, { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Upload, FileText, Check, X, ShieldAlert, Sparkles } from 'lucide-react';
+import { Upload, FileText, Check, X, ShieldAlert, Sparkles, Loader2 } from 'lucide-react';
+import { sendeFormular } from '@/lib/mailService';
 
 interface HochgeladeneDatei {
     id: string;
@@ -8,6 +9,7 @@ interface HochgeladeneDatei {
     size: number;
     progress: number;
     status: 'loading' | 'success' | 'error';
+    file?: File;
 }
 
 const OrdnerCheck = () => {
@@ -15,6 +17,7 @@ const OrdnerCheck = () => {
     const [isDragging, setIsDragging] = useState(false);
     const [kontaktInfo, setKontaktInfo] = useState("");
     const [wurdeGesendet, setWurdeGesendet] = useState(false);
+    const [wirdGesendet, setWirdGesendet] = useState(false);
     const [honeypot, setHoneypot] = useState("");
     const [uploadFehler, setUploadFehler] = useState<string | null>(null);
     const fileInputRef = useRef<HTMLInputElement>(null);
@@ -79,7 +82,8 @@ const OrdnerCheck = () => {
                 name: file.name,
                 size: Math.round(file.size / 1024), // Größe in KB
                 progress: 0,
-                status: 'loading'
+                status: 'loading',
+                file: file
             };
             neueDateien.push(dateiObjekt);
         }
@@ -116,33 +120,44 @@ const OrdnerCheck = () => {
         fileInputRef.current?.click();
     };
 
-    const absendenFormular = (e: React.FormEvent) => {
+    const absendenFormular = async (e: React.FormEvent) => {
         e.preventDefault();
         
         if (honeypot) {
             // Stillschweigend Erfolg vortäuschen
             setWurdeGesendet(true);
-            setTimeout(() => {
-                setDateien([]);
-                setKontaktInfo("");
-                setHoneypot("");
-                setUploadFehler(null);
-                setWurdeGesendet(false);
-            }, 5000);
             return;
         }
 
         if (!kontaktInfo || !dateien || dateien.length === 0) return;
         
-        // Simuliere Absendung
-        setWurdeGesendet(true);
-        setTimeout(() => {
-            setDateien([]);
-            setKontaktInfo("");
-            setHoneypot("");
-            setUploadFehler(null);
-            setWurdeGesendet(false);
-        }, 5000);
+        setWirdGesendet(true);
+        setUploadFehler(null);
+
+        const echteDateien = dateien
+            .map(d => d.file)
+            .filter((f): f is File => f !== undefined);
+
+        const istMail = kontaktInfo.includes('@');
+        
+        const ergebnis = await sendeFormular({
+            kategorie: 'Versicherungsordner-Check (Maximale Ersparnis)',
+            betreff: `📁 Neuer Versicherungsordner-Check (Maximale Ersparnis) - ${kontaktInfo}`,
+            name: `Interessent (${kontaktInfo})`,
+            email: istMail ? kontaktInfo.trim() : 'kunde-ohne-mail@simply-switch.de',
+            telefon: !istMail ? kontaktInfo.trim() : undefined,
+            nachricht: `Der Kunde hat Dokumente für den digitalen Versicherungsordner-Check (Maximale Ersparnis) eingereicht.\n\nKontaktangabe des Kunden: ${kontaktInfo}\nAnzahl hochgeladener Dokumente: ${echteDateien.length}`,
+            dateien: echteDateien,
+            honeypot: honeypot
+        });
+
+        setWirdGesendet(false);
+
+        if (ergebnis.erfolg) {
+            setWurdeGesendet(true);
+        } else {
+            setUploadFehler(ergebnis.fehler || 'Übertragung fehlgeschlagen. Bitte versuche es erneut.');
+        }
     };
 
     return (
@@ -357,15 +372,24 @@ const OrdnerCheck = () => {
 
                                         <button
                                             type="submit"
-                                            disabled={!kontaktInfo || !dateien || dateien.length === 0}
+                                            disabled={!kontaktInfo || !dateien || dateien.length === 0 || wirdGesendet}
                                             className={`w-full py-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2 shadow-lg transition-all ${
-                                                kontaktInfo && dateien && dateien.length > 0
+                                                kontaktInfo && dateien && dateien.length > 0 && !wirdGesendet
                                                     ? 'bg-marke-primaer hover:bg-marke-primaer-hover text-white hover:-translate-y-0.5 cursor-pointer'
                                                     : 'bg-gray-200 text-gray-400 cursor-not-allowed'
                                             }`}
                                         >
-                                            <Sparkles className="w-4 h-4" />
-                                            <span>Kostenfreien Ordner-Check anfordern</span>
+                                            {wirdGesendet ? (
+                                                <>
+                                                    <Loader2 className="w-4 h-4 animate-spin" />
+                                                    <span>Dokumente werden übertragen...</span>
+                                                </>
+                                            ) : (
+                                                <>
+                                                    <Sparkles className="w-4 h-4" />
+                                                    <span>Kostenfreien Ordner-Check anfordern</span>
+                                                </>
+                                            )}
                                         </button>
                                     </div>
                                 </motion.form>
