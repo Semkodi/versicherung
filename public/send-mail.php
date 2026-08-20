@@ -64,11 +64,11 @@ $htmlText = "
 <body style='margin: 0; padding: 20px; background-color: #f7fafc; font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #1a202c;'>
     <table role='presentation' cellspacing='0' cellpadding='0' border='0' align='center' width='100%' style='max-width: 600px; margin: 0 auto; background-color: #ffffff; border-radius: 12px; border: 1px solid #e2e8f0; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.05);'>
         <tr>
-            <td style='background-color: #ffffff; padding: 24px; text-align: center; border-bottom: 2px solid #e8effd;'>
-                <a href='https://simply-switch.de' target='_blank' style='text-decoration: none; display: inline-block;'>
-                    <img src='https://simply-switch.de/logo_simply.png' alt='Simply Switch' width='150' style='width: 150px; max-width: 150px; height: auto; display: block; margin: 0 auto 8px auto; border: 0;' />
+            <td style='background-color: #ffffff; padding: 28px 24px 22px 24px; text-align: center; border-bottom: 2px solid #e8effd;'>
+                <a href='https://simply-switch.de' target='_blank' style='text-decoration: none; display: inline-block; border: 0;'>
+                    <img src='https://simply-switch.de/logo_simply.png' alt='Simply Switch' width='200' style='width: 200px; max-width: 200px; height: auto; display: block; margin: 0 auto 10px auto; border: 0; outline: none;' />
                 </a>
-                <div style='font-size: 13px; font-weight: 600; color: #1e5adb; margin: 0 0 10px 0;'>Sven Kegler • Dein unabhängiger Versicherungsmakler</div>
+                <div style='font-size: 14px; font-weight: 600; color: #1e5adb; margin: 0 0 10px 0; cursor: default;'>Sven Kegler • Dein unabhängiger Versicherungsmakler</div>
                 <h2 style='margin: 0; font-size: 18px; font-weight: 700; color: #0a1930;'>Neue Online-Meldung über die Website</h2>
                 <div style='font-size: 12px; color: #64748b; margin-top: 4px;'>Eingegangen am {$zeitstempel} Uhr</div>
             </td>
@@ -176,13 +176,13 @@ if ($mailErfolg) {
         </head>
         <body style='margin: 0; padding: 20px; background-color: #f8f9fc; font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #1e293b;'>
             <table role='presentation' cellspacing='0' cellpadding='0' border='0' align='center' width='100%' style='max-width: 580px; margin: 0 auto; background-color: #ffffff; border-radius: 14px; border: 1px solid #e2e8f0; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,0.05);'>
-                <!-- Header: Weisser Hintergrund, Logo mit fixer Breite 150px, blaue Schrift -->
+                <!-- Header: Weisser Hintergrund, Logo mit fixer Breite 200px (+30%), blaue Inhaber-Schrift -->
                 <tr>
-                    <td style='background-color: #ffffff; padding: 24px 20px 18px 20px; text-align: center; border-bottom: 2px solid #e8effd;'>
-                        <a href='https://simply-switch.de' target='_blank' style='text-decoration: none; display: inline-block;'>
-                            <img src='https://simply-switch.de/logo_simply.png' alt='Simply Switch' width='150' style='width: 150px; max-width: 150px; height: auto; display: block; margin: 0 auto; border: 0;' />
+                    <td style='background-color: #ffffff; padding: 28px 20px 20px 20px; text-align: center; border-bottom: 2px solid #e8effd;'>
+                        <a href='https://simply-switch.de' target='_blank' style='text-decoration: none; display: inline-block; border: 0;'>
+                            <img src='https://simply-switch.de/logo_simply.png' alt='Simply Switch' width='200' style='width: 200px; max-width: 200px; height: auto; display: block; margin: 0 auto; border: 0; outline: none;' />
                         </a>
-                        <p style='margin: 6px 0 0 0; font-size: 13px; color: #1e5adb; font-weight: 600; letter-spacing: 0.2px;'>Sven Kegler • Dein unabhängiger Versicherungsmakler</p>
+                        <div style='margin-top: 10px; font-size: 14px; color: #1e5adb; font-weight: 600; letter-spacing: 0.2px; cursor: default;'>Sven Kegler • Dein unabhängiger Versicherungsmakler</div>
                     </td>
                 </tr>
                 
