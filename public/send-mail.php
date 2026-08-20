@@ -60,9 +60,12 @@ $htmlText = "
     <meta charset='UTF-8'>
     <style>
         body { font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.6; color: #1a202c; background-color: #f7fafc; margin: 0; padding: 20px; }
-        .container { max-width: 650px; margin: 0 auto; background: #ffffff; border-radius: 12px; border: 1px solid #e2e8f0; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
-        .header { background: #0a1930; color: #ffffff; padding: 24px; text-align: left; }
-        .header h2 { margin: 8px 0 0 0; font-size: 19px; font-weight: 600; color: #ffffff; }
+        .container { max-width: 650px; margin: 0 auto; background: #ffffff; border-radius: 16px; border: 1px solid #e2e8f0; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,0.05); }
+        .header { background: #ffffff; color: #0a1930; padding: 28px 24px 22px 24px; text-align: center; border-bottom: 2px solid #e8effd; }
+        .header-logo { display: inline-block; text-decoration: none; margin-bottom: 10px; }
+        .header-logo img { height: 68px; width: auto; max-width: 280px; display: block; border: 0; margin: 0 auto; }
+        .header p { margin: 6px 0 0 0; font-size: 14px; color: #1e5adb; font-weight: 600; letter-spacing: 0.2px; }
+        .header h2 { margin: 12px 0 0 0; font-size: 18px; font-weight: 700; color: #0a1930; }
         .body { padding: 28px; }
         .info-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
         .info-table td { padding: 10px 12px; border-bottom: 1px solid #edf2f7; font-size: 14px; }
@@ -75,11 +78,12 @@ $htmlText = "
 <body>
     <div class='container'>
         <div class='header'>
-            <a href='https://simply-switch.de' target='_blank' style='text-decoration: none; display: inline-block;'>
-                <img src='https://simply-switch.de/logo_simply.png' alt='Simply Switch' style='height: 38px; width: auto; max-width: 180px; display: block; border: 0;' />
+            <a href='https://simply-switch.de' target='_blank' class='header-logo' title='Zur Website von Simply Switch'>
+                <img src='https://simply-switch.de/logo_simply.png' alt='Simply Switch' />
             </a>
+            <p>Sven Kegler • Dein unabhängiger Versicherungsmakler</p>
             <h2>Neue Online-Meldung über die Website</h2>
-            <div style='font-size: 13px; opacity: 0.85; margin-top: 4px; color: #cbd5e1;'>Eingegangen am {$zeitstempel} Uhr</div>
+            <div style='font-size: 13px; color: #64748b; margin-top: 4px;'>Eingegangen am {$zeitstempel} Uhr</div>
         </div>
         <div class='body'>
             <table class='info-table'>
@@ -113,59 +117,42 @@ $htmlText = "
 ";
 
 // 4. Multipart MIME Boundary vorbereiten
-$trennzeichen = "==Multipart_Boundary_x" . md5(time()) . "x";
+$trennzeichen = "SS_" . md5(uniqid(time()));
 
-// E-Mail-Header
-$headers = "From: Simply Switch Website <kegler@simply-switch.de>\r\n";
-$headers .= "Reply-To: {$name} <{$email}>\r\n";
-$headers .= "MIME-Version: 1.0\r\n";
+// 5. E-Mail Headers für Sven Kegler
+$headers = "MIME-Version: 1.0\r\n";
+$headers .= "From: Simply Switch Website <kegler@simply-switch.de>\r\n";
+if (!empty($email) && filter_var($email, FILTER_VALIDATE_EMAIL) && stripos($email, 'kunde-ohne-mail') === false) {
+    $headers .= "Reply-To: {$name} <{$email}>\r\n";
+} else {
+    $headers .= "Reply-To: kegler@simply-switch.de\r\n";
+}
+$headers .= "X-Mailer: PHP/" . phpversion() . "\r\n";
 $headers .= "Content-Type: multipart/mixed; boundary=\"{$trennzeichen}\"\r\n";
 
-// HTML-Nachrichtenteil im Multipart-Format
+// HTML-Teil in Body einfügen
 $nachrichtenKoerper = "--{$trennzeichen}\r\n";
-$nachrichtenKoerper .= "Content-Type: text/html; charset=\"UTF-8\"\r\n";
+$nachrichtenKoerper .= "Content-Type: text/html; charset=UTF-8\r\n";
 $nachrichtenKoerper .= "Content-Transfer-Encoding: 8bit\r\n\r\n";
 $nachrichtenKoerper .= $htmlText . "\r\n\r\n";
 
-// 5. Dateien verarbeiten und als Anhänge hinzufügen
-$erlaubteDateiendungen = ['jpg', 'jpeg', 'png', 'webp', 'pdf', 'doc', 'docx'];
+// Angehängte Dateien verarbeiten
 $angehaengteDateienZaehler = 0;
-
-if (isset($_FILES['dateien'])) {
-    $dateien = $_FILES['dateien'];
-
-    // Prüfen, ob mehrere Dateien oder Einzelfile vorliegt
-    $anzahlDateien = is_array($dateien['name']) ? count($dateien['name']) : 1;
-
+if (isset($_FILES['dateien']) && is_array($_FILES['dateien']['name'])) {
+    $anzahlDateien = count($_FILES['dateien']['name']);
     for ($i = 0; $i < $anzahlDateien; $i++) {
-        $dateiName = is_array($dateien['name']) ? $dateien['name'][$i] : $dateien['name'];
-        $dateiTmp = is_array($dateien['tmp_name']) ? $dateien['tmp_name'][$i] : $dateien['tmp_name'];
-        $dateiFehler = is_array($dateien['error']) ? $dateien['error'][$i] : $dateien['error'];
-        $dateiGroesse = is_array($dateien['size']) ? $dateien['size'][$i] : $dateien['size'];
-
-        if ($dateiFehler === UPLOAD_ERR_OK && is_uploaded_file($dateiTmp)) {
-            // Dateiendung prüfen
-            $endung = strtolower(pathinfo($dateiName, PATHINFO_EXTENSION));
-            if (!in_array($endung, $erlaubteDateiendungen)) {
-                continue; // Nicht erlaubte Formate überspringen
-            }
-
-            // Dateigröße prüfen (max. 15 MB pro Datei)
-            if ($dateiGroesse > 15 * 1024 * 1024) {
-                continue;
-            }
-
-            // Datei einlesen und Base64 encodieren
-            $dateiInhalt = file_get_contents($dateiTmp);
-            $dateiBase64 = chunk_split(base64_encode($dateiInhalt));
-            $mimeType = mime_content_type($dateiTmp) ?: "application/octet-stream";
+        if ($_FILES['dateien']['error'][$i] === UPLOAD_ERR_OK) {
+            $dateiname = basename($_FILES['dateien']['name'][$i]);
+            $tmpPfad = $_FILES['dateien']['tmp_name'][$i];
+            $dateiTyp = $_FILES['dateien']['type'][$i] ?: 'application/octet-stream';
+            $dateiInhalt = file_get_contents($tmpPfad);
+            $dateiInhaltBase64 = chunk_split(base64_encode($dateiInhalt));
 
             $nachrichtenKoerper .= "--{$trennzeichen}\r\n";
-            $nachrichtenKoerper .= "Content-Type: {$mimeType}; name=\"{$dateiName}\"\r\n";
+            $nachrichtenKoerper .= "Content-Type: {$dateiTyp}; name=\"{$dateiname}\"\r\n";
             $nachrichtenKoerper .= "Content-Transfer-Encoding: base64\r\n";
-            $nachrichtenKoerper .= "Content-Disposition: attachment; filename=\"{$dateiName}\"\r\n\r\n";
-            $nachrichtenKoerper .= $dateiBase64 . "\r\n\r\n";
-
+            $nachrichtenKoerper .= "Content-Disposition: attachment; filename=\"{$dateiname}\"\r\n\r\n";
+            $nachrichtenKoerper .= $dateiInhaltBase64 . "\r\n\r\n";
             $angehaengteDateienZaehler++;
         }
     }
@@ -196,15 +183,14 @@ if ($mailErfolg) {
             <style>
                 body { font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #f8f9fc; margin: 0; padding: 24px; color: #1e293b; }
                 .container { max-width: 600px; margin: 0 auto; background: #ffffff; border-radius: 16px; overflow: hidden; border: 1px solid #e2e8f0; box-shadow: 0 4px 20px rgba(0,0,0,0.05); }
-                .header { background: linear-gradient(135deg, #0a1930 0%, #1e5adb 100%); padding: 32px 24px; text-align: center; color: #ffffff; }
-                .header-logo { display: inline-block; text-decoration: none; margin-bottom: 12px; }
-                .header-logo img { height: 46px; width: auto; max-width: 220px; display: block; border: 0; margin: 0 auto; }
-                .header p { margin: 6px 0 0 0; font-size: 13px; color: #cbd5e1; font-weight: 500; }
-                .content { padding: 32px 24px; }
-                .badge { display: inline-block; background: #ecfdf5; color: #059669; border: 1px solid #a7f3d0; padding: 4px 12px; border-radius: 9999px; font-size: 11px; font-weight: 700; text-transform: uppercase; margin-bottom: 16px; }
-                .greeting { font-size: 18px; font-weight: 700; color: #0f172a; margin-bottom: 14px; }
+                .header { background: #ffffff; padding: 32px 24px 24px 24px; text-align: center; border-bottom: 2px solid #e8effd; }
+                .header-logo { display: inline-block; text-decoration: none; margin-bottom: 10px; }
+                .header-logo img { height: 68px; width: auto; max-width: 280px; display: block; border: 0; margin: 0 auto; }
+                .header p { margin: 6px 0 0 0; font-size: 14px; color: #1e5adb; font-weight: 600; letter-spacing: 0.2px; }
+                .content { padding: 32px 28px; }
+                .greeting { font-size: 19px; font-weight: 700; color: #0a1930; margin-bottom: 16px; }
                 .text { font-size: 14px; line-height: 1.65; color: #475569; margin-bottom: 16px; }
-                .footer { background: #f1f5f9; padding: 20px 24px; text-align: center; font-size: 12px; color: #64748b; border-top: 1px solid #e2e8f0; }
+                .footer { background: #f8f9fc; padding: 22px 24px; text-align: center; font-size: 12px; color: #64748b; border-top: 1px solid #e2e8f0; }
                 .footer a { color: #1e5adb; text-decoration: none; font-weight: 600; }
             </style>
         </head>
@@ -217,7 +203,6 @@ if ($mailErfolg) {
                     <p>Sven Kegler • Dein unabhängiger Versicherungsmakler</p>
                 </div>
                 <div class='content'>
-                    <span class='badge'>✓ Eingangsbestätigung</span>
                     <div class='greeting'>Hallo {$kundenNameSicher},</div>
                     
                     <div class='text'>
