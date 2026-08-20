@@ -86,22 +86,25 @@ skills-lock.json
 ```
 
 ### Schritt B: Aus GitHub / Git-Tracking entfernen & hochladen
-Führe danach diese Befehle im Terminal aus, um die temporär getrackten Build-Dateien aus GitHub zu entfernen (lokal auf deinem neuen PC bleiben sie natürlich erhalten):
+Führe danach diese Befehle im Terminal aus, um die temporär getrackten Build- und Konfigurationsdateien (wie `.env`, `dist/`, `.vercel/`) aus GitHub zu entfernen. *(Wichtig: Lokal auf deinem neuen PC bleiben alle diese Dateien zu 100% erhalten!)*
 
 ```bash
-# Cache für die temporär ignorierten Ordner aus Git entfernen
-git rm -r --cached dist .vercel 2>/dev/null || true
+# Cache für die temporär hochgeladenen Dateien/Ordner aus Git entfernen
+git rm --cached .env .env.example 2>/dev/null || true
+git rm -r --cached dist .vercel outputs simply*.html lint_errors.txt 2>/dev/null || true
 
 # Änderungen committen und zu GitHub pushen
 git add .gitignore NEUER_PC.md
-git commit -m "chore: .gitignore wiederhergestellt und temporäre Build-Dateien aus Git entfernt"
+git commit -m "chore: .gitignore wiederhergestellt und temporäre Dateien aus Git entfernt"
 git push origin main
 ```
 
 ---
 
-## 📋 Übersicht der hochgeladenen Inhalte
-- **Vollständiger Quellcode:** `src/`, `public/`, `supabase/`, Konfigurationsdateien (`vite.config.ts`, `tailwind.config.js`, etc.)
-- **Dokumentation:** `AGENTS.md`, `BEFEHLE.md`, `README.md`, `NEUER_PC.md`
-- **Temporär mit hochgeladen:** `dist/`, `.vercel/`, `outputs/`
-- *(Hinweis: `node_modules` wird bei `npm install` auf dem neuen PC automatisch und perfekt passend für das jeweilige Betriebssystem erzeugt).*
+## 📋 Übersicht der aktuell hochgeladenen Inhalte (Alles auf GitHub)
+- **Vollständiger Quellcode & Assets:** `src/`, `public/` (Bilder, Videos, Fonts), `supabase/`, Konfigurationen (`vite.config.ts`, `tailwind.config.js`, etc.)
+- **Umgebung & Einstellungen:** `.env`, `.env.example`, `.vscode/`
+- **Agent-, Prompt- & Editor-Dateien:** `.agents/`, `.agent/`, `.codex/`, `.cursor/`, `.cursorrules`, `skills-lock.json`
+- **Dokumentation:** `AGENTS.md`, `BEFEHLE.md`, `HOSTING.md`, `README.md`, `NEUER_PC.md`
+- **Temporär mitgesichert:** `dist/`, `.vercel/`, `outputs/`, `simply*.html`
+- *(Hinweis: `node_modules` wird bei `npm install` auf dem neuen PC in wenigen Sekunden automatisch passend für dein Betriebssystem frisch erzeugt).*
