@@ -72,17 +72,13 @@ $htmlText = "
         [data-ogsb] .weisser-header,
         [data-ogsb] .x_weisser-header {
             background-color: #ffffff !important;
-            background-image: linear-gradient(#ffffff, #ffffff) !important;
-            background: #ffffff !important;
+            background-image: url('https://simply-switch.de/weiss.png') !important;
+            background: #ffffff url('https://simply-switch.de/weiss.png') repeat !important;
         }
         [data-ogsc] .inhaber-text,
         [data-ogsc] .x_inhaber-text,
         [data-ogsc] .inhaber-text span,
-        [data-ogsc] .x_inhaber-text span,
-        [data-ogsc] .weisser-header div,
-        [data-ogsc] .x_weisser-header div,
-        [data-ogsc] .weisser-header span,
-        [data-ogsc] .x_weisser-header span {
+        [data-ogsc] .x_inhaber-text span {
             color: #020A39 !important;
             -webkit-text-fill-color: #020A39 !important;
         }
@@ -95,9 +91,9 @@ $htmlText = "
 </head>
 <body style='margin: 0; padding: 20px; background-color: #f7fafc; font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #1a202c;'>
     <table role='presentation' cellspacing='0' cellpadding='0' border='0' align='center' width='100%' style='max-width: 600px; margin: 0 auto; background-color: #ffffff; border-radius: 12px; border: 1px solid #e2e8f0; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.05);' bgcolor='#ffffff'>
-        <!-- Weißer Header-Bereich mit absolutem Dark-Mode-Schutz -->
+        <!-- Weißer Header-Bereich mit absolutem Dark-Mode-Schutz über weiss.png -->
         <tr>
-            <td class='weisser-header' bgcolor='#ffffff' style='background-color: #ffffff !important; background-image: linear-gradient(#ffffff, #ffffff) !important; background: #ffffff !important; padding: 26px 20px 20px 20px; text-align: center; border-bottom: 2px solid #e8effd;'>
+            <td class='weisser-header' bgcolor='#ffffff' background='https://simply-switch.de/weiss.png' style='background-color: #ffffff !important; background-image: url(\"https://simply-switch.de/weiss.png\") !important; background: #ffffff url(\"https://simply-switch.de/weiss.png\") repeat !important; padding: 26px 20px 20px 20px; text-align: center; border-bottom: 2px solid #e8effd;'>
                 <a href='https://simply-switch.de' target='_blank' style='text-decoration: none; display: inline-block; border: 0; outline: none; background: transparent;'>
                     <img src='https://simply-switch.de/logo_simply.png' alt='Simply Switch' width='200' style='width: 200px; max-width: 200px; height: auto; display: block; margin: 0 auto 10px auto; border: 0; outline: none; background-color: transparent;' />
                 </a>
@@ -252,17 +248,13 @@ if (!empty($email) && filter_var($email, FILTER_VALIDATE_EMAIL) && stripos($emai
             [data-ogsb] .weisser-header,
             [data-ogsb] .x_weisser-header {
                 background-color: #ffffff !important;
-                background-image: linear-gradient(#ffffff, #ffffff) !important;
-                background: #ffffff !important;
+                background-image: url('https://simply-switch.de/weiss.png') !important;
+                background: #ffffff url('https://simply-switch.de/weiss.png') repeat !important;
             }
             [data-ogsc] .inhaber-text,
             [data-ogsc] .x_inhaber-text,
             [data-ogsc] .inhaber-text span,
-            [data-ogsc] .x_inhaber-text span,
-            [data-ogsc] .weisser-header div,
-            [data-ogsc] .x_weisser-header div,
-            [data-ogsc] .weisser-header span,
-            [data-ogsc] .x_weisser-header span {
+            [data-ogsc] .x_inhaber-text span {
                 color: #020A39 !important;
                 -webkit-text-fill-color: #020A39 !important;
             }
@@ -270,9 +262,9 @@ if (!empty($email) && filter_var($email, FILTER_VALIDATE_EMAIL) && stripos($emai
     </head>
     <body style='margin: 0; padding: 20px; background-color: #f8f9fc; font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #1e293b;'>
         <table role='presentation' cellspacing='0' cellpadding='0' border='0' align='center' width='100%' style='max-width: 580px; margin: 0 auto; background-color: #ffffff; border-radius: 14px; border: 1px solid #e2e8f0; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,0.05);' bgcolor='#ffffff'>
-            <!-- Header: Dauerhaft weisser Hintergrund mit absolutem Dark-Mode-Schutz bis zur Trennlinie -->
+            <!-- Header: Dauerhaft weisser Hintergrund mit absolutem Dark-Mode-Schutz über weiss.png -->
             <tr>
-                <td class='weisser-header' bgcolor='#ffffff' style='background-color: #ffffff !important; background-image: linear-gradient(#ffffff, #ffffff) !important; background: #ffffff !important; padding: 26px 20px 20px 20px; text-align: center; border-bottom: 2px solid #e8effd;'>
+                <td class='weisser-header' bgcolor='#ffffff' background='https://simply-switch.de/weiss.png' style='background-color: #ffffff !important; background-image: url(\"https://simply-switch.de/weiss.png\") !important; background: #ffffff url(\"https://simply-switch.de/weiss.png\") repeat !important; padding: 26px 20px 20px 20px; text-align: center; border-bottom: 2px solid #e8effd;'>
                     <a href='https://simply-switch.de' target='_blank' style='text-decoration: none; display: inline-block; border: 0; outline: none; background: transparent;'>
                         <img src='https://simply-switch.de/logo_simply.png' alt='Simply Switch' width='200' style='width: 200px; max-width: 200px; height: auto; display: block; margin: 0 auto 10px auto; border: 0; outline: none; background-color: transparent;' />
                     </a>
