@@ -68,24 +68,29 @@ $htmlText = "
         table, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
         img { -ms-interpolation-mode: bicubic; border: 0; outline: none; text-decoration: none; }
         a { text-decoration: none; }
+        [data-ogsb] .weisser-header {
+            background-color: #ffffff !important;
+            background-image: linear-gradient(#ffffff, #ffffff) !important;
+            background: #ffffff !important;
+        }
+        [data-ogsc] .inhaber-text {
+            color: #1e5adb !important;
+        }
+        [data-ogsc] .header-titel {
+            color: #0a1930 !important;
+        }
     </style>
 </head>
 <body style='margin: 0; padding: 20px; background-color: #f7fafc; font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #1a202c;'>
     <table role='presentation' cellspacing='0' cellpadding='0' border='0' align='center' width='100%' style='max-width: 600px; margin: 0 auto; background-color: #ffffff; border-radius: 12px; border: 1px solid #e2e8f0; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.05);' bgcolor='#ffffff'>
-        <!-- Weißer Header-Bereich mit Dark-Mode-Schutz -->
+        <!-- Weißer Header-Bereich mit absolutem Dark-Mode-Schutz -->
         <tr>
-            <td bgcolor='#ffffff' style='background-color: #ffffff !important; background: #ffffff; padding: 24px 20px 18px 20px; text-align: center; border-bottom: 2px solid #e8effd;'>
-                <table role='presentation' cellspacing='0' cellpadding='0' border='0' align='center' style='margin: 0 auto; background-color: #ffffff;' bgcolor='#ffffff'>
-                    <tr>
-                        <td align='center' bgcolor='#ffffff' style='background-color: #ffffff; padding: 6px 14px; border-radius: 8px;'>
-                            <a href='https://simply-switch.de' target='_blank' style='text-decoration: none; display: block; border: 0; outline: none; background-color: transparent;'>
-                                <img src='https://simply-switch.de/logo_simply.png' alt='Simply Switch' width='200' style='width: 200px; max-width: 200px; height: auto; display: block; margin: 0 auto; border: 0; outline: none; background-color: #ffffff;' bgcolor='#ffffff' />
-                            </a>
-                        </td>
-                    </tr>
-                </table>
-                <div style='font-size: 14px; font-weight: 600; color: #1e5adb !important; margin: 8px 0 6px 0; cursor: default;'>Sven Kegler • Dein unabhängiger Versicherungsmakler</div>
-                <h2 style='margin: 0; font-size: 17px; font-weight: 700; color: #0a1930;'>Neue Online-Meldung über die Website</h2>
+            <td class='weisser-header' bgcolor='#ffffff' style='background-color: #ffffff !important; background-image: linear-gradient(#ffffff, #ffffff) !important; background: #ffffff !important; padding: 26px 20px 20px 20px; text-align: center; border-bottom: 2px solid #e8effd;'>
+                <a href='https://simply-switch.de' target='_blank' style='text-decoration: none; display: inline-block; border: 0; outline: none; background: transparent;'>
+                    <img src='https://simply-switch.de/logo_simply.png' alt='Simply Switch' width='200' style='width: 200px; max-width: 200px; height: auto; display: block; margin: 0 auto 10px auto; border: 0; outline: none; background-color: transparent;' />
+                </a>
+                <div class='inhaber-text' style='font-size: 14px; font-weight: 600; color: #1e5adb !important; margin: 0 0 8px 0; cursor: default;'>Sven Kegler • Dein unabhängiger Versicherungsmakler</div>
+                <h2 class='header-titel' style='margin: 0; font-size: 17px; font-weight: 700; color: #0a1930 !important;'>Neue Online-Meldung über die Website</h2>
                 <div style='font-size: 12px; color: #64748b; margin-top: 4px;'>Eingegangen am {$zeitstempel} Uhr</div>
             </td>
         </tr>
@@ -197,23 +202,25 @@ if ($mailErfolg) {
                 table, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
                 img { -ms-interpolation-mode: bicubic; border: 0; outline: none; text-decoration: none; }
                 a { text-decoration: none; }
+                [data-ogsb] .weisser-header {
+                    background-color: #ffffff !important;
+                    background-image: linear-gradient(#ffffff, #ffffff) !important;
+                    background: #ffffff !important;
+                }
+                [data-ogsc] .inhaber-text {
+                    color: #1e5adb !important;
+                }
             </style>
         </head>
         <body style='margin: 0; padding: 20px; background-color: #f8f9fc; font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #1e293b;'>
             <table role='presentation' cellspacing='0' cellpadding='0' border='0' align='center' width='100%' style='max-width: 580px; margin: 0 auto; background-color: #ffffff; border-radius: 14px; border: 1px solid #e2e8f0; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,0.05);' bgcolor='#ffffff'>
-                <!-- Header: Dauerhaft weisser Hintergrund mit Dark-Mode-Schutz bis zur Trennlinie -->
+                <!-- Header: Dauerhaft weisser Hintergrund mit absolutem Dark-Mode-Schutz bis zur Trennlinie -->
                 <tr>
-                    <td bgcolor='#ffffff' style='background-color: #ffffff !important; background: #ffffff; padding: 26px 20px 20px 20px; text-align: center; border-bottom: 2px solid #e8effd;'>
-                        <table role='presentation' cellspacing='0' cellpadding='0' border='0' align='center' style='margin: 0 auto; background-color: #ffffff;' bgcolor='#ffffff'>
-                            <tr>
-                                <td align='center' bgcolor='#ffffff' style='background-color: #ffffff; padding: 6px 14px; border-radius: 8px;'>
-                                    <a href='https://simply-switch.de' target='_blank' style='text-decoration: none; display: block; border: 0; outline: none; background-color: transparent;'>
-                                        <img src='https://simply-switch.de/logo_simply.png' alt='Simply Switch' width='200' style='width: 200px; max-width: 200px; height: auto; display: block; margin: 0 auto; border: 0; outline: none; background-color: #ffffff;' bgcolor='#ffffff' />
-                                    </a>
-                                </td>
-                            </tr>
-                        </table>
-                        <div style='margin-top: 8px; font-size: 14px; color: #1e5adb !important; font-weight: 600; letter-spacing: 0.2px; cursor: default;'>Sven Kegler • Dein unabhängiger Versicherungsmakler</div>
+                    <td class='weisser-header' bgcolor='#ffffff' style='background-color: #ffffff !important; background-image: linear-gradient(#ffffff, #ffffff) !important; background: #ffffff !important; padding: 26px 20px 20px 20px; text-align: center; border-bottom: 2px solid #e8effd;'>
+                        <a href='https://simply-switch.de' target='_blank' style='text-decoration: none; display: inline-block; border: 0; outline: none; background: transparent;'>
+                            <img src='https://simply-switch.de/logo_simply.png' alt='Simply Switch' width='200' style='width: 200px; max-width: 200px; height: auto; display: block; margin: 0 auto 10px auto; border: 0; outline: none; background-color: transparent;' />
+                        </a>
+                        <div class='inhaber-text' style='font-size: 14px; color: #1e5adb !important; font-weight: 600; letter-spacing: 0.2px; cursor: default;'>Sven Kegler • Dein unabhängiger Versicherungsmakler</div>
                     </td>
                 </tr>
                 
