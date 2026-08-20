@@ -100,26 +100,11 @@
 @media (max-width: 1023px) {
   .unterseiten-hero {
     min-height: auto;
-    padding: 5.5rem 0 3rem;
+    padding: 5.5rem 0 2.5rem;
   }
 
   .unterseiten-hero__hintergrundbild,
-  .unterseiten-hero__bild--privat,
-  .unterseiten-hero__bild--beamte,
-  .unterseiten-hero__bild--gewerbe,
-  .unterseiten-hero__bild--kontakt,
-  .unterseiten-hero__bild--ueber-uns {
-    opacity: 0.9;
-    object-position: 80% 10%;
-    transform: none;
-  }
-
   .unterseiten-hero__verlauf {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    background: linear-gradient(90deg, rgba(248, 249, 252, 0.95) 0%, rgba(248, 249, 252, 0.70) 55%, rgba(248, 249, 252, 0.05) 100%),
-                linear-gradient(180deg, rgba(248, 249, 252, 0.05) 0%, rgba(248, 249, 252, 0.75) 100%);
-    pointer-events: none;
+    display: none !important;
   }
 }

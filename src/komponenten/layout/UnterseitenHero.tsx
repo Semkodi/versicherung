@@ -37,11 +37,12 @@ const UnterseitenHero = ({
 
     return (
         <section className={`unterseiten-hero unterseiten-hero--vollbild ${istRot ? 'unterseiten-hero--rot' : ''}`}>
+            {/* Desktop Hintergrundbild (ab lg) */}
             <motion.div
                 initial={{ opacity: 0, scale: 0.98 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.65, ease: [0.25, 0.46, 0.45, 0.94] }}
-                className="absolute inset-0 z-0 overflow-hidden"
+                className="absolute inset-0 z-0 overflow-hidden hidden lg:block"
             >
                 <img
                     src={bild}
@@ -51,7 +52,7 @@ const UnterseitenHero = ({
                 />
             </motion.div>
 
-            <div className="unterseiten-hero__verlauf" aria-hidden="true" />
+            <div className="unterseiten-hero__verlauf hidden lg:block" aria-hidden="true" />
 
             <div className="max-w-[1536px] mx-auto px-4 sm:px-6 lg:px-12 relative z-10 w-full">
                 <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center min-h-0 sm:min-h-[500px]">
@@ -78,6 +79,16 @@ const UnterseitenHero = ({
                         <p className="text-base md:text-xl text-text-neben mb-6 sm:mb-8 max-w-xl font-normal leading-relaxed">
                             {beschreibung}
                         </p>
+
+                        {/* ─── MOBILE VISUAL CARD (nur mobil bis lg sichtbar) ─── */}
+                        <div className="lg:hidden my-6 relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-[0_12px_32px_rgba(2,10,57,0.10)] border border-slate-200/80">
+                            <img
+                                src={bild}
+                                alt={bildAlt}
+                                className={`w-full h-64 sm:h-72 object-cover ${bildKlasse.includes('kontakt') || bildKlasse.includes('beamte') || bildKlasse.includes('ueber-uns') ? 'object-[center_12%]' : 'object-center'}`}
+                                loading="eager"
+                            />
+                        </div>
 
                         <ul className="space-y-3.5 mb-10">
                             {punkte.map((punkt) => (

@@ -147,7 +147,7 @@ const Heldenbereich = () => {
                         initial="initial"
                         animate="active"
                         exit="exit"
-                        className="absolute inset-0 z-0 overflow-hidden"
+                        className="absolute inset-0 z-0 overflow-hidden hidden lg:block"
                     >
                         <img
                             src={aktuellerSlideInhalt.img}
@@ -155,7 +155,7 @@ const Heldenbereich = () => {
                             className={`heldenbereich__portrait ${aktuellerSlideInhalt.bildKlasse}`}
                             fetchPriority="high"
                         />
-                        <div className="heldenbereich__verlauf absolute inset-0 z-10 pointer-events-none" />
+                        <div className="heldenbereich__verlauf absolute inset-0 z-10 pointer-events-none hidden lg:block" />
                     </motion.div>
                 ) : null}
             </AnimatePresence>
@@ -225,6 +225,18 @@ const Heldenbereich = () => {
                             >
                                 {aktuellerSlideInhalt.description}
                             </motion.p>
+
+                            {/* ─── MOBILE VISUAL CARD (nur mobil bis lg sichtbar) ─── */}
+                            {aktuellerSlideInhalt.vollflaechig ? (
+                                <motion.div variants={kindVariante} className="lg:hidden my-6 relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-[0_12px_32px_rgba(2,10,57,0.10)] border border-slate-200/80">
+                                    <img
+                                        src={aktuellerSlideInhalt.img}
+                                        alt={aktuellerSlideInhalt.title}
+                                        className={`w-full h-64 sm:h-72 object-cover ${aktuellerSlideInhalt.bildKlasse === 'heldenbereich__portrait--privat' ? 'object-center' : 'object-[center_12%]'}`}
+                                        loading="eager"
+                                    />
+                                </motion.div>
+                            ) : null}
 
                             {/* Checkmarks */}
                             <motion.ul variants={kindVariante} className="heldenbereich__checkliste space-y-3.5 mb-10">

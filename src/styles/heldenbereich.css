@@ -89,27 +89,8 @@
 
 /* ─── MOBILE & TABLET (bis 1023px) ─── */
 @media (max-width: 1023px) {
-  .heldenbereich__portrait {
-    opacity: 0.9;
-    object-position: 85% 20%;
-    transform: none;
-  }
-
-  .heldenbereich__portrait--sven,
-  .heldenbereich__portrait--beamte {
-    object-position: 80% 10%;
-  }
-
-  .heldenbereich__portrait--privat {
-    object-position: 75% 50%;
-  }
-
+  .heldenbereich__portrait,
   .heldenbereich__verlauf {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    background: linear-gradient(90deg, rgba(248, 249, 252, 0.95) 0%, rgba(248, 249, 252, 0.70) 55%, rgba(248, 249, 252, 0.05) 100%),
-      linear-gradient(180deg, rgba(248, 249, 252, 0.05) 0%, rgba(248, 249, 252, 0.75) 100%);
-    pointer-events: none;
+    display: none !important;
   }
 }
