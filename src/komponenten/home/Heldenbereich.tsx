@@ -163,19 +163,20 @@ const Heldenbereich = () => {
             <div className="max-w-[1536px] mx-auto px-4 sm:px-6 lg:px-12 relative z-10 w-full">
 
                 {/* Split-Slide-Layout */}
-                <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center min-h-0 sm:min-h-[500px]">
+                <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center min-h-[540px] sm:min-h-[580px] lg:min-h-[640px]">
 
                     {/* LINKE SEITE: Text schiebt von links herein */}
-                    <AnimatePresence mode="wait" custom={richtung}>
-                        <motion.div
-                            key={`text-${aktiverSlide}`}
-                            custom={richtung}
-                            variants={textVarianten}
-                            initial="initial"
-                            animate="active"
-                            exit="exit"
-                            className="heldenbereich__inhalt max-w-2xl"
-                        >
+                    <div className="min-h-[540px] sm:min-h-[580px] lg:min-h-[640px] flex flex-col justify-center">
+                        <AnimatePresence mode="wait" custom={richtung}>
+                            <motion.div
+                                key={`text-${aktiverSlide}`}
+                                custom={richtung}
+                                variants={textVarianten}
+                                initial="initial"
+                                animate="active"
+                                exit="exit"
+                                className="heldenbereich__inhalt max-w-2xl"
+                            >
                             {/* Google-Bewertungs-Trust-Badge */}
                             <motion.div variants={kindVariante} className="mb-4 sm:mb-5">
                                 <a 
@@ -261,6 +262,7 @@ const Heldenbereich = () => {
                             
                         </motion.div>
                     </AnimatePresence>
+                    </div>
 
                     {/* RECHTE SEITE: Bild schiebt von rechts herein */}
                     <AnimatePresence mode="wait" custom={richtung}>

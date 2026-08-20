@@ -8,6 +8,8 @@ import {
     GraduationCap, 
     Users, 
     User, 
+    Mail,
+    Phone,
     Home, 
     Building, 
     Car, 
@@ -38,7 +40,9 @@ const BedarfsRadar = () => {
     const [angebotGesendet, setAngebotGesendet] = useState(false);
     const [wirdGesendet, setWirdGesendet] = useState(false);
     const [sendefehler, setSendefehler] = useState<string | null>(null);
-    const [kontaktInfo, setKontaktInfo] = useState("");
+    const [name, setName] = useState("");
+    const [email, setEmail] = useState("");
+    const [telefon, setTelefon] = useState("");
     const [honeypot, setHoneypot] = useState("");
 
     const fragen: FrageSchritt[] = [
@@ -108,11 +112,14 @@ const BedarfsRadar = () => {
         }
     };
 
-    const radarZurücksetzen = () => {
+    const radarZuruecksetzen = () => {
         setAntworten({});
         setSchritt(1);
         setAngebotGesendet(false);
-        setKontaktInfo("");
+        setName("");
+        setEmail("");
+        setTelefon("");
+        setSendefehler(null);
         setHoneypot("");
     };
 
@@ -234,7 +241,7 @@ const BedarfsRadar = () => {
             return;
         }
 
-        if (!kontaktInfo) return;
+        if (!name.trim() || !email.trim()) return;
 
         setWirdGesendet(true);
         setSendefehler(null);
@@ -242,14 +249,15 @@ const BedarfsRadar = () => {
         const bedarf = berechneBedarf();
         const essentiellListe = bedarf.essentiell.map(i => `- ${i.titel}`).join("\n");
         const empfehlenswertListe = bedarf.empfehlenswert.map(i => `- ${i.titel}`).join("\n");
+        const optionalListe = bedarf.optional.map(i => `- ${i.titel}`).join("\n");
         
         const ergebnis = await sendeFormular({
             kategorie: 'Bedarfs-Radar Auswertung',
-            betreff: `📊 Neue Bedarfs-Radar Auswertung: ${kontaktInfo}`,
-            name: `Interessent (${kontaktInfo})`,
-            email: kontaktInfo.includes('@') ? kontaktInfo : 'keine-direkte-email@simply-switch.de',
-            telefon: !kontaktInfo.includes('@') ? kontaktInfo : undefined,
-            nachricht: `Bedarfs-Radar Ergebnis:\n\n[Essentiell]\n${essentiellListe || 'Kein akuter Bedarf'}\n\n[Empfehlenswert]\n${empfehlenswertListe || 'Kein akuter Bedarf'}\n\nKontaktangabe des Kunden: ${kontaktInfo}`,
+            betreff: `📊 Neue Bedarfs-Radar Auswertung von ${name.trim()}`,
+            name: name.trim(),
+            email: email.trim(),
+            telefon: telefon.trim() || undefined,
+            nachricht: `Bedarfs-Radar Ergebnis:\n\n[Säule 1: Absolut Unverzichtbar]\n${essentiellListe || 'Keine Angabe'}\n\n[Säule 2: Sehr Empfehlenswert]\n${empfehlenswertListe || 'Keine Angabe'}\n\n[Säule 3: Sinnvolle Ergänzung]\n${optionalListe || 'Keine Angabe'}\n\nKontaktdaten des Kunden:\nName: ${name.trim()}\nE-Mail: ${email.trim()}\nTelefon: ${telefon.trim() || 'Nicht angegeben'}`,
             honeypot: honeypot
         });
 
@@ -376,7 +384,7 @@ const BedarfsRadar = () => {
                                             </div>
                                             <button 
                                                 type="button"
-                                                onClick={radarZurücksetzen}
+                                                onClick={radarZuruecksetzen}
                                                 className="px-4 py-2 bg-[#e8effd]/40 border border-[#e8effd] hover:border-[#1e5adb]/20 text-xs font-extrabold text-[#1e5adb] rounded-xl hover:bg-[#e8effd]/80 transition-all self-start md:self-auto cursor-pointer"
                                             >
                                                 Radar neu starten
@@ -444,7 +452,7 @@ const BedarfsRadar = () => {
                                         {/* Kontakt-Abschnitt - Clean Glassmorphism-Bordered Banner */}
                                         <form 
                                             onSubmit={angebotAnfordern}
-                                            className="bg-[#0a1930] border border-blue-950 rounded-[2.5rem] p-10 flex flex-col lg:flex-row items-center justify-between gap-8 mt-16 shadow-[0_20px_50px_rgba(10,25,48,0.15)] relative overflow-hidden"
+                                            className="bg-[#0a1930] border border-blue-950 rounded-[2.5rem] p-8 md:p-10 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-8 mt-16 shadow-[0_20px_50px_rgba(10,25,48,0.15)] relative overflow-hidden"
                                         >
                                             {/* Honeypot Spam-Schutz */}
                                             <div className="hidden" aria-hidden="true">
@@ -461,49 +469,86 @@ const BedarfsRadar = () => {
                                             <div className="absolute bottom-0 left-0 w-48 h-48 bg-blue-500/5 rounded-full blur-[60px] pointer-events-none" />
                                             
                                             <div className="max-w-md text-left relative z-10">
-                                                <h4 className="font-extrabold text-xl text-white mb-3 flex items-center gap-3">
-                                                    <Sparkles className="w-5 h-5 text-yellow-400 animate-pulse" />
+                                                <h4 className="font-extrabold text-xl md:text-2xl text-white mb-3 flex items-center gap-3">
+                                                    <Sparkles className="w-5 h-5 text-yellow-400 animate-pulse flex-shrink-0" />
                                                     <span>Kostenfreien Vergleich & Angebot sichern</span>
                                                 </h4>
                                                 <p className="text-sm text-blue-200 leading-relaxed font-medium">
                                                     Wir filtern transparent die stärksten Tarife am Markt für deinen Bedarf heraus. Deine Anfrage wird direkt digital an Sven Kegler übertragen.
                                                 </p>
                                             </div>
-                                            <div className="flex flex-col sm:flex-row gap-4 w-full lg:w-auto flex-grow max-w-lg justify-end relative z-10">
-                                                <div className="relative flex-grow">
-                                                    <div className="absolute inset-y-0 left-4 flex items-center pointer-events-none">
-                                                        <span className="text-gray-400 font-bold text-base">@</span>
+
+                                            <div className="w-full lg:w-auto flex-grow max-w-xl relative z-10 flex flex-col gap-3">
+                                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                                    {/* Name Pflichtfeld */}
+                                                    <div className="relative">
+                                                        <div className="absolute inset-y-0 left-3.5 flex items-center pointer-events-none text-gray-400">
+                                                            <User className="w-4 h-4" />
+                                                        </div>
+                                                        <input 
+                                                            type="text" 
+                                                            required
+                                                            value={name}
+                                                            onChange={(e) => setName(e.target.value)}
+                                                            placeholder="Dein Vor- & Nachname *"
+                                                            className="bg-white border-2 border-transparent focus:border-[#1e5adb] rounded-xl pl-10 pr-4 py-3 text-sm text-[#0a1930] focus:outline-none transition-all placeholder:text-gray-400 font-semibold w-full shadow-md"
+                                                        />
                                                     </div>
-                                                    <input 
-                                                        type="text" 
-                                                        required
-                                                        value={kontaktInfo}
-                                                        onChange={(e) => setKontaktInfo(e.target.value)}
-                                                        placeholder="Telefonnummer oder E-Mail"
-                                                        className="bg-white border-2 border-transparent focus:border-[#1e5adb] rounded-2xl pl-10 pr-5 py-4 text-base text-[#0a1930] focus:outline-none transition-all placeholder:text-gray-400 font-bold w-full shadow-lg"
-                                                    />
+
+                                                    {/* E-Mail Pflichtfeld */}
+                                                    <div className="relative">
+                                                        <div className="absolute inset-y-0 left-3.5 flex items-center pointer-events-none text-gray-400">
+                                                            <Mail className="w-4 h-4" />
+                                                        </div>
+                                                        <input 
+                                                            type="email" 
+                                                            required
+                                                            value={email}
+                                                            onChange={(e) => setEmail(e.target.value)}
+                                                            placeholder="Deine E-Mail-Adresse *"
+                                                            className="bg-white border-2 border-transparent focus:border-[#1e5adb] rounded-xl pl-10 pr-4 py-3 text-sm text-[#0a1930] focus:outline-none transition-all placeholder:text-gray-400 font-semibold w-full shadow-md"
+                                                        />
+                                                    </div>
                                                 </div>
-                                                <button
-                                                    type="submit"
-                                                    disabled={wirdGesendet}
-                                                    className={`py-4 px-8 rounded-2xl font-extrabold text-base flex items-center justify-center gap-2 transition-all duration-300 ${
-                                                        kontaktInfo && !wirdGesendet
-                                                            ? 'bg-marke-primaer hover:bg-marke-primaer-hover text-white shadow-[0_4px_20px_rgba(10,25,48,0.3)] hover:-translate-y-0.5 active:scale-95 cursor-pointer'
-                                                            : 'bg-marke-primaer text-white/80 opacity-60 hover:opacity-75 cursor-pointer'
-                                                    }`}
-                                                >
-                                                    {wirdGesendet ? (
-                                                        <>
-                                                            <Loader2 className="w-5 h-5 animate-spin" />
-                                                            <span>Wird gesendet...</span>
-                                                        </>
-                                                    ) : (
-                                                        <>
-                                                            <span>Angebot anfordern</span>
-                                                            <ArrowRight className="w-5 h-5" />
-                                                        </>
-                                                    )}
-                                                </button>
+
+                                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
+                                                    {/* Telefon Optional */}
+                                                    <div className="relative">
+                                                        <div className="absolute inset-y-0 left-3.5 flex items-center pointer-events-none text-gray-400">
+                                                            <Phone className="w-4 h-4" />
+                                                        </div>
+                                                        <input 
+                                                            type="tel" 
+                                                            value={telefon}
+                                                            onChange={(e) => setTelefon(e.target.value)}
+                                                            placeholder="Telefonnummer (optional)"
+                                                            className="bg-white border-2 border-transparent focus:border-[#1e5adb] rounded-xl pl-10 pr-4 py-3 text-sm text-[#0a1930] focus:outline-none transition-all placeholder:text-gray-400 font-semibold w-full shadow-md"
+                                                        />
+                                                    </div>
+
+                                                    {/* Submit Button */}
+                                                    <button
+                                                        type="submit"
+                                                        disabled={wirdGesendet || !name.trim() || !email.trim()}
+                                                        className={`py-3.5 px-6 rounded-xl font-extrabold text-sm flex items-center justify-center gap-2 transition-all duration-300 ${
+                                                            name.trim() && email.trim() && !wirdGesendet
+                                                                ? 'bg-marke-primaer hover:bg-marke-primaer-hover text-white shadow-lg hover:-translate-y-0.5 active:scale-95 cursor-pointer'
+                                                                : 'bg-gray-400 text-white/80 opacity-60 cursor-not-allowed'
+                                                        }`}
+                                                    >
+                                                        {wirdGesendet ? (
+                                                            <>
+                                                                <Loader2 className="w-4 h-4 animate-spin" />
+                                                                <span>Wird gesendet...</span>
+                                                            </>
+                                                        ) : (
+                                                            <>
+                                                                <span>Angebot anfordern</span>
+                                                                <ArrowRight className="w-4 h-4" />
+                                                            </>
+                                                        )}
+                                                    </button>
+                                                </div>
                                             </div>
                                         </form>
                                         {sendefehler && (
@@ -520,14 +565,14 @@ const BedarfsRadar = () => {
                                         </div>
                                         <h3 className="font-extrabold text-2xl text-[#0a1930] mb-3 tracking-tight">Anfrage erfolgreich übermittelt!</h3>
                                         <p className="text-[#4a5568] text-sm max-w-sm mb-6 leading-relaxed font-normal">
-                                            Vielen Dank! Deine Bedarfsanalyse wurde sicher direkt an Sven Kegler übermittelt.
+                                            Vielen Dank, <span className="font-bold text-[#0a1930]">{name}</span>! Deine Bedarfsanalyse wurde sicher direkt an Sven Kegler übermittelt.
                                         </p>
                                         <div className="bg-[#f8f9fc] border border-gray-100 rounded-2xl p-5 max-w-md text-xs text-[#718096] leading-relaxed shadow-sm font-normal">
-                                            Sven Kegler wertet deine Angaben aus und erstellt dir den passenden Tarifvergleich. Wir melden uns innerhalb von 24 Stunden persönlich bei dir!
+                                            Sven Kegler wertet deine Angaben aus und sendet dir deinen passenden Tarifvergleich an <span className="font-bold text-[#0a1930]">{email}</span>. Wir melden uns innerhalb von 24 Stunden persönlich bei dir!
                                         </div>
                                         <button 
                                             type="button"
-                                            onClick={radarZurücksetzen}
+                                            onClick={radarZuruecksetzen}
                                             className="mt-8 font-bold text-sm text-[#1e5adb] hover:text-[#1546b3] transition-colors cursor-pointer"
                                         >
                                             Radar neu starten

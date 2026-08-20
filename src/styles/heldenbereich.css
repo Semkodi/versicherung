@@ -40,17 +40,17 @@
     pointer-events: none;
   }
 
-  /* Keine festen Höhen, damit Typografie auf allen Auflösungen perfekt fließt */
+  /* Feste Mindesthöhen, damit der Slider beim Folienwechsel keinen Layout-Sprung (CLS) erzeugt */
   .heldenbereich__titel {
-    min-height: auto;
+    min-height: 140px;
   }
 
   .heldenbereich__beschreibung {
-    min-height: auto;
+    min-height: 72px;
   }
 
   .heldenbereich__checkliste {
-    min-height: auto;
+    min-height: 175px;
   }
 }
 

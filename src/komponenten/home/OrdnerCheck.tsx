@@ -1,6 +1,6 @@
 import React, { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Upload, FileText, Check, X, ShieldAlert, Sparkles, Loader2 } from 'lucide-react';
+import { Upload, FileText, Check, X, ShieldAlert, Sparkles, Loader2, User, Mail, Phone } from 'lucide-react';
 import { sendeFormular } from '@/lib/mailService';
 
 interface HochgeladeneDatei {
@@ -15,7 +15,9 @@ interface HochgeladeneDatei {
 const OrdnerCheck = () => {
     const [dateien, setDateien] = useState<HochgeladeneDatei[]>();
     const [isDragging, setIsDragging] = useState(false);
-    const [kontaktInfo, setKontaktInfo] = useState("");
+    const [name, setName] = useState("");
+    const [email, setEmail] = useState("");
+    const [telefon, setTelefon] = useState("");
     const [wurdeGesendet, setWurdeGesendet] = useState(false);
     const [wirdGesendet, setWirdGesendet] = useState(false);
     const [honeypot, setHoneypot] = useState("");
@@ -129,7 +131,7 @@ const OrdnerCheck = () => {
             return;
         }
 
-        if (!kontaktInfo || !dateien || dateien.length === 0) return;
+        if (!name.trim() || !email.trim() || !dateien || dateien.length === 0) return;
         
         setWirdGesendet(true);
         setUploadFehler(null);
@@ -137,16 +139,14 @@ const OrdnerCheck = () => {
         const echteDateien = dateien
             .map(d => d.file)
             .filter((f): f is File => f !== undefined);
-
-        const istMail = kontaktInfo.includes('@');
         
         const ergebnis = await sendeFormular({
             kategorie: 'Versicherungsordner-Check (Maximale Ersparnis)',
-            betreff: `📁 Neuer Versicherungsordner-Check (Maximale Ersparnis) - ${kontaktInfo}`,
-            name: `Interessent (${kontaktInfo})`,
-            email: istMail ? kontaktInfo.trim() : 'kunde-ohne-mail@simply-switch.de',
-            telefon: !istMail ? kontaktInfo.trim() : undefined,
-            nachricht: `Der Kunde hat Dokumente für den digitalen Versicherungsordner-Check (Maximale Ersparnis) eingereicht.\n\nKontaktangabe des Kunden: ${kontaktInfo}\nAnzahl hochgeladener Dokumente: ${echteDateien.length}`,
+            betreff: `📁 Neuer Versicherungsordner-Check (Maximale Ersparnis) - ${name.trim()}`,
+            name: name.trim(),
+            email: email.trim(),
+            telefon: telefon.trim() || undefined,
+            nachricht: `Der Kunde hat Dokumente für den digitalen Versicherungsordner-Check (Maximale Ersparnis) eingereicht.\n\nKontaktdaten:\nName: ${name.trim()}\nE-Mail: ${email.trim()}\nTelefon: ${telefon.trim() || 'Nicht angegeben'}\nAnzahl hochgeladener Dokumente: ${echteDateien.length}`,
             dateien: echteDateien,
             honeypot: honeypot
         });
@@ -356,63 +356,107 @@ const OrdnerCheck = () => {
 
                                     {/* Kontaktdaten & Absenden */}
                                     <div className="mt-8 pt-6 border-t border-gray-100">
-                                        <div className="mb-4">
-                                            <label className="block text-xs font-extrabold text-[#0a1930] mb-2 uppercase tracking-wider">
-                                                Deine Telefonnummer oder E-Mail
-                                            </label>
-                                            <input 
-                                                type="text" 
-                                                required
-                                                value={kontaktInfo}
-                                                onChange={(e) => setKontaktInfo(e.target.value)}
-                                                placeholder="z. B. 0176 1234567 oder name@mail.de"
-                                                className="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 text-sm focus:border-[#1e5adb] focus:outline-none transition-all placeholder:text-gray-300 font-medium"
-                                            />
-                                        </div>
+                                         <div className="space-y-3 mb-5">
+                                             {/* Name */}
+                                             <div>
+                                                 <label className="block text-[11px] font-extrabold text-[#0a1930] mb-1 uppercase tracking-wider">
+                                                     Dein Vor- & Nachname *
+                                                 </label>
+                                                 <div className="relative">
+                                                     <User className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+                                                     <input 
+                                                         type="text" 
+                                                         required
+                                                         value={name}
+                                                         onChange={(e) => setName(e.target.value)}
+                                                         placeholder="z. B. Max Mustermann"
+                                                         className="w-full bg-white border border-gray-200 rounded-xl pl-10 pr-4 py-2.5 text-sm focus:border-[#1e5adb] focus:outline-none transition-all placeholder:text-gray-300 font-medium"
+                                                     />
+                                                 </div>
+                                             </div>
 
-                                        <button
-                                            type="submit"
-                                            disabled={!kontaktInfo || !dateien || dateien.length === 0 || wirdGesendet}
-                                            className={`w-full py-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2 shadow-lg transition-all ${
-                                                kontaktInfo && dateien && dateien.length > 0 && !wirdGesendet
-                                                    ? 'bg-marke-primaer hover:bg-marke-primaer-hover text-white hover:-translate-y-0.5 cursor-pointer'
-                                                    : 'bg-gray-200 text-gray-400 cursor-not-allowed'
-                                            }`}
-                                        >
-                                            {wirdGesendet ? (
+                                             {/* E-Mail & Telefon nebeneinander */}
+                                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                                 {/* E-Mail */}
+                                                 <div>
+                                                     <label className="block text-[11px] font-extrabold text-[#0a1930] mb-1 uppercase tracking-wider">
+                                                         Deine E-Mail *
+                                                     </label>
+                                                     <div className="relative">
+                                                         <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+                                                         <input 
+                                                             type="email" 
+                                                             required
+                                                             value={email}
+                                                             onChange={(e) => setEmail(e.target.value)}
+                                                             placeholder="name@mail.de"
+                                                             className="w-full bg-white border border-gray-200 rounded-xl pl-10 pr-4 py-2.5 text-sm focus:border-[#1e5adb] focus:outline-none transition-all placeholder:text-gray-300 font-medium"
+                                                         />
+                                                     </div>
+                                                 </div>
+
+                                                 {/* Telefon (optional) */}
+                                                 <div>
+                                                     <label className="block text-[11px] font-extrabold text-[#0a1930] mb-1 uppercase tracking-wider">
+                                                         Telefon (optional)
+                                                     </label>
+                                                     <div className="relative">
+                                                         <Phone className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+                                                         <input 
+                                                             type="tel" 
+                                                             value={telefon}
+                                                             onChange={(e) => setTelefon(e.target.value)}
+                                                             placeholder="0176 1234567"
+                                                             className="w-full bg-white border border-gray-200 rounded-xl pl-10 pr-4 py-2.5 text-sm focus:border-[#1e5adb] focus:outline-none transition-all placeholder:text-gray-300 font-medium"
+                                                         />
+                                                     </div>
+                                                 </div>
+                                             </div>
+                                         </div>
+
+                                         <button
+                                             type="submit"
+                                             disabled={!name.trim() || !email.trim() || !dateien || dateien.length === 0 || wirdGesendet}
+                                             className={`w-full py-3.5 rounded-xl font-bold text-sm flex items-center justify-center gap-2 shadow-lg transition-all ${
+                                                 name.trim() && email.trim() && dateien && dateien.length > 0 && !wirdGesendet
+                                                     ? 'bg-marke-primaer hover:bg-marke-primaer-hover text-white hover:-translate-y-0.5 cursor-pointer'
+                                                     : 'bg-gray-200 text-gray-400 cursor-not-allowed'
+                                             }`}
+                                         >
+                                             {wirdGesendet ? (
                                                 <>
                                                     <Loader2 className="w-4 h-4 animate-spin" />
                                                     <span>Dokumente werden übertragen...</span>
                                                 </>
-                                            ) : (
+                                             ) : (
                                                 <>
                                                     <Sparkles className="w-4 h-4" />
                                                     <span>Kostenfreien Ordner-Check anfordern</span>
                                                 </>
-                                            )}
-                                        </button>
-                                    </div>
-                                </motion.form>
-                            ) : (
-                                <motion.div 
-                                    key="erfolg"
-                                    initial={{ opacity: 0, scale: 0.95 }}
-                                    animate={{ opacity: 1, scale: 1 }}
-                                    exit={{ opacity: 0 }}
-                                    className="flex flex-col items-center justify-center py-16 text-center"
-                                >
-                                    <div className="w-16 h-16 rounded-full bg-[#10b981]/10 flex items-center justify-center mb-6 shadow-md border border-[#10b981]/20">
-                                        <Check className="w-8 h-8 text-[#10b981] stroke-[3]" />
-                                    </div>
-                                    <h3 className="font-extrabold text-2xl text-[#0a1930] mb-3 tracking-tight">Dokumente erhalten!</h3>
-                                    <p className="text-[#4a5568] text-sm max-w-sm mb-6 leading-relaxed font-normal">
-                                        Vielen Dank! Deine Versicherungsunterlagen wurden erfolgreich und verschlüsselt an Sven Kegler übermittelt.
-                                    </p>
-                                    <div className="bg-white border border-gray-100 rounded-2xl p-4 max-w-sm text-xs text-[#718096] leading-relaxed shadow-sm font-normal">
-                                        Wir führen nun eine gründliche Tarifanalyse durch und melden uns unter <span className="font-bold text-[#0a1930]">{kontaktInfo}</span> innerhalb der nächsten 24 Stunden persönlich bei dir mit den Ergebnissen!
-                                    </div>
-                                </motion.div>
-                            )}
+                                             )}
+                                         </button>
+                                     </div>
+                                 </motion.form>
+                             ) : (
+                                 <motion.div 
+                                     key="erfolg"
+                                     initial={{ opacity: 0, scale: 0.95 }}
+                                     animate={{ opacity: 1, scale: 1 }}
+                                     exit={{ opacity: 0 }}
+                                     className="flex flex-col items-center justify-center py-16 text-center"
+                                 >
+                                     <div className="w-16 h-16 rounded-full bg-[#10b981]/10 flex items-center justify-center mb-6 shadow-md border border-[#10b981]/20">
+                                         <Check className="w-8 h-8 text-[#10b981] stroke-[3]" />
+                                     </div>
+                                     <h3 className="font-extrabold text-2xl text-[#0a1930] mb-3 tracking-tight">Dokumente erhalten!</h3>
+                                     <p className="text-[#4a5568] text-sm max-w-sm mb-6 leading-relaxed font-normal">
+                                         Vielen Dank, <span className="font-bold text-[#0a1930]">{name}</span>! Deine Versicherungsunterlagen wurden erfolgreich und verschlüsselt an Sven Kegler übermittelt.
+                                     </p>
+                                     <div className="bg-white border border-gray-100 rounded-2xl p-4 max-w-sm text-xs text-[#718096] leading-relaxed shadow-sm font-normal">
+                                         Wir führen nun eine gründliche Tarifanalyse durch und senden dir die Auswertung an <span className="font-bold text-[#0a1930]">{email}</span> {telefon ? <>oder melden uns unter <span className="font-bold text-[#0a1930]">{telefon}</span></> : null} innerhalb der nächsten 24 Stunden!
+                                     </div>
+                                 </motion.div>
+                             )}
                         </AnimatePresence>
                     </div>
 
