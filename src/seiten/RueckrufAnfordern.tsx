@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Check, ArrowRight, Loader2 } from 'lucide-react';
+import { Check, ArrowRight, Loader2, ChevronDown } from 'lucide-react';
 import FormularNav from '@/komponenten/kontakt/FormularNav';
 import { UnterseitenHero } from '@/komponenten/layout';
 import { usePageMetadata } from '@/hooks/usePageMetadata';
@@ -15,6 +15,8 @@ const METADATA = {
 
 const RueckrufAnfordern = () => {
     usePageMetadata(METADATA);
+
+    const heuteDatum = new Date().toISOString().split('T')[0];
 
     const [vorname, setVorname] = useState("");
     const [nachname, setNachname] = useState("");
@@ -167,24 +169,47 @@ const RueckrufAnfordern = () => {
                                         <h3 className="font-bold text-lg text-[#020A39]">Rückrufwunsch</h3>
                                     </div>
 
-                                    {/* Datumsauswahl & Freitext für Erreichbarkeit */}
+                                    {/* Datumsauswahl & Dropdown für Erreichbarkeit / Uhrzeit */}
                                     <div className="grid md:grid-cols-2 gap-4">
                                         <div className="relative">
                                             <input
                                                 type="date"
+                                                min={heuteDatum}
                                                 value={datum}
                                                 onChange={(e) => setDatum(e.target.value)}
-                                                className="w-full bg-white border border-gray-400 rounded-lg px-4 py-3 text-sm focus:border-[#0253ee] focus:ring-1 focus:ring-[#0253ee] focus:outline-none transition-all font-medium text-gray-700"
+                                                className="w-full bg-white border border-gray-400 rounded-lg px-4 py-3 text-sm focus:border-[#0253ee] focus:ring-1 focus:ring-[#0253ee] focus:outline-none transition-all font-medium text-gray-700 cursor-pointer"
+                                                title="Wunschdatum wählen (ab heute)"
                                             />
                                         </div>
-                                        <div>
-                                            <input
-                                                type="text"
+                                        <div className="relative">
+                                            <select
                                                 value={uhrzeit}
                                                 onChange={(e) => setUhrzeit(e.target.value)}
-                                                placeholder="Wann sind Sie am besten zu erreichen 00:00 Uhr"
-                                                className="w-full bg-white border border-gray-400 rounded-lg px-4 py-3 text-sm focus:border-[#0253ee] focus:ring-1 focus:ring-[#0253ee] focus:outline-none transition-all placeholder:text-gray-400 font-medium"
-                                            />
+                                                className="w-full bg-white border border-gray-400 rounded-lg pl-4 pr-10 py-3 text-sm focus:border-[#0253ee] focus:ring-1 focus:ring-[#0253ee] focus:outline-none transition-all font-medium text-gray-700 appearance-none cursor-pointer"
+                                                title="Wann bist du am besten zu erreichen? (Uhrzeit wählen)"
+                                            >
+                                                <option value="">Wann bist du am besten zu erreichen?</option>
+                                                <option value="Flexibel (zu Bürozeiten 10:00 – 17:00 Uhr)">Flexibel (zu Bürozeiten 10:00 – 17:00 Uhr)</option>
+                                                <option value="Vormittags (10:00 – 12:00 Uhr)">Vormittags (10:00 – 12:00 Uhr)</option>
+                                                <option value="Mittags (12:00 – 14:00 Uhr)">Mittags (12:00 – 14:00 Uhr)</option>
+                                                <option value="Nachmittags (14:00 – 17:00 Uhr)">Nachmittags (14:00 – 17:00 Uhr, Mo–Do)</option>
+                                                <option value="10:00 Uhr">10:00 Uhr</option>
+                                                <option value="10:30 Uhr">10:30 Uhr</option>
+                                                <option value="11:00 Uhr">11:00 Uhr</option>
+                                                <option value="11:30 Uhr">11:30 Uhr</option>
+                                                <option value="12:00 Uhr">12:00 Uhr</option>
+                                                <option value="12:30 Uhr">12:30 Uhr</option>
+                                                <option value="13:00 Uhr">13:00 Uhr</option>
+                                                <option value="13:30 Uhr (Mo–Do)">13:30 Uhr (Mo–Do)</option>
+                                                <option value="14:00 Uhr (Mo–Do)">14:00 Uhr (Mo–Do)</option>
+                                                <option value="14:30 Uhr (Mo–Do)">14:30 Uhr (Mo–Do)</option>
+                                                <option value="15:00 Uhr (Mo–Do)">15:00 Uhr (Mo–Do)</option>
+                                                <option value="15:30 Uhr (Mo–Do)">15:30 Uhr (Mo–Do)</option>
+                                                <option value="16:00 Uhr (Mo–Do)">16:00 Uhr (Mo–Do)</option>
+                                                <option value="16:30 Uhr (Mo–Do)">16:30 Uhr (Mo–Do)</option>
+                                                <option value="Individuelle Vereinbarung (Abend / Wochenende)">Individuelle Vereinbarung (Abend / Wochenende)</option>
+                                            </select>
+                                            <ChevronDown className="absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500 pointer-events-none" />
                                         </div>
                                     </div>
 
