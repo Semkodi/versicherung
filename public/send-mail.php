@@ -102,9 +102,7 @@ $htmlText = "
                     <img src='https://simply-switch.de/logo_simply.png' alt='Simply Switch' width='200' style='width: 200px; max-width: 200px; height: auto; display: block; margin: 0 auto 10px auto; border: 0; outline: none; background-color: transparent;' />
                 </a>
                 <div class='inhaber-text' style='font-size: 14px; font-weight: 700; color: #020A39 !important; -webkit-text-fill-color: #020A39 !important; margin: 0 0 8px 0; cursor: default;'>
-                    <!--[if mso]><font color="#020A39"><![endif]-->
                     <span style='color: #020A39 !important; -webkit-text-fill-color: #020A39 !important; font-weight: 700;'>Sven Kegler • Dein unabhängiger Versicherungsmakler</span>
-                    <!--[if mso]></font><![endif]-->
                 </div>
                 <h2 class='header-titel' style='margin: 0; font-size: 17px; font-weight: 700; color: #0a1930 !important; -webkit-text-fill-color: #0a1930 !important;'>Neue Online-Meldung über die Website</h2>
                 <div style='font-size: 12px; color: #64748b; margin-top: 4px;'>Eingegangen am {$zeitstempel} Uhr</div>
@@ -279,9 +277,7 @@ if (!empty($email) && filter_var($email, FILTER_VALIDATE_EMAIL) && stripos($emai
                         <img src='https://simply-switch.de/logo_simply.png' alt='Simply Switch' width='200' style='width: 200px; max-width: 200px; height: auto; display: block; margin: 0 auto 10px auto; border: 0; outline: none; background-color: transparent;' />
                     </a>
                     <div class='inhaber-text' style='font-size: 14px; color: #020A39 !important; -webkit-text-fill-color: #020A39 !important; font-weight: 700; letter-spacing: 0.2px; cursor: default;'>
-                        <!--[if mso]><font color="#020A39"><![endif]-->
                         <span style='color: #020A39 !important; -webkit-text-fill-color: #020A39 !important; font-weight: 700;'>Sven Kegler • Dein unabhängiger Versicherungsmakler</span>
-                        <!--[if mso]></font><![endif]-->
                     </div>
                 </td>
             </tr>
