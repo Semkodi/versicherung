@@ -89,27 +89,18 @@ const AppVorteile = () => {
                             ))}
                         </div>
 
-                        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
-                            <button
-                                type="button"
-                                onClick={() => window.dispatchEvent(new CustomEvent('open-app-install'))}
-                                className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 bg-marke-primaer text-white rounded-xl font-bold hover:bg-marke-primaer-hover transition-all shadow-lg hover:shadow-xl hover:-translate-y-0.5 cursor-pointer"
-                            >
-                                <Smartphone className="w-5 h-5" />
-                                <span>simply switch als App speichern</span>
-                            </button>
-
+                        <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6">
                             <a
                                 href="https://login.simplr.de/"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-white text-text-haupt border border-slate-200 rounded-xl font-bold hover:bg-slate-50 transition-all shadow-xs hover:shadow-md cursor-pointer"
+                                className="inline-flex items-center gap-2.5 px-6 py-3.5 bg-marke-sekundaer text-white rounded-xl font-bold hover:bg-marke-akzent transition-all shadow-lg hover:shadow-xl hover:-translate-y-1 cursor-pointer"
                             >
-                                <span>simplr Web-Login</span>
+                                <span>Kundenlogin</span>
                                 <ArrowRight className="w-4 h-4" />
                             </a>
 
-                            <div className="flex items-center justify-center sm:justify-start gap-3 pt-2 sm:pt-0">
+                            <div className="flex items-center gap-4">
                                 <a 
                                     href="https://apps.apple.com/de/app/simplr-versicherungsmanager/id1112465225" 
                                     target="_blank" 
@@ -119,7 +110,7 @@ const AppVorteile = () => {
                                     <img
                                         src={appStoreBadge}
                                         alt="Im App Store laden"
-                                        className="h-9 w-auto"
+                                        className="h-10 w-auto"
                                         loading="lazy"
                                     />
                                 </a>
@@ -132,7 +123,7 @@ const AppVorteile = () => {
                                     <img
                                         src={googlePlayBadge}
                                         alt="Jetzt bei Google Play"
-                                        className="h-9 w-auto"
+                                        className="h-10 w-auto"
                                         loading="lazy"
                                     />
                                 </a>

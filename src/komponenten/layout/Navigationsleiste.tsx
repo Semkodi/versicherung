@@ -240,18 +240,31 @@ const Navigationsleiste = () => {
                 {/* Hauptnavigation - kompakt gehalten */}
                 <div className={`transition-all duration-200 ${istGescrollt ? 'py-1.5 sm:py-2 lg:py-2.5' : 'py-2 sm:py-2.5 lg:py-3'}`}>
                     <div className="w-full max-w-[1536px] mx-auto px-4 sm:px-6 lg:px-10 flex items-center justify-between">
-                        {/* Logo */}
-                        <Link
-                            to="/"
-                            className="flex items-center shrink-0 relative z-10"
-                            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-                        >
-                            <img
-                                src={logo}
-                                alt="simply switch logo"
-                                className="w-auto object-contain transition-all duration-200 h-9 sm:h-10 lg:h-12"
-                            />
-                        </Link>
+                        {/* Logo & App Button */}
+                        <div className="flex items-center gap-2 sm:gap-3 shrink-0 relative z-10">
+                            <Link
+                                to="/"
+                                className="flex items-center shrink-0"
+                                onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+                            >
+                                <img
+                                    src={logo}
+                                    alt="simply switch logo"
+                                    className="w-auto object-contain transition-all duration-200 h-8 sm:h-10 lg:h-12"
+                                />
+                            </Link>
+
+                            <button
+                                type="button"
+                                onClick={() => window.dispatchEvent(new CustomEvent('open-app-install'))}
+                                className="inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 bg-blue-50/90 hover:bg-blue-100 text-[#1e5adb] border border-blue-200/80 rounded-xl text-xs font-black shadow-2xs hover:shadow-xs transition-all active:scale-95 cursor-pointer"
+                                aria-label="simply switch als App speichern"
+                                title="simply switch als App auf deinem Smartphone speichern"
+                            >
+                                <Smartphone className="w-3.5 h-3.5 text-[#1e5adb]" />
+                                <span className="text-[11px] sm:text-xs">App</span>
+                            </button>
+                        </div>
 
                         {/* Desktop-Navigation in der Mitte */}
                         <nav className="hidden lg:flex items-center gap-7 xl:gap-10">
