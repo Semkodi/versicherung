@@ -1,6 +1,2 @@
-# Temporäre Übertragung auf Zweit-Laptop
+# Einzige Ausnahme: node_modules
 node_modules/
-dist/
-dist-ssr/
-.DS_Store
-Thumbs.db

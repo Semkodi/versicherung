@@ -533,9 +533,9 @@ const Navigationsleiste = () => {
                                             toggleMenu();
                                             window.dispatchEvent(new CustomEvent('open-app-install'));
                                         }}
-                                        className="w-full text-left p-3 rounded-2xl bg-gradient-to-br from-[#020A39] via-[#0B154D] to-[#1e5adb] text-white shadow-md hover:shadow-lg transition-all border border-blue-400/30 flex items-center gap-3 cursor-pointer active:scale-[0.98] group"
+                                        className="w-full text-left p-3.5 rounded-2xl bg-gradient-to-r from-[#012d99] via-[#0253ee] to-[#1e5adb] text-white shadow-[0_6px_22px_rgba(1,45,153,0.28)] hover:shadow-[0_8px_28px_rgba(1,45,153,0.36)] transition-all border border-blue-400/40 flex items-center gap-3.5 cursor-pointer active:scale-[0.98] group"
                                     >
-                                        <div className="w-10 h-10 rounded-xl bg-white p-1 flex items-center justify-center shrink-0 shadow-sm group-hover:scale-105 transition-transform">
+                                        <div className="w-12 h-12 rounded-xl bg-white p-1.5 flex items-center justify-center shrink-0 shadow-md group-hover:scale-105 transition-transform">
                                             <img src={logo} alt="simply switch Logo" className="w-full h-full object-contain" />
                                         </div>
                                         <div className="flex-1 min-w-0">
@@ -545,15 +545,15 @@ const Navigationsleiste = () => {
                                                 </span>
                                                 <span className="text-[10px] text-blue-200 font-semibold">1-Klick Speichern</span>
                                             </div>
-                                            <h4 className="text-xs sm:text-sm font-black text-white leading-tight">
+                                            <h4 className="text-sm font-black text-white leading-tight">
                                                 simply switch App
                                             </h4>
-                                            <p className="text-[10px] sm:text-[11px] text-blue-100/90 leading-tight truncate">
+                                            <p className="text-[11px] text-blue-100/90 leading-tight truncate">
                                                 Dein persönlicher Berater als App
                                             </p>
                                         </div>
-                                        <div className="w-7 h-7 rounded-full bg-white/10 flex items-center justify-center shrink-0 group-hover:bg-white/20 transition-colors">
-                                            <Smartphone className="w-3.5 h-3.5 text-white" />
+                                        <div className="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center shrink-0 group-hover:bg-white/25 transition-colors">
+                                            <Smartphone className="w-4 h-4 text-white" />
                                         </div>
                                     </button>
 
