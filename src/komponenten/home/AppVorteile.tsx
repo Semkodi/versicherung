@@ -89,18 +89,27 @@ const AppVorteile = () => {
                             ))}
                         </div>
 
-                        <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6">
+                        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+                            <button
+                                type="button"
+                                onClick={() => window.dispatchEvent(new CustomEvent('open-app-install'))}
+                                className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 bg-marke-primaer text-white rounded-xl font-bold hover:bg-marke-primaer-hover transition-all shadow-lg hover:shadow-xl hover:-translate-y-0.5 cursor-pointer"
+                            >
+                                <Smartphone className="w-5 h-5" />
+                                <span>simply switch als App speichern</span>
+                            </button>
+
                             <a
-                                href="https://id.simplr.de/login?login_challenge=xKlEl3yyPMBrBZBXpkz5l2_R7NXTx0drVZUKM7bmbaa1cD-DD3ag01F-tlT7YXKR2hZja2HEjXk4RZVl3uh1cYZ91i4r9PdYHJzGVnJWJwkGcMgS7y0diTqCdGdH1QQqomEAv4_abNfQ12HkIIoFkJbwbRkANsy3GFpugnJn16z4P6xNtBKsHHFDRG9UJZUQt_WWOx0-GRohX5rMC17jZUCKhCLfvog5ac1OoZ5mk9rJuPH9r7rKjDyK2iJ4ZHVzV0wv4tt1m6ZPR8c_j2UUMaOP7YoLprW3oror-iXau6e39wQytRPsWUCtwMx3K5JVJSiF4XAjFLUvjPtl8kYX2W1H9x8Uzq0GiznyDK1mhCWqafrE1jzFJ4g1wSYS8iBXYhmi49qstZSm9Xu9GrAyv08KiBcS4M7IbYOvGJn9KfmvrKonbisQMoLp_GnP0xtajo8aAaPMkgHkN-wdk1e0ROG2dPCXI4B6AxWwYblFq65jfoPNNcdKgto5Mye7oBGpU8JB_Quams3zlx8NZ7Th1AwzwvvHW4tSo4pGQpS7FhcFLqvASQaenirNzNQKqSBHRrQthI9uOilGwJ0qtOgxeiX_cerxwtP_1nGxn-XRg9js0YtBlcH6qMAoK_PLsv4PwUeaaWvQ1j7Ha95edTPCPwJfG3cZ4DaDuKkGuTg_FuGiOa7lwBuOC_Ae3DXqO9UXk972pZdTSGmvIjV0I5ClC2dDz9teQEXenztjccAv9vYudKtsafSk8ZGVl5_9wBn8B3rz8a9rcNZhR6px17iZFnKRdoyKBEUh1HkkNjGIm2KGlcVkvfZqKUiMr1HLmX2sBLoO53FIrHreCP8C8wLpqQnuK9A1Iqpv7F7XBzQSxbz0ION9G1MbqZU6w1Si--wLv2ERU01owkiFwL9tC9GBgJamnP3KSLIBXbqlR6yByCD6gWtI0utXoc71suU2TbfabRiMuS3N-JKYyH_1By_tYMpzbEaDqXmNykqlEaYLjRGaMVcx3W37X2efFHYEvWAvyWXAwqnEBsQhEAVlAyqyD9o6dzXH_H_eswNHsvxFe6dWFKCS2F2Y3Jp5FsEnDprEA5J2s94XbFxXs3mSHmyMlDEO9UapbTIxpOaKvKwzKMks3r3pSfJjN5JwIz7IZIaxiAzOg_EZJvtzMYFkTXGlNn02oiQQ2BwJrYNr20m9nPrJxivp6XoBQAsylgnyhi_8QyJ7hbuIlAEpRC7r4AvHJvFagkCIxqlkFF_GgDSTj6jCvVLF_pApzrJMOlgukw5i3BLk7QxEQy-sXxt4wAyiZEacOtpIb9LTIajmuicd2nVVBal2MwndgF_cePb9aOAr7oW9ra8PROckfvlipQwfjMVJhWWrPOtSeJxnkkM0Z8I2Mt7DiTbFtNMIo4NgL3_P2lZzPXScBtLMi5wM-PLIPGIsrt4LX65Ym3FpJWgX_DhJ5CU2DnnPqsRDgGLXRpQUYt2Ksseo-Aira6Iwwhw5yoQR6glgktcSWO1FAyWFdTjiyQCpB_d7s4UxYjxrYkpeMnZRBxJh_CizOZsjBJRXA1EOTaFLZ1Vqq5T6MXnU9fhydSoQMNw_PgwUcMOtq1FEtHpI2akgSqAzI5r2l6p_BRgCVIPaQeDQO8g0RvgIwtcLIQqhgjLtrWnDgPEH9eWJjhyex1xjFRlaIOfQ9QCnMm877XJCsP-iXSamLw%3D%3D"
+                                href="https://login.simplr.de/"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-2.5 px-6 py-3.5 bg-marke-sekundaer text-white rounded-xl font-bold hover:bg-marke-akzent transition-all shadow-lg hover:shadow-xl hover:-translate-y-1"
+                                className="inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-white text-text-haupt border border-slate-200 rounded-xl font-bold hover:bg-slate-50 transition-all shadow-xs hover:shadow-md cursor-pointer"
                             >
-                                Kunden-App ansehen
+                                <span>simplr Web-Login</span>
                                 <ArrowRight className="w-4 h-4" />
                             </a>
 
-                            <div className="flex items-center gap-4">
+                            <div className="flex items-center justify-center sm:justify-start gap-3 pt-2 sm:pt-0">
                                 <a 
                                     href="https://apps.apple.com/de/app/simplr-versicherungsmanager/id1112465225" 
                                     target="_blank" 
@@ -110,7 +119,7 @@ const AppVorteile = () => {
                                     <img
                                         src={appStoreBadge}
                                         alt="Im App Store laden"
-                                        className="h-10 w-auto"
+                                        className="h-9 w-auto"
                                         loading="lazy"
                                     />
                                 </a>
@@ -123,7 +132,7 @@ const AppVorteile = () => {
                                     <img
                                         src={googlePlayBadge}
                                         alt="Jetzt bei Google Play"
-                                        className="h-10 w-auto"
+                                        className="h-9 w-auto"
                                         loading="lazy"
                                     />
                                 </a>

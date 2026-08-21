@@ -10,7 +10,25 @@
 
 @layer base {
   html {
-    font-size: 80%;
+    font-size: 77%;
+  }
+
+  @media (min-width: 640px) {
+    html {
+      font-size: 81%;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    html {
+      font-size: 85%;
+    }
+  }
+
+  @media (min-width: 1536px) {
+    html {
+      font-size: 90%;
+    }
   }
   body {
     @apply bg-hintergrund text-text-haupt font-sans antialiased;

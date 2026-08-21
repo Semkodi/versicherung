@@ -42,7 +42,7 @@ const SCHEMA_DATA = {
     },
     "image": "https://simply-switch.de/assets/logo_simply.png",
     "url": "https://simply-switch.de/",
-    "telephone": "+496436921334",
+    "telephone": "+4964362869917",
     "email": "kegler@simply-switch.de",
     "priceRange": "kostenfrei für Kunden",
     "address": {

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Accessibility, X, Check } from 'lucide-react';
 
@@ -13,6 +13,12 @@ const Barrierefreiheit = () => {
         { id: 'kognitiv', name: 'Kognitive Hilfe', beschreibung: 'Einfachere Sprache & Orientierung' },
         { id: 'dys', name: 'Legasthenie-Profil', beschreibung: 'Optimierte Zeichenabstände für besseres Lesen' }
     ];
+
+    useEffect(() => {
+        const handler = () => setOffen(true);
+        window.addEventListener('open-barrierefreiheit', handler);
+        return () => window.removeEventListener('open-barrierefreiheit', handler);
+    }, []);
 
     const toggleProfil = (id: string) => {
         setAktiveProfile(prev => 
@@ -30,10 +36,10 @@ const Barrierefreiheit = () => {
 
     return (
         <>
-            {/* Schwebender Button (Links platziert) */}
+            {/* Schwebender Button (Nur auf Desktop sichtbar, auf Mobile im Menü integriert) */}
             <button 
                 onClick={() => setOffen(true)}
-                className="fixed bottom-6 left-6 z-[60] w-12 h-12 bg-white text-marke-sekundaer rounded-full shadow-2xl flex items-center justify-center hover:scale-110 transition-transform border border-marke-primaer/20"
+                className="hidden lg:flex fixed bottom-6 left-6 z-[60] w-12 h-12 bg-white text-marke-sekundaer rounded-full shadow-2xl items-center justify-center hover:scale-110 transition-transform border border-marke-primaer/20 cursor-pointer"
                 aria-label="Barrierefreiheit öffnen"
             >
                 <Accessibility className="w-6 h-6" />
@@ -45,11 +51,11 @@ const Barrierefreiheit = () => {
                         initial={{ opacity: 0, scale: 0.9, x: -20 }}
                         animate={{ opacity: 1, scale: 1, x: 0 }}
                         exit={{ opacity: 0, scale: 0.9, x: -20 }}
-                        className="fixed bottom-24 left-6 z-[60] w-80 bg-marke-sekundaer/95 backdrop-blur-xl border border-white/10 rounded-[2rem] shadow-2xl overflow-hidden p-6"
+                        className="fixed bottom-20 lg:bottom-24 left-4 lg:left-6 z-[9999] w-[calc(100vw-32px)] sm:w-80 bg-marke-sekundaer/95 backdrop-blur-xl border border-white/10 rounded-[2rem] shadow-2xl overflow-hidden p-6"
                     >
                         <div className="flex justify-between items-center mb-6">
                             <h3 className="text-white font-bold">Barrierefreiheit</h3>
-                            <button onClick={() => setOffen(false)} className="text-white/40 hover:text-white">
+                            <button onClick={() => setOffen(false)} className="text-white/40 hover:text-white cursor-pointer">
                                 <X className="w-5 h-5" />
                             </button>
                         </div>
@@ -59,7 +65,7 @@ const Barrierefreiheit = () => {
                                 <button
                                     key={p.id}
                                     onClick={() => toggleProfil(p.id)}
-                                    className={`w-full flex items-center justify-between p-4 rounded-xl transition-all text-left border ${
+                                    className={`w-full flex items-center justify-between p-4 rounded-xl transition-all text-left border cursor-pointer ${
                                         aktiveProfile.includes(p.id) 
                                         ? 'bg-marke-primaer border-marke-primaer text-white' 
                                         : 'bg-white/5 border-white/5 text-white/70 hover:bg-white/10'
@@ -80,7 +86,7 @@ const Barrierefreiheit = () => {
 
                         <button 
                             onClick={resetAlles}
-                            className="w-full mt-4 py-3 bg-white/10 hover:bg-white/20 text-white text-xs font-bold rounded-xl transition-all border border-white/5"
+                            className="w-full mt-4 py-3 bg-white/10 hover:bg-white/20 text-white text-xs font-bold rounded-xl transition-all border border-white/5 cursor-pointer"
                         >
                             Alle Einstellungen zurücksetzen
                         </button>

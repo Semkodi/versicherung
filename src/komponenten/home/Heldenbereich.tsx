@@ -57,13 +57,10 @@ const slides = [
     }
 ];
 
-import useVariant from '@/hooks/useVariant';
-
 const Heldenbereich = () => {
     const [aktiverSlide, setAktiverSlide] = useState(0);
     const [richtung, setRichtung] = useState(0);
     const [pausiert, setPausiert] = useState(false);
-    const { variant } = useVariant();
 
     const wechsleSlide = (neuerIndex: number) => {
         setRichtung(neuerIndex > aktiverSlide ? 1 : -1);
@@ -163,10 +160,10 @@ const Heldenbereich = () => {
             <div className="max-w-[1536px] mx-auto px-4 sm:px-6 lg:px-12 relative z-10 w-full">
 
                 {/* Split-Slide-Layout */}
-                <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center min-h-[540px] sm:min-h-[580px] lg:min-h-[640px]">
+                <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-16 items-center min-h-[500px] sm:min-h-[560px] lg:min-h-[640px]">
 
                     {/* LINKE SEITE: Text schiebt von links herein */}
-                    <div className="min-h-[540px] sm:min-h-[580px] lg:min-h-[640px] flex flex-col justify-center">
+                    <div className="col-span-1 md:col-span-7 lg:col-span-6 min-h-0 sm:min-h-[500px] lg:min-h-[640px] flex flex-col justify-center">
                         <AnimatePresence mode="wait" custom={richtung}>
                             <motion.div
                                 key={`text-${aktiverSlide}`}
@@ -185,7 +182,7 @@ const Heldenbereich = () => {
                                 >
                                     <div className="flex items-center gap-0.5 text-amber-400">
                                         {[...Array(5)].map((_, i) => (
-                                            <Star key={i} className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
+                                             <Star key={i} className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
                                         ))}
                                     </div>
                                     <span className="text-xs font-black text-[#020A39]">5,0</span>
@@ -199,74 +196,63 @@ const Heldenbereich = () => {
                             {/* Headline */}
                             <motion.h1
                                 variants={kindVariante}
-                                className="heldenbereich__titel text-2xl sm:text-4xl lg:text-[4rem] font-extrabold text-[#020A39] leading-[1.2] lg:leading-[1.15] mb-4 sm:mb-6 tracking-tight"
+                                className="heldenbereich__titel text-3xl sm:text-4xl md:text-5xl lg:text-[4rem] font-extrabold text-[#020A39] leading-[1.18] mb-4 sm:mb-6 tracking-tight"
                             >
-                                {variant === 'A' ? (
-                                    <>
-                                        {aktuellerSlideInhalt.title}<br />
-                                        <span className="bg-gradient-to-r from-marke-primaer to-[#4f46e5] bg-clip-text text-transparent">
-                                            {aktuellerSlideInhalt.subtitle}
-                                        </span>
-                                    </>
-                                ) : (
-                                    <>
-                                        {aktuellerSlideInhalt.title.replace('kostenfreie', 'kostenlos')}<br />
-                                        <span className="bg-gradient-to-r from-marke-primaer to-[#4f46e5] bg-clip-text text-transparent">
-                                            {aktuellerSlideInhalt.subtitle}
-                                        </span>
-                                    </>
-                                )}
+                                {aktuellerSlideInhalt.title}<br />
+                                <span className="bg-gradient-to-r from-marke-primaer to-[#4f46e5] bg-clip-text text-transparent">
+                                    {aktuellerSlideInhalt.subtitle}
+                                </span>
                             </motion.h1>
 
                             {/* Beschreibung */}
                             <motion.p
                                 variants={kindVariante}
-                                className="heldenbereich__beschreibung text-base md:text-xl text-[#4b5a8a] mb-6 sm:mb-8 max-w-xl font-normal leading-relaxed"
+                                className="heldenbereich__beschreibung text-base sm:text-lg md:text-xl text-[#4b5a8a] mb-6 sm:mb-8 max-w-xl font-normal leading-relaxed"
                             >
                                 {aktuellerSlideInhalt.description}
                             </motion.p>
 
-                            {/* ─── MOBILE VISUAL CARD (nur mobil bis lg sichtbar) ─── */}
+                            {/* ─── MOBILE VISUAL CARD (nur auf kleinen Screens bis md sichtbar) ─── */}
                             {aktuellerSlideInhalt.vollflaechig ? (
-                                <motion.div variants={kindVariante} className="lg:hidden my-6 relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-[0_12px_32px_rgba(2,10,57,0.10)] border border-slate-200/80">
+                                <motion.div variants={kindVariante} className="md:hidden my-6 relative rounded-2xl overflow-hidden shadow-lg border border-slate-200/80">
                                     <img
                                         src={aktuellerSlideInhalt.img}
                                         alt={aktuellerSlideInhalt.title}
-                                        className={`w-full h-64 sm:h-72 object-cover ${aktuellerSlideInhalt.bildKlasse === 'heldenbereich__portrait--privat' ? 'object-center' : 'object-[center_12%]'}`}
+                                        className={`w-full h-56 sm:h-64 object-cover ${aktuellerSlideInhalt.bildKlasse === 'heldenbereich__portrait--privat' ? 'object-center' : 'object-[center_12%]'}`}
                                         loading="eager"
                                     />
                                 </motion.div>
                             ) : null}
 
                             {/* Checkmarks */}
-                            <motion.ul variants={kindVariante} className="heldenbereich__checkliste space-y-3.5 mb-10">
+                            <motion.ul variants={kindVariante} className="heldenbereich__checkliste space-y-3 mb-8">
                                 {aktuellerSlideInhalt.checkmarks.map((item, idx) => (
-                                    <li key={idx} className="flex items-center gap-3.5 text-[#020A39] font-semibold">
-                                        <div className="w-6 h-6 rounded-full bg-marke-primaer flex items-center justify-center flex-shrink-0 shadow-md">
-                                            <Check className="w-4 h-4 text-white stroke-[3]" />
+                                    <li key={idx} className="flex items-center gap-3 text-[#020A39] font-semibold">
+                                        <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-marke-primaer flex items-center justify-center flex-shrink-0 shadow-sm">
+                                            <Check className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white stroke-[3]" />
                                         </div>
-                                        <span className="text-base md:text-lg">{item}</span>
+                                        <span className="text-sm sm:text-base md:text-lg">{item}</span>
                                     </li>
                                 ))}
                             </motion.ul>
 
                             {/* Button */}
-                            <motion.div variants={kindVariante} className="flex flex-col sm:flex-row gap-4 mb-6">
+                            <motion.div variants={kindVariante} className="flex flex-col sm:flex-row gap-3.5 mb-4">
                                 {aktuellerSlideInhalt.btnLink.startsWith('/#') ? (
                                     <a
                                         href={aktuellerSlideInhalt.btnLink.substring(1)}
-                                        className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-marke-primaer text-white font-semibold rounded-xl hover:bg-marke-primaer-hover transition-all shadow-xl hover:shadow-2xl hover:-translate-y-0.5 cursor-pointer"
+                                        className="inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-3.5 sm:py-4 bg-marke-primaer text-white font-bold text-sm sm:text-base rounded-xl hover:bg-marke-primaer-hover transition-all shadow-lg hover:shadow-xl hover:-translate-y-0.5 cursor-pointer"
                                     >
-                                        {variant === 'B' ? 'Sparpotenzial prüfen' : aktuellerSlideInhalt.btnText}
-                                        <ArrowRight className="w-5 h-5" />
+                                        {aktuellerSlideInhalt.btnText}
+                                        <ArrowRight className="w-4 sm:w-5 h-4 sm:h-5" />
                                     </a>
                                 ) : (
                                     <Link
                                         to={aktuellerSlideInhalt.btnLink}
-                                        className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-marke-primaer text-white font-semibold rounded-xl hover:bg-marke-primaer-hover transition-all shadow-xl hover:shadow-2xl hover:-translate-y-0.5 cursor-pointer"
+                                        className="inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-3.5 sm:py-4 bg-marke-primaer text-white font-bold text-sm sm:text-base rounded-xl hover:bg-marke-primaer-hover transition-all shadow-lg hover:shadow-xl hover:-translate-y-0.5 cursor-pointer"
                                     >
                                         {aktuellerSlideInhalt.btnText}
-                                        <ArrowRight className="w-5 h-5" />
+                                        <ArrowRight className="w-4 sm:w-5 h-4 sm:h-5" />
                                     </Link>
                                 )}
                             </motion.div>
@@ -274,6 +260,18 @@ const Heldenbereich = () => {
                             
                         </motion.div>
                     </AnimatePresence>
+                    </div>
+
+                    {/* TABLET VISUAL CARD (auf md bis lg als rechte Spalte sichtbar) */}
+                    <div className="hidden md:block lg:hidden md:col-span-5">
+                        <div className="relative rounded-3xl overflow-hidden shadow-xl border border-slate-200/90 aspect-[4/3]">
+                            <img
+                                src={aktuellerSlideInhalt.img}
+                                alt={aktuellerSlideInhalt.title}
+                                className={`w-full h-full object-cover ${aktuellerSlideInhalt.bildKlasse === 'heldenbereich__portrait--privat' ? 'object-center' : 'object-[center_12%]'}`}
+                                loading="eager"
+                            />
+                        </div>
                     </div>
 
                     {/* RECHTE SEITE: Bild schiebt von rechts herein */}

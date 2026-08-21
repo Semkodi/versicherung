@@ -41,7 +41,7 @@ const SCHEMA_DATA = {
         "@type": "InsuranceAgency",
         "name": "simply switch Versicherungsmakler Sven Kegler",
         "url": "https://simply-switch.de/",
-        "telephone": "+496436921334"
+        "telephone": "+4964362869917"
     },
     "serviceType": "Versicherungsberatung für Beamte",
     "areaServed": { "@type": "Country", "name": "DE" },

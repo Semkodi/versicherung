@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence, useScroll, useMotionValueEvent } from 'framer-motion';
-import { Menu, X, User, ChevronDown, ShieldAlert, Home, ShieldCheck, GraduationCap, Mail, FileCheck, LogIn, Phone, MessageSquare } from 'lucide-react';
+import { Menu, X, User, ChevronDown, ShieldAlert, Home, ShieldCheck, GraduationCap, Mail, FileCheck, LogIn, MessageSquare, Calendar, Accessibility, Smartphone } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import logo from '@/assets/bilder/logo_simply.png';
 
@@ -340,16 +340,25 @@ const Navigationsleiste = () => {
                             </a>
                         </div>
 
-                        {/* Mobile & Tablet Hamburger Button */}
-                        <button
-                            type="button"
-                            className="lg:hidden p-2 text-text-haupt hover:bg-gray-200/70 active:bg-gray-300/80 rounded-xl transition-colors cursor-pointer flex items-center justify-center"
-                            onClick={toggleMenu}
-                            aria-label={menueOffen ? 'Menü schließen' : 'Menü öffnen'}
-                            aria-expanded={menueOffen}
-                        >
-                            {menueOffen ? <X className="w-6 h-6 text-gray-800" /> : <Menu className="w-6 h-6 text-gray-800" />}
-                        </button>
+                        {/* Mobile & Tablet Quick Actions (Menü liegt in der unteren App-Leiste) */}
+                        <div className="flex items-center gap-2 lg:hidden">
+                            <Link
+                                to="/schaden-melden"
+                                className="flex items-center gap-1.5 px-3 py-2 bg-orange-500 hover:bg-orange-600 text-white text-xs sm:text-sm font-extrabold rounded-xl shadow-xs active:scale-95 transition-all"
+                            >
+                                <ShieldAlert className="w-4 h-4 text-orange-100" />
+                                <span>Schaden</span>
+                            </Link>
+                            <a
+                                href="https://login.simplr.de/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="flex items-center gap-1.5 px-3 py-2 bg-marke-primaer hover:bg-marke-primaer-hover text-white text-xs sm:text-sm font-extrabold rounded-xl shadow-xs active:scale-95 transition-all"
+                            >
+                                <LogIn className="w-4 h-4" />
+                                <span>Login</span>
+                            </a>
+                        </div>
                     </div>
                 </div>
             </header>
@@ -508,6 +517,14 @@ const Navigationsleiste = () => {
                                             <LogIn className="w-4 h-4" />
                                         </a>
                                     </div>
+                                    <Link
+                                        to="/termin-vereinbaren"
+                                        onClick={toggleMenu}
+                                        className="w-full flex items-center justify-center gap-2 py-2.5 px-3 bg-white hover:bg-blue-50/50 text-[#1e5adb] text-sm font-bold rounded-xl transition-all border-2 border-[#1e5adb] shadow-xs active:scale-98"
+                                    >
+                                        <Calendar className="w-4 h-4 text-[#1e5adb]" />
+                                        <span>Termin vereinbaren</span>
+                                    </Link>
                                     <button
                                         type="button"
                                         onClick={() => {
@@ -522,20 +539,93 @@ const Navigationsleiste = () => {
                                 </div>
                             </div>
 
-                            {/* Menü Footer mit Kontaktdaten */}
-                            <div className="p-4 border-t border-gray-100 bg-gray-50/80">
-                                <a
-                                    href="tel:+496436921334"
-                                    className="flex items-center justify-center gap-2 py-2 text-xs font-semibold text-gray-600 hover:text-[#1e5adb] transition-colors"
+                            {/* Menü Footer mit App-Speichern & Barrierefreiheit */}
+                            <div className="p-3.5 border-t border-gray-100 bg-gray-50/80">
+                                <button
+                                    type="button"
+                                    onClick={() => {
+                                        toggleMenu();
+                                        window.dispatchEvent(new CustomEvent('open-app-install'));
+                                    }}
+                                    className="w-full flex items-center justify-center gap-2 py-2 px-3 bg-gradient-to-r from-[#1e5adb]/10 to-blue-50 hover:from-[#1e5adb]/20 hover:to-blue-100 text-[#1e5adb] text-xs font-bold rounded-xl transition-all border border-blue-200/80 mb-2 cursor-pointer active:scale-98"
                                 >
-                                    <Phone className="w-3.5 h-3.5 text-[#1e5adb]" />
-                                    <span>Tel: 06436 921 334</span>
-                                </a>
+                                    <Smartphone className="w-3.5 h-3.5" />
+                                    <span>📲 simply switch als App speichern</span>
+                                </button>
+
+                                <button
+                                    type="button"
+                                    onClick={() => {
+                                        toggleMenu();
+                                        window.dispatchEvent(new CustomEvent('open-barrierefreiheit'));
+                                    }}
+                                    className="w-full flex items-center justify-center gap-1.5 py-1 text-xs font-semibold text-gray-500 hover:text-[#1e5adb] transition-colors cursor-pointer"
+                                >
+                                    <Accessibility className="w-3.5 h-3.5 text-[#1e5adb]" />
+                                    <span>♿ Barrierefreiheit & Lesemodi</span>
+                                </button>
                             </div>
                         </motion.div>
                     </>
                 )}
             </AnimatePresence>
+
+            {/* ─── OPTION A: APP-STYLE MOBILE BOTTOM NAVIGATION BAR ─── */}
+            {!menueOffen && (
+                <nav 
+                    aria-label="Mobile Schnellnavigation"
+                    className="fixed bottom-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-t border-slate-200/90 py-1 px-3 flex lg:hidden justify-around items-center shadow-[0_-4px_25px_rgba(2,10,57,0.12)] h-[56px]"
+                >
+                    <Link
+                        to="/"
+                        onClick={() => handleNavClick('/')}
+                        className={`flex flex-col items-center justify-center py-1 px-2.5 rounded-xl transition-colors ${
+                            aktuellerOrt.pathname === '/' ? 'text-[#1e5adb]' : 'text-slate-500 hover:text-slate-800'
+                        }`}
+                    >
+                        <Home className="w-5 h-5 mb-0.5" />
+                        <span className="text-[11px] font-bold">Start</span>
+                    </Link>
+                    <Link
+                        to="/beamte"
+                        onClick={() => handleNavClick('/beamte')}
+                        className={`flex flex-col items-center justify-center py-1 px-2.5 rounded-xl transition-colors ${
+                            aktuellerOrt.pathname === '/beamte' ? 'text-[#1e5adb]' : 'text-slate-500 hover:text-slate-800'
+                        }`}
+                    >
+                        <GraduationCap className="w-5 h-5 mb-0.5" />
+                        <span className="text-[11px] font-bold">Beamte</span>
+                    </Link>
+                    <Link
+                        to="/privatkunden"
+                        onClick={() => handleNavClick('/privatkunden')}
+                        className={`flex flex-col items-center justify-center py-1 px-2.5 rounded-xl transition-colors ${
+                            aktuellerOrt.pathname === '/privatkunden' ? 'text-[#1e5adb]' : 'text-slate-500 hover:text-slate-800'
+                        }`}
+                    >
+                        <ShieldCheck className="w-5 h-5 mb-0.5" />
+                        <span className="text-[11px] font-bold">Privat</span>
+                    </Link>
+                    <button
+                        type="button"
+                        onClick={() => window.dispatchEvent(new CustomEvent('open-chatbot'))}
+                        className="flex flex-col items-center justify-center py-1 px-2.5 rounded-xl transition-colors text-slate-500 hover:text-[#1e5adb] cursor-pointer"
+                        aria-label="Digitalen Berater öffnen"
+                    >
+                        <MessageSquare className="w-5 h-5 mb-0.5 text-[#1e5adb]" />
+                        <span className="text-[11px] font-bold text-slate-700">Berater</span>
+                    </button>
+                    <button
+                        type="button"
+                        onClick={toggleMenu}
+                        className="flex flex-col items-center justify-center py-1 px-2.5 rounded-xl text-slate-500 hover:text-slate-800 cursor-pointer"
+                        aria-label="Hauptmenü öffnen"
+                    >
+                        <Menu className="w-5 h-5 mb-0.5" />
+                        <span className="text-[11px] font-bold">Menü</span>
+                    </button>
+                </nav>
+            )}
         </>
     );
 };

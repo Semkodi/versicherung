@@ -30,7 +30,7 @@ const SCHEMA_DATA = {
     "name": "simply switch Versicherungsmakler Sven Kegler",
     "description": "Unabhängiger Versicherungsmakler für Privatkunden, Gewerbekunden und Beamte. Digital & persönlich.",
     "url": "https://simply-switch.de/ueber-uns",
-    "telephone": "+496436921334",
+    "telephone": "+4964362869917",
     "founder": {
         "@type": "Person",
         "name": "Sven Kegler",

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Simply Switch Marke"
+  short_description: "React-, Marken- und Inhaltsregeln fuer Simply Switch"
+  default_prompt: "Nutze $simply-switch-brand, um diese Simply-Switch-Aufgabe passend zur bestehenden React-App umzusetzen."

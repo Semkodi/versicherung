@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { X, ArrowUp, Shield } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { botFlow, type BotFlowUserData } from './chatFlow';
+import { sendeFormular } from '@/lib/mailService';
 
 type Nachricht = {
     id: string;
@@ -200,16 +201,36 @@ const Chatbot: React.FC = () => {
     }, []);
 
     const handleConfirmSendChoice = useCallback(
-        (answer: string) => {
+        async (answer: string) => {
             if (answer.toLowerCase().includes('senden') || answer.toLowerCase().includes('ja')) {
-                sendBotMessage(botFlow.requestSent);
+                setTipptGerade(true);
+                try {
+                    const antwort = await sendeFormular({
+                        kategorie: 'Chatbot-Anfrage',
+                        betreff: `💬 Neue Chatbot-Anfrage von ${benutzerDaten.name || 'Interessent'} [${benutzerDaten.category}]`,
+                        name: benutzerDaten.name || 'Chatbot-Nutzer',
+                        email: benutzerDaten.email || 'keine-email@simply-switch.de',
+                        telefon: benutzerDaten.phone || undefined,
+                        nachricht: `Bereich / Sparte: ${benutzerDaten.category}\nDetails: ${benutzerDaten.subCategory || 'Keine Angabe'}\nGewünschter Beratungsweg: ${benutzerDaten.channel || 'Nicht angegeben'}`
+                    });
+
+                    setTipptGerade(false);
+                    if (antwort.erfolg) {
+                        sendBotMessage(botFlow.requestSent);
+                    } else {
+                        sendBotMessage(botFlow.sendError);
+                    }
+                } catch {
+                    setTipptGerade(false);
+                    sendBotMessage(botFlow.sendError);
+                }
                 setSchritt(ChatStep.Completed);
             } else {
                 sendBotMessage('Kein Problem! Lass uns deine Daten korrigieren.', ['Neu starten']);
                 setSchritt(ChatStep.Completed);
             }
         },
-        [sendBotMessage]
+        [benutzerDaten, sendBotMessage]
     );
 
     const handleOptionClick = useCallback(
