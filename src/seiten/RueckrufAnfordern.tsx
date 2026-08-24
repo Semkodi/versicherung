@@ -52,6 +52,9 @@ const RueckrufAnfordern = () => {
             name: `${vorname} ${nachname}`,
             email: email,
             telefon: telefon,
+            terminDatum: datum || undefined,
+            terminUhrzeit: uhrzeit || undefined,
+            terminArt: 'Telefonischer Rückruf',
             nachricht: `Bevorzugtes Datum: ${datum || 'Möglichst bald'}\nBevorzugtes Zeitfenster: ${uhrzeit || 'Möglichst bald'}\n\nAnmerkungen:\n${nachricht || 'Keine Angabe'}`,
             honeypot: honeypot
         });

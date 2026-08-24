@@ -44,7 +44,25 @@ $nachricht = isset($_POST['nachricht']) ? htmlspecialchars(trim($_POST['nachrich
 $policenNummer = isset($_POST['policenNummer']) ? htmlspecialchars(trim($_POST['policenNummer'])) : '';
 $schadensart = isset($_POST['schadensart']) ? htmlspecialchars(trim($_POST['schadensart'])) : '';
 $schadensdatum = isset($_POST['schadensdatum']) ? htmlspecialchars(trim($_POST['schadensdatum'])) : '';
+$terminDatum = isset($_POST['terminDatum']) ? htmlspecialchars(trim($_POST['terminDatum'])) : '';
+$terminUhrzeit = isset($_POST['terminUhrzeit']) ? htmlspecialchars(trim($_POST['terminUhrzeit'])) : '';
+$terminArt = isset($_POST['terminArt']) ? htmlspecialchars(trim($_POST['terminArt'])) : '';
 $zeitstempel = date("d.m.Y H:i:s");
+
+// Fallback für Termindaten aus dem Nachrichtentext (falls nicht separat übergeben)
+if (empty($terminDatum)) {
+    if (preg_match('/(?:Bevorzugtes Datum|Wunsch-Tag):\s*([0-9]{4}-[0-9]{2}-[0-9]{2}|[0-9]{2}\.[0-9]{2}\.[0-9]{4})/i', $nachricht, $datumMatches)) {
+        $terminDatum = trim($datumMatches[1]);
+    }
+}
+if (empty($terminUhrzeit)) {
+    if (preg_match('/(?:Bevorzugtes Zeitfenster|Wunsch-Uhrzeit|Bevorzugte Uhrzeit):\s*([^\n\r]+)/i', $nachricht, $zeitMatches)) {
+        $terminUhrzeit = trim($zeitMatches[1]);
+    }
+}
+if (empty($terminArt) && stripos($kategorie, 'Termin') !== false) {
+    $terminArt = $kategorie;
+}
 
 // Mindestvalidierung: Name und mindestens eine Kontaktmöglichkeit (E-Mail oder Telefon)
 if (empty($name) || (empty($email) && empty($telefon))) {
@@ -53,7 +71,124 @@ if (empty($name) || (empty($email) && empty($telefon))) {
     exit;
 }
 
+// 2.1 Kalenderdatei (.ics) vorbereiten, falls ein Termindatum angegeben ist
+$hatTermin = !empty($terminDatum) && $terminDatum !== 'Flexibel' && $terminDatum !== 'Möglichst bald';
+$icsInhalt = null;
+$terminFormatiert = "";
+
+if ($hatTermin) {
+    // Zeitzone für Berechnungen auf Deutschland setzen
+    $zeitzone = new DateTimeZone('Europe/Berlin');
+
+    // Datum parsen
+    $datumObj = null;
+    if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $terminDatum)) {
+        $datumObj = DateTime::createFromFormat('Y-m-d', $terminDatum, $zeitzone);
+    } elseif (preg_match('/^\d{2}\.\d{2}\.\d{4}$/', $terminDatum)) {
+        $datumObj = DateTime::createFromFormat('d.m.Y', $terminDatum, $zeitzone);
+    }
+
+    if ($datumObj) {
+        // Start- und Endzeit intelligent anhand des Strings ermitteln
+        $startStunde = 10;
+        $startMinute = 0;
+        $dauerMinuten = 45;
+
+        if (!empty($terminUhrzeit)) {
+            if (preg_match('/(\d{1,2}):(\d{2})/', $terminUhrzeit, $zeitFund)) {
+                $startStunde = (int)$zeitFund[1];
+                $startMinute = (int)$zeitFund[2];
+            } elseif (stripos($terminUhrzeit, 'Vormittag') !== false || stripos($terminUhrzeit, '08:') !== false) {
+                $startStunde = 9;
+                $startMinute = 0;
+            } elseif (stripos($terminUhrzeit, 'Nachmittag') !== false || stripos($terminUhrzeit, '13:') !== false || stripos($terminUhrzeit, '14:') !== false) {
+                $startStunde = 14;
+                $startMinute = 0;
+            } elseif (stripos($terminUhrzeit, 'Spätnachmittag') !== false || stripos($terminUhrzeit, '17:') !== false || stripos($terminUhrzeit, '18:') !== false) {
+                $startStunde = 17;
+                $startMinute = 0;
+            }
+        }
+
+        $datumObj->setTime($startStunde, $startMinute, 0);
+        $startZeitstempel = $datumObj->getTimestamp();
+        $endZeitstempel = $startZeitstempel + ($dauerMinuten * 60);
+
+        $terminFormatiert = $datumObj->format('d.m.Y') . ' um ' . $datumObj->format('H:i') . ' Uhr';
+        if (!empty($terminUhrzeit) && $terminUhrzeit !== 'Flexibel' && $terminUhrzeit !== 'Möglichst bald') {
+            $terminFormatiert .= ' (' . htmlspecialchars($terminUhrzeit) . ')';
+        }
+
+        // ICS-Felder vorbereiten
+        $eventTitel = "Simply Switch: " . (!empty($terminArt) ? $terminArt : "Terminanfrage") . " - {$name}";
+        $eventOrt = !empty($telefon) ? "Telefon: {$telefon}" : "Online-Beratung";
+        if (stripos($terminArt, 'Video') !== false) {
+            $eventOrt = "Online-Videoberatung (Teams / Zoom)";
+        } elseif (stripos($terminArt, 'Vor Ort') !== false || stripos($terminArt, 'Persönlich') !== false) {
+            $eventOrt = "Simply Switch Büro, Kirchstraße 10, 65627 Elbtal";
+        }
+
+        $eventBeschreibung = "Kunde: {$name}\n";
+        if (!empty($telefon)) $eventBeschreibung .= "Telefon: {$telefon}\n";
+        if (!empty($email)) $eventBeschreibung .= "E-Mail: {$email}\n";
+        if (!empty($terminArt)) $eventBeschreibung .= "Art: {$terminArt}\n";
+        if (!empty($terminUhrzeit)) $eventBeschreibung .= "Wunsch-Zeitfenster: {$terminUhrzeit}\n";
+        if (!empty($nachricht)) $eventBeschreibung .= "\nAnmerkungen des Kunden:\n{$nachricht}\n";
+
+        // RFC 5545 iCalendar Payload generieren
+        $uid = "simplyswitch-" . md5(uniqid(mt_rand(), true)) . "@simply-switch.de";
+        $dtstamp = gmdate('Ymd\THis\Z');
+        $dtstart = gmdate('Ymd\THis\Z', $startZeitstempel);
+        $dtend = gmdate('Ymd\THis\Z', $endZeitstempel);
+
+        $safeSummary = str_replace(["\r", "\n", ",", ";"], ["", "", "\\,", "\\;"], $eventTitel);
+        $safeOrt = str_replace(["\r", "\n", ",", ";"], ["", "", "\\,", "\\;"], $eventOrt);
+        $safeDesc = str_replace(["\r\n", "\r", "\n", ",", ";"], ["\\n", "\\n", "\\n", "\\,", "\\;"], $eventBeschreibung);
+        $safeName = str_replace(["\r", "\n", ",", ";"], ["", "", "", ""], $name);
+
+        $icsInhalt = "BEGIN:VCALENDAR\r\n";
+        $icsInhalt .= "VERSION:2.0\r\n";
+        $icsInhalt .= "PRODID:-//Simply Switch//Terminbuchung//DE\r\n";
+        $icsInhalt .= "CALSCALE:GREGORIAN\r\n";
+        $icsInhalt .= "METHOD:REQUEST\r\n";
+        $icsInhalt .= "BEGIN:VEVENT\r\n";
+        $icsInhalt .= "UID:{$uid}\r\n";
+        $icsInhalt .= "DTSTAMP:{$dtstamp}\r\n";
+        $icsInhalt .= "DTSTART:{$dtstart}\r\n";
+        $icsInhalt .= "DTEND:{$dtend}\r\n";
+        $icsInhalt .= "SUMMARY:{$safeSummary}\r\n";
+        $icsInhalt .= "DESCRIPTION:{$safeDesc}\r\n";
+        $icsInhalt .= "LOCATION:{$safeOrt}\r\n";
+        $icsInhalt .= "ORGANIZER;CN=Sven Kegler - Simply Switch:mailto:kegler@simply-switch.de\r\n";
+        if (!empty($email) && stripos($email, 'kunde-ohne-mail') === false) {
+            $icsInhalt .= "ATTENDEE;CUTYPE=INDIVIDUAL;ROLE=REQ-PARTICIPANT;PARTSTAT=ACCEPTED;CN={$safeName}:mailto:{$email}\r\n";
+        }
+        $icsInhalt .= "STATUS:CONFIRMED\r\n";
+        $icsInhalt .= "SEQUENCE:0\r\n";
+        $icsInhalt .= "TRANSP:OPAQUE\r\n";
+        $icsInhalt .= "END:VEVENT\r\n";
+        $icsInhalt .= "END:VCALENDAR\r\n";
+    }
+}
+
 // 3. E-Mail-Inhalt (HTML & Klartext) formatieren
+$kalenderBannerHtml = "";
+if ($hatTermin && !empty($terminFormatiert)) {
+    $kalenderBannerHtml = "
+    <table role='presentation' cellspacing='0' cellpadding='0' border='0' width='100%' style='margin-bottom: 20px; background: linear-gradient(135deg, #0253ee 0%, #0036a7 100%); border-radius: 10px; color: #ffffff; overflow: hidden; box-shadow: 0 4px 12px rgba(2,83,238,0.15);' bgcolor='#0253ee'>
+        <tr>
+            <td style='padding: 16px 20px; color: #ffffff;'>
+                <div style='font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #93c5fd; font-weight: 700; margin-bottom: 4px;'>📅 Wunschtermin vereinbart</div>
+                <div style='font-size: 17px; font-weight: 700; color: #ffffff; margin-bottom: 6px;'>{$terminFormatiert}</div>
+                <div style='font-size: 13px; color: #e0e7ff; margin-bottom: 10px;'>" . (!empty($terminArt) ? "Art: <strong>{$terminArt}</strong>" : "Kategorie: <strong>{$kategorie}</strong>") . "</div>
+                <div style='font-size: 12px; background: rgba(255,255,255,0.15); padding: 8px 12px; border-radius: 6px; color: #ffffff; border: 1px solid rgba(255,255,255,0.25); line-height: 1.4;'>
+                    💡 <strong>1-Klick-Kalendereintrag:</strong> Die Datei <code>termin.ics</code> ist angehängt. In Apple Mail / Outlook einfach oben auf <strong>„Hinzufügen“</strong> tippen!
+                </div>
+            </td>
+        </tr>
+    </table>";
+}
+
 $htmlText = "
 <!DOCTYPE html>
 <html lang='de'>
@@ -86,6 +221,7 @@ $htmlText = "
         </tr>
         <tr>
             <td bgcolor='#ffffff' style='background-color: #ffffff; padding: 24px;'>
+                {$kalenderBannerHtml}
                 <table role='presentation' cellspacing='0' cellpadding='0' border='0' width='100%' style='border-collapse: collapse; margin-bottom: 20px;'>
                     <tr>
                         <td style='padding: 10px 12px; border-bottom: 1px solid #edf2f7; font-size: 14px; font-weight: 600; color: #4a5568; width: 35%; background-color: #f8fafc;' bgcolor='#f8fafc'>Kategorie:</td>
@@ -100,6 +236,7 @@ $htmlText = "
                         <td style='padding: 10px 12px; border-bottom: 1px solid #edf2f7; font-size: 14px;'><a href='mailto:{$email}' style='color: #0253ee; text-decoration: none; font-weight: 600;'>{$email}</a></td>
                     </tr>
                     " . (!empty($telefon) ? "<tr><td style='padding: 10px 12px; border-bottom: 1px solid #edf2f7; font-size: 14px; font-weight: 600; color: #4a5568; width: 35%; background-color: #f8fafc;' bgcolor='#f8fafc'>Telefonnummer:</td><td style='padding: 10px 12px; border-bottom: 1px solid #edf2f7; font-size: 14px;'><a href='tel:{$telefon}' style='color: #0253ee; text-decoration: none; font-weight: 600;'>{$telefon}</a></td></tr>" : "") . "
+                    " . (!empty($terminDatum) ? "<tr><td style='padding: 10px 12px; border-bottom: 1px solid #edf2f7; font-size: 14px; font-weight: 600; color: #4a5568; width: 35%; background-color: #f8fafc;' bgcolor='#f8fafc'>Wunschtermin:</td><td style='padding: 10px 12px; border-bottom: 1px solid #edf2f7; font-size: 14px; color: #0253ee; font-weight: 700;'>{$terminDatum}" . (!empty($terminUhrzeit) ? " ({$terminUhrzeit})" : "") . "</td></tr>" : "") . "
                     " . (!empty($policenNummer) ? "<tr><td style='padding: 10px 12px; border-bottom: 1px solid #edf2f7; font-size: 14px; font-weight: 600; color: #4a5568; width: 35%; background-color: #f8fafc;' bgcolor='#f8fafc'>Versicherungsnummer:</td><td style='padding: 10px 12px; border-bottom: 1px solid #edf2f7; font-size: 14px; color: #1a202c;'>{$policenNummer}</td></tr>" : "") . "
                     " . (!empty($schadensart) ? "<tr><td style='padding: 10px 12px; border-bottom: 1px solid #edf2f7; font-size: 14px; font-weight: 600; color: #4a5568; width: 35%; background-color: #f8fafc;' bgcolor='#f8fafc'>Schadensart:</td><td style='padding: 10px 12px; border-bottom: 1px solid #edf2f7; font-size: 14px; color: #1a202c;'>{$schadensart}</td></tr>" : "") . "
                     " . (!empty($schadensdatum) ? "<tr><td style='padding: 10px 12px; border-bottom: 1px solid #edf2f7; font-size: 14px; font-weight: 600; color: #4a5568; width: 35%; background-color: #f8fafc;' bgcolor='#f8fafc'>Schadensdatum:</td><td style='padding: 10px 12px; border-bottom: 1px solid #edf2f7; font-size: 14px; color: #1a202c;'>{$schadensdatum}</td></tr>" : "") . "
@@ -118,7 +255,7 @@ $htmlText = "
 </html>
 ";
 
-// 4. Multipart MIME Boundary vorbereiten (für Anhänge)
+// 4. Multipart MIME Boundary vorbereiten (für Anhänge & Kalender)
 $trennzeichen = "SS_" . md5(uniqid(time()));
 $encodedBetreff = "=?UTF-8?B?" . base64_encode($betreff) . "?=";
 $nameClean = preg_replace('/[\r\n]+/', '', strip_tags($name));
@@ -127,9 +264,22 @@ $replyToHeader = (!empty($email) && filter_var($email, FILTER_VALIDATE_EMAIL) &&
     ? "Reply-To: =?UTF-8?B?" . base64_encode($nameClean) . "?= <{$email}>\r\n"
     : "Reply-To: kegler@simply-switch.de\r\n";
 
-// 5. Angehängte Dateien verarbeiten
+// 5. Angehängte Dateien & Kalendereintrag verarbeiten
 $angehaengteDateienZaehler = 0;
 $dateienTeile = "";
+
+// 5.1 Falls Kalenderdatei (.ics) vorhanden, als Anhang hinzufügen
+if (!empty($icsInhalt)) {
+    $icsBase64 = chunk_split(base64_encode($icsInhalt));
+    $dateienTeile .= "--{$trennzeichen}\r\n";
+    $dateienTeile .= "Content-Type: text/calendar; charset=UTF-8; method=REQUEST; name=\"termin.ics\"\r\n";
+    $dateienTeile .= "Content-Transfer-Encoding: base64\r\n";
+    $dateienTeile .= "Content-Disposition: attachment; filename=\"termin.ics\"\r\n\r\n";
+    $dateienTeile .= $icsBase64 . "\r\n\r\n";
+    $angehaengteDateienZaehler++;
+}
+
+// 5.2 Upload-Dateien verarbeiten
 if (isset($_FILES['dateien']) && is_array($_FILES['dateien']['name'])) {
     $anzahlDateien = count($_FILES['dateien']['name']);
     for ($i = 0; $i < $anzahlDateien; $i++) {
@@ -194,21 +344,33 @@ $backupEintrag = [
     "policenNummer" => $policenNummer,
     "schadensart" => $schadensart,
     "schadensdatum" => $schadensdatum,
+    "terminDatum" => $terminDatum,
+    "terminUhrzeit" => $terminUhrzeit,
+    "terminArt" => $terminArt,
+    "hat_ics" => !empty($icsInhalt),
     "mail_gesendet" => $mailErfolg
 ];
 @file_put_contents(__DIR__ . '/.anfragen_backup.log', json_encode($backupEintrag, JSON_UNESCAPED_UNICODE) . "\n", FILE_APPEND | LOCK_EX);
 
 // 8. Automatische Bestätigungs-E-Mail an den Kunden (Autoresponder)
 if (!empty($email) && filter_var($email, FILTER_VALIDATE_EMAIL) && stripos($email, 'kunde-ohne-mail') === false) {
-    $kundenBetreff = "Bestätigung: Deine Anfrage bei Simply Switch ist eingegangen";
-    $kundenHeaders = "MIME-Version: 1.0\r\n";
-    $kundenHeaders .= "From: Sven Kegler - Simply Switch <kegler@simply-switch.de>\r\n";
-    $kundenHeaders .= "Reply-To: kegler@simply-switch.de\r\n";
-    $kundenHeaders .= "Content-Type: text/html; charset=UTF-8\r\n";
-    $kundenHeaders .= "Content-Transfer-Encoding: 8bit\r\n";
-    $kundenHeaders .= "X-Mailer: PHP/" . phpversion() . "\r\n";
-
+    $kundenBetreff = !empty($terminFormatiert) 
+        ? "Bestätigung: Dein Wunschtermin bei Simply Switch ist eingegangen" 
+        : "Bestätigung: Deine Anfrage bei Simply Switch ist eingegangen";
+    
     $kundenNameSicher = !empty($name) ? htmlspecialchars($name, ENT_QUOTES, 'UTF-8') : "liebe Kundin, lieber Kunde";
+
+    $kundenTerminBoxHtml = "";
+    if (!empty($terminFormatiert)) {
+        $kundenTerminBoxHtml = "
+        <div style='background-color: #f0f7ff; border: 1px solid #bae6fd; border-radius: 8px; padding: 14px 16px; margin: 18px 0;'>
+            <div style='font-size: 14px; font-weight: 700; color: #0369a1; margin-bottom: 4px;'>📅 Dein angefragter Wunschtermin:</div>
+            <div style='font-size: 15px; font-weight: 700; color: #0a1930; margin-bottom: 6px;'>{$terminFormatiert}</div>
+            <div style='font-size: 12px; color: #0284c7; line-height: 1.4;'>
+                Wir haben dir den Kalendereintrag (<code>termin.ics</code>) als Anhang beigefügt – so kannst du ihn mit 1 Klick direkt in deinen Kalender (Apple Kalender, Google Calendar, Outlook) speichern.
+            </div>
+        </div>";
+    }
 
     $kundenHtml = "
     <!DOCTYPE html>
@@ -248,6 +410,8 @@ if (!empty($email) && filter_var($email, FILTER_VALIDATE_EMAIL) && stripos($emai
                         vielen Dank für deine Nachricht über unsere Website zum Bereich <strong>" . htmlspecialchars($kategorie, ENT_QUOTES, 'UTF-8') . "</strong>. Deine Anfrage ist erfolgreich bei mir eingegangen.
                     </p>
                     
+                    {$kundenTerminBoxHtml}
+
                     <p style='font-size: 14px; line-height: 1.65; color: #475569; margin: 0 0 16px 0;'>
                         <strong style='color: #0a1930;'>Wie geht es jetzt weiter?</strong><br>
                         Ich prüfe dein Anliegen persönlich und melde mich in der Regel innerhalb von <strong>24 bis 48 Stunden</strong> (an Werktagen zu unseren regulären Bürozeiten) bei dir zurück.
@@ -278,9 +442,44 @@ if (!empty($email) && filter_var($email, FILTER_VALIDATE_EMAIL) && stripos($emai
     </html>";
 
     $kundenEncodedBetreff = "=?UTF-8?B?" . base64_encode($kundenBetreff) . "?=";
-    $kundenMailErfolg = @mail($email, $kundenEncodedBetreff, $kundenHtml, $kundenHeaders, "-f kegler@simply-switch.de");
-    if (!$kundenMailErfolg) {
-        @mail($email, $kundenEncodedBetreff, $kundenHtml, $kundenHeaders);
+    
+    // Kunden-E-Mail mit .ics-Anhang (falls vorhanden) oder normal versenden
+    if (!empty($icsInhalt)) {
+        $kundenTrennzeichen = "SS_KUNDE_" . md5(uniqid(time()));
+        $kundenHeaders = "MIME-Version: 1.0\r\n";
+        $kundenHeaders .= "From: Sven Kegler - Simply Switch <kegler@simply-switch.de>\r\n";
+        $kundenHeaders .= "Reply-To: kegler@simply-switch.de\r\n";
+        $kundenHeaders .= "X-Mailer: PHP/" . phpversion() . "\r\n";
+        $kundenHeaders .= "Content-Type: multipart/mixed; boundary=\"{$kundenTrennzeichen}\"\r\n";
+
+        $kundenIcsBase64 = chunk_split(base64_encode($icsInhalt));
+        $kundenNachrichtenKoerper = "--{$kundenTrennzeichen}\r\n";
+        $kundenNachrichtenKoerper .= "Content-Type: text/html; charset=UTF-8\r\n";
+        $kundenNachrichtenKoerper .= "Content-Transfer-Encoding: 8bit\r\n\r\n";
+        $kundenNachrichtenKoerper .= $kundenHtml . "\r\n\r\n";
+        $kundenNachrichtenKoerper .= "--{$kundenTrennzeichen}\r\n";
+        $kundenNachrichtenKoerper .= "Content-Type: text/calendar; charset=UTF-8; method=REQUEST; name=\"termin.ics\"\r\n";
+        $kundenNachrichtenKoerper .= "Content-Transfer-Encoding: base64\r\n";
+        $kundenNachrichtenKoerper .= "Content-Disposition: attachment; filename=\"termin.ics\"\r\n\r\n";
+        $kundenNachrichtenKoerper .= $kundenIcsBase64 . "\r\n\r\n";
+        $kundenNachrichtenKoerper .= "--{$kundenTrennzeichen}--";
+
+        $kundenMailErfolg = @mail($email, $kundenEncodedBetreff, $kundenNachrichtenKoerper, $kundenHeaders, "-f kegler@simply-switch.de");
+        if (!$kundenMailErfolg) {
+            @mail($email, $kundenEncodedBetreff, $kundenNachrichtenKoerper, $kundenHeaders);
+        }
+    } else {
+        $kundenHeaders = "MIME-Version: 1.0\r\n";
+        $kundenHeaders .= "From: Sven Kegler - Simply Switch <kegler@simply-switch.de>\r\n";
+        $kundenHeaders .= "Reply-To: kegler@simply-switch.de\r\n";
+        $kundenHeaders .= "Content-Type: text/html; charset=UTF-8\r\n";
+        $kundenHeaders .= "Content-Transfer-Encoding: 8bit\r\n";
+        $kundenHeaders .= "X-Mailer: PHP/" . phpversion() . "\r\n";
+
+        $kundenMailErfolg = @mail($email, $kundenEncodedBetreff, $kundenHtml, $kundenHeaders, "-f kegler@simply-switch.de");
+        if (!$kundenMailErfolg) {
+            @mail($email, $kundenEncodedBetreff, $kundenHtml, $kundenHeaders);
+        }
     }
 }
 
@@ -299,3 +498,4 @@ if ($mailErfolg || file_exists(__DIR__ . '/.anfragen_backup.log')) {
         "fehler" => "Die Nachricht konnte vom Mailserver nicht versendet werden. Bitte versuche es später erneut oder rufe direkt an."
     ]);
 }
+

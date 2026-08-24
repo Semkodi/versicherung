@@ -84,6 +84,9 @@ const KontaktBereich = ({ hintergrund = 'weiss' }: KontaktBereichProps) => {
             name: name,
             email: email.trim() || 'kunde-ohne-mail@simply-switch.de',
             telefon: telefon || undefined,
+            terminDatum: wunschtag || undefined,
+            terminUhrzeit: wunschzeit || undefined,
+            terminArt: `Infogespräch (${kanal})`,
             nachricht: nachrichtInhalt,
             honeypot: honeypot
         });

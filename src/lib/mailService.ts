@@ -13,6 +13,9 @@ export interface MailAnfrageOptionen {
     policenNummer?: string;
     schadensart?: string;
     schadensdatum?: string;
+    terminDatum?: string;
+    terminUhrzeit?: string;
+    terminArt?: string;
     dateien?: File[];
     honeypot?: string;
 }
@@ -40,6 +43,9 @@ export async function sendeFormular(optionen: MailAnfrageOptionen): Promise<Mail
     if (optionen.policenNummer) formData.append('policenNummer', optionen.policenNummer);
     if (optionen.schadensart) formData.append('schadensart', optionen.schadensart);
     if (optionen.schadensdatum) formData.append('schadensdatum', optionen.schadensdatum);
+    if (optionen.terminDatum) formData.append('terminDatum', optionen.terminDatum);
+    if (optionen.terminUhrzeit) formData.append('terminUhrzeit', optionen.terminUhrzeit);
+    if (optionen.terminArt) formData.append('terminArt', optionen.terminArt);
     if (optionen.honeypot) formData.append('webseite_url', optionen.honeypot);
 
     // Dateien anhängen

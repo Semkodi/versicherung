@@ -54,6 +54,9 @@ const TerminVereinbaren = () => {
             name: `${vorname} ${nachname}`,
             email: email,
             telefon: telefon,
+            terminDatum: datum || undefined,
+            terminUhrzeit: uhrzeit || undefined,
+            terminArt: `Terminvereinbarung (${terminwunsch})`,
             nachricht: `Wunsch-Art: ${terminwunsch}\nBevorzugtes Datum: ${datum || 'Flexibel'}\nBevorzugte Uhrzeit: ${uhrzeit || 'Flexibel'}\n\nNachricht des Kunden:\n${nachricht || 'Keine zusätzlichen Anmerkungen'}`,
             honeypot: honeypot
         });
