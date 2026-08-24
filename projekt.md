@@ -12,7 +12,7 @@ Dieses Dokument dient als zentrale Wissensbasis, Architekturübersicht und lück
 * **Kontakt:** Telefon/WhatsApp: `0151 27042547` | E-Mail: `kegler@simply-switch.de`
 * **Website:** [www.simply-switch.de](https://simply-switch.de)
 * **Repräsentanz:** VEMA-Verbundpartner, 5,0-Sterne Google-Bewertungen (70+ verifizierte Rezensionen)
-* **Design & Technische Realisierung:** Semir-Di (Semir Borogovac, [www.semirborogovac.de](https://www.semirborogovac.de))
+* **Design & Technische Realisierung:** Semir Digital (Semir Borogovac, [www.semirborogovac.de](https://www.semirborogovac.de))
 
 ---
 

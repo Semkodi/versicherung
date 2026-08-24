@@ -104,7 +104,7 @@ const Fusszeile = () => {
                                     rel="noopener noreferrer"
                                     className="text-white hover:text-marke-highlight underline underline-offset-4 transition-colors font-medium"
                                 >
-                                    Semir-Di (Semir Borogovac)
+                                    Semir Digital (Semir Borogovac)
                                 </a>
                             </p>
                         </div>
