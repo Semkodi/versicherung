@@ -93,7 +93,21 @@ const Fusszeile = () => {
 
                     {/* Bottom Bar */}
                     <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-6 text-gray-400 text-sm">
-                        <p>&copy; {new Date().getFullYear()} simply switch Versicherungsmakler</p>
+                        <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-3 text-center sm:text-left">
+                            <p>&copy; {new Date().getFullYear()} simply switch Versicherungsmakler</p>
+                            <span className="hidden sm:inline text-gray-600">•</span>
+                            <p className="text-xs sm:text-sm text-gray-400">
+                                Umgesetzt von{' '}
+                                <a
+                                    href="https://www.semirborogovac.de"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="text-white hover:text-marke-highlight underline underline-offset-4 transition-colors font-medium"
+                                >
+                                    Semko-Di (Semir Borogovac)
+                                </a>
+                            </p>
+                        </div>
 
                         <div className="flex gap-6">
                             <Link to="/impressum" className="hover:text-white transition-colors">Impressum</Link>

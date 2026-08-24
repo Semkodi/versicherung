@@ -138,9 +138,15 @@ const Impressum = () => {
                         Der Versicherungsmakler verfolgt keine gezielte Nachhaltigkeitsstrategie, angebotene Produkte können aber nachhaltig sein. Im Rahmen der Auswahl von Gesellschaften und Produkten berücksichtigen wir die etwaigen Nachhaltigkeitsaspekte nicht gezielt. Die Vergütung für die Vermittlung von Produkten wird grundsätzlich nicht von den Nachhaltigkeitsrisiken beeinflusst.
                     </p>
 
+                    <h3 className="text-xl font-bold text-text-haupt mt-8 mb-4">Konzeption, Design & Technische Umsetzung</h3>
+                    <p className="mb-6">
+                        <strong>Semko-Di</strong> – Semir Borogovac<br />
+                        Webentwicklung & Digitales Design<br />
+                        Website: <a href="https://www.semirborogovac.de" target="_blank" rel="noopener noreferrer" className="text-marke-primaer hover:underline font-semibold">www.semirborogovac.de</a>
+                    </p>
+
                     <p className="mb-6 mt-12 text-sm text-gray-500">
-                        Online-Streitbeilegung (Art. 14 Abs. 1 ODR-Verordnung): Die Europäische Kommission stellt unter <a href="https://ec.europa.eu/consumers/odr/" target="_blank" rel="noopener noreferrer" className="text-marke-primaer hover:underline">ec.europa.eu/consumers/odr/</a> eine Plattform zur Online-Streitbeilegung bereit.<br />
-                        Konzeption | Entwicklung | Redaktion: <a href="https://www.maklerhomepage.net" target="_blank" rel="noopener noreferrer" className="text-marke-primaer hover:underline">www.maklerhomepage.net</a> (Mit rechtlicher Unterstützung durch die Kanzlei Jöhnke & Reichow Rechtsanwälte)
+                        Online-Streitbeilegung (Art. 14 Abs. 1 ODR-Verordnung): Die Europäische Kommission stellt unter <a href="https://ec.europa.eu/consumers/odr/" target="_blank" rel="noopener noreferrer" className="text-marke-primaer hover:underline">ec.europa.eu/consumers/odr/</a> eine Plattform zur Online-Streitbeilegung bereit.
                     </p>
                 </div>
             </div>
