@@ -140,7 +140,7 @@ const Impressum = () => {
 
                     <h3 className="text-xl font-bold text-text-haupt mt-8 mb-4">Konzeption, Design & Technische Umsetzung</h3>
                     <p className="mb-6">
-                        <strong>Semko-Di</strong> – Semir Borogovac<br />
+                        <strong>Semir-Di</strong> – Semir Borogovac<br />
                         Webentwicklung & Digitales Design<br />
                         Website: <a href="https://www.semirborogovac.de" target="_blank" rel="noopener noreferrer" className="text-marke-primaer hover:underline font-semibold">www.semirborogovac.de</a>
                     </p>
