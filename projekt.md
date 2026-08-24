@@ -48,7 +48,7 @@ Die Anwendung verfügt über ein performantes Client-Side-Routing mit dynamic Pa
 | `/aenderungen-mitteilen` | [`AenderungenMitteilen.tsx`](file:///Users/semir/Developer/Sven/versicherung/src/seiten/AenderungenMitteilen.tsx) | Serviceportal für Adressänderungen, neue Bankverbindungen (IBAN), Namensänderungen oder Versicherungsschein-Anfragen |
 | `/ueber-uns` | [`UeberUns.tsx`](file:///Users/semir/Developer/Sven/versicherung/src/seiten/UeberUns.tsx) | Sven Keglers Philosophie, Qualifikationen, Kundenstimmen, Einblicke in die Arbeitsweise |
 | `/impressum` | [`Impressum.tsx`](file:///Users/semir/Developer/Sven/versicherung/src/komponenten/rechtliches/Impressum.tsx) | Vollständige rechtliche Pflichtangaben nach § 5 DDG & § 34d GewO, VEMA-Angaben, Schlichtungsstellen |
-| `/datenschutz` | [`Datenschutz.tsx`](file:///Users/semir/Developer/Sven/versicherung/src/komponenten/rechtliches/Datenschutz.tsx) | Lückenlose DSGVO-Erklärung, Raidboxes Hosting-Hinweise, Mailversand, Verschlüsselung |
+| `/datenschutz` | [`Datenschutz.tsx`](file:///Users/semir/Developer/Sven/versicherung/src/komponenten/rechtliches/Datenschutz.tsx) | Lückenlose DSGVO-Erklärung, Raidboxes Hosting, Kontaktformulare & Dateiuploads, Calendly-Terminbuchung, Chatbot, Verschlüsselung |
 | `/cookies` | [`Cookies.tsx`](file:///Users/semir/Developer/Sven/versicherung/src/komponenten/rechtliches/Cookies.tsx) | Detaillierte Cookie-Richtlinie und Einstellungsmöglichkeiten |
 | `*` | [`NotFound.tsx`](file:///Users/semir/Developer/Sven/versicherung/src/seiten/NotFound.tsx) | Hochwertige 404-Fehlerseite mit Schnellnavigation zurück zur Startseite |
 

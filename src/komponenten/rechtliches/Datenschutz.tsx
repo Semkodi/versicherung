@@ -107,9 +107,14 @@ const Datenschutz = () => {
                             Die Internetseiten verwenden teilweise so genannte Cookies. Cookies sind kleine Textdateien, die auf Ihrem Rechner abgelegt werden und die Ihr Browser speichert. Sie richten keinen Schaden an. Die meisten sind “Session-Cookies”, die nach dem Ende des Besuchs gelöscht werden. Cookies, die technisch notwendig sind (berechtigtes Interesse), werden auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO gespeichert.
                         </p>
 
-                        <h3 className="text-xl font-bold text-text-haupt mt-6 mb-3">Kontaktformular</h3>
+                        <h3 className="text-xl font-bold text-text-haupt mt-6 mb-3">Kontaktformulare, Terminanfragen und Dateiuploads</h3>
                         <p className="leading-relaxed">
-                            Wenn Sie uns per Kontaktformular Anfragen zukommen lassen, werden Ihre Angaben inklusive der Kontaktdaten zwecks Bearbeitung bei uns gespeichert (Einwilligung gem. Art. 6 Abs. 1 lit. a DSGVO). Wir geben diese nicht ohne Ihre Einwilligung weiter.
+                            Wenn Sie uns per Kontaktformular, Terminanfrage, Rückrufwunsch oder Schadensmelder Informationen zukommen lassen, werden Ihre Angaben inklusive der von Ihnen angegebenen Kontaktdaten und etwaig hochgeladener Dokumente oder Fotos (z.B. Schadensfotos, Versicherungsscheine) zwecks Bearbeitung der Anfrage und für den Fall von Anschlussfragen bei uns gespeichert und verarbeitet (Art. 6 Abs. 1 lit. a und lit. b DSGVO). Hochgeladene Dateien werden verschlüsselt übertragen und ausschließlich zur Regulierung bzw. Antragsprüfung verwendet. Wir geben diese Daten nicht ohne Ihre Einwilligung an unbefugte Dritte weiter.
+                        </p>
+
+                        <h3 className="text-xl font-bold text-text-haupt mt-6 mb-3">Online-Terminvereinbarung via Calendly</h3>
+                        <p className="leading-relaxed">
+                            Für die Buchung von Beratungsterminen bieten wir auf unserer Website neben unserem Formular auch die Einbindung des Dienstes Calendly an. Anbieter ist die Calendly LLC, 271 17th St NW, 10th Floor, Atlanta, Georgia 30363, USA. Wenn Sie einen Termin über Calendly auswählen und buchen, werden die von Ihnen eingegebenen Daten (z.B. Name, E-Mail-Adresse, Telefonnummer, Wunschtermin) zur Durchführung der Terminbuchung an Calendly übermittelt und dort verarbeitet. Die Datenübertragung in die USA wird auf die Standardvertragsklauseln der EU-Kommission bzw. das Data Privacy Framework gestützt. Die Nutzung erfolgt auf Grundlage von Art. 6 Abs. 1 lit. b DSGVO (Terminvereinbarung im Rahmen vorvertraglicher Maßnahmen).
                         </p>
 
                         <h3 className="text-xl font-bold text-text-haupt mt-6 mb-3">Anfrage per E-Mail oder Telefon</h3>
@@ -119,7 +124,7 @@ const Datenschutz = () => {
 
                         <h3 className="text-xl font-bold text-text-haupt mt-6 mb-3">Chatbot</h3>
                         <p className="leading-relaxed">
-                            Auf unserer Website steht Ihnen ein Chatbot zur Verfügung, über den Sie eine Anfrage stellen können. Dabei fragt der Chatbot Ihren Namen, Ihre E-Mail-Adresse und Ihre Telefonnummer ab. Diese Angaben werden ausschließlich dazu verwendet, ein E-Mail-Programm mit einer vorausgefüllten Nachricht an uns zu öffnen (Art. 6 Abs. 1 lit. a DSGVO); eine Speicherung Ihrer Daten in einer Datenbank findet nicht statt. Die weitere Verarbeitung erfolgt wie bei einer regulären E-Mail-Anfrage.
+                            Auf unserer Website steht Ihnen ein Chatbot zur Verfügung, über den Sie eine Anfrage stellen können. Dabei fragt der Chatbot Ihren Namen, Ihre E-Mail-Adresse und Ihre Telefonnummer ab. Diese Angaben werden ausschließlich zur Bearbeitung und Weiterleitung Ihres Anliegens an uns verwendet (Art. 6 Abs. 1 lit. a DSGVO).
                         </p>
 
                         <h3 className="text-xl font-bold text-text-haupt mt-6 mb-3">Video-Inhalte</h3>
