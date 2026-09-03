@@ -36,8 +36,25 @@ Dieses Dokument hält alle Kernentscheidungen, Architekturmuster und jüngsten �
 
 - **Anrede & Tonalität:** Durchgehend **"Du"** und **"Wir"** ("Ruf uns an", "Schreib uns", "Dein persönlicher Vergleich").
 - **Social Proof:** Echte Google-Rezensionen (5,0 Sterne-Rating, 70+ Bewertungen) in `Bewertungen.tsx`.
-- **Aesthetics & UX:** Glassmorphism, Micro-Animations via Framer Motion, keine Standard-HTML-Inputs, hochwertige Auswahlkarten mit visueller Rückmeldung.
+- **Aesthetics & UX:** Keine Standard-HTML-Inputs, hochwertige Auswahlkarten mit visueller Rückmeldung, saubere Micro-Animations via Framer Motion.
+- **Keine künstlichen Pill-Rahmen & keine Deko-Icons (WICHTIG):** Keine bunten Kapsel-/Pill-Badges mit Rahmen (wie "100% Kostenfrei", "Empfohlen") über Überschriften – dies wirkt billig. Botschaften und USPs natürlich und typografisch in Headline und Fließtext einbetten. Keine dekorativen Mini-Icons (Shield, Globe, User) in Spaltenköpfen oder Headern.
+- **Responsivität:** Tabellen und komplexe Vergleiche mobil immer mit horizontalem Wisch-Container (`overflow-x-auto min-w-[...]`) absichern, damit auf Smartphone und Tablet kein Umbruch-Chaos entsteht.
 - **Performance & A11y:** Alle Bilder mit `loading="lazy"`, saubere Heading-Hierarchie (H1 > H2 > H3), Touch-Targets mindestens 44x44px.
+
+---
+
+## 🤖 Token-Ökonomie & Subagenten-Workflow (STRIKT BEACHTEN)
+
+- **Context-Schutz:** Der Haupt-Agent bleibt schlank und fungiert als Orchestrator. Keine unbegrenzten Volltext-Reads (> 150 Zeilen) im Hauptkontext.
+- **Minimal-Modell-Prinzip (Model Routing nach Bedarf):**
+  - Reine Datei-Existenz-, Interface- & Typen-Lookups -> `flash_lite` (minimaler Verbrauch).
+  - Code-Recherchen, Audits, Standard-Refactorings -> `flash` (Standard-Arbeitspferd).
+  - Komplexe algorithmische Groß-Refactorings -> `pro` oder `inherit` (nur wenn `flash` nachweislich nicht ausreicht).
+- **Subagents bevorzugen:** 
+  - Code-Recherchen & Multi-File-Suchen -> Subagent `research` (Model: `flash` oder `flash_lite`).
+  - UI/UX-, Tailwind- & A11y-Audits -> Subagent `ui_ux_auditor` (Model: `flash`).
+  - Berechnungs- & Rechnerlogik-Audits -> Subagent `logic_qa_auditor` (Model: `flash`).
+- **Blueprint & Leitfaden:** Siehe [.agent/AGENT_REGISTRY.md](file:///d:/Programmieren/versicherung/.agent/AGENT_REGISTRY.md), [.agent/workflows/FRONTEND-GUIDE.md](file:///d:/Programmieren/versicherung/.agent/workflows/FRONTEND-GUIDE.md) und [.agent/workflows/PROJEKT-VERBESSERUNGEN.md](file:///d:/Programmieren/versicherung/.agent/workflows/PROJEKT-VERBESSERUNGEN.md).
 
 ---
 

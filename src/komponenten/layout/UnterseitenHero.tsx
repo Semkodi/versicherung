@@ -18,6 +18,7 @@ type UnterseitenHeroProps = {
     primaer: HeroLink;
     sekundaer?: HeroLink;
     akzent?: 'blau' | 'rot';
+    children?: React.ReactNode;
 };
 
 const UnterseitenHero = ({
@@ -32,6 +33,7 @@ const UnterseitenHero = ({
     primaer,
     sekundaer,
     akzent = 'blau',
+    children,
 }: UnterseitenHeroProps) => {
     const istRot = akzent === 'rot';
 
@@ -122,6 +124,12 @@ const UnterseitenHero = ({
                                 </a>
                             ) : null}
                         </div>
+
+                        {children && (
+                            <div className="mt-2">
+                                {children}
+                            </div>
+                        )}
                     </motion.div>
 
                     {/* Tablet Visual Card (auf md bis lg als rechte Spalte sichtbar) */}

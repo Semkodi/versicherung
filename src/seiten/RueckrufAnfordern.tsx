@@ -18,6 +18,7 @@ const RueckrufAnfordern = () => {
 
     const heuteDatum = new Date().toISOString().split('T')[0];
 
+    const [anliegen, setAnliegen] = useState("Telefonische Beratung / Allgemeine Frage");
     const [vorname, setVorname] = useState("");
     const [nachname, setNachname] = useState("");
     const [email, setEmail] = useState("");
@@ -47,15 +48,15 @@ const RueckrufAnfordern = () => {
         setSendefehler(null);
 
         const ergebnis = await sendeFormular({
-            kategorie: 'Rückrufanforderung',
-            betreff: `📞 Neuer Rückrufwunsch: ${vorname} ${nachname}`,
+            kategorie: `Rückrufanforderung (${anliegen})`,
+            betreff: `📞 Neuer Rückrufwunsch: ${anliegen} - ${vorname} ${nachname}`,
             name: `${vorname} ${nachname}`,
             email: email,
             telefon: telefon,
             terminDatum: datum || undefined,
             terminUhrzeit: uhrzeit || undefined,
-            terminArt: 'Telefonischer Rückruf',
-            nachricht: `Bevorzugtes Datum: ${datum || 'Möglichst bald'}\nBevorzugtes Zeitfenster: ${uhrzeit || 'Möglichst bald'}\n\nAnmerkungen:\n${nachricht || 'Keine Angabe'}`,
+            terminArt: `Rückruf (${anliegen})`,
+            nachricht: `Thema / Anliegen: ${anliegen}\nBevorzugtes Datum: ${datum || 'Möglichst bald'}\nBevorzugtes Zeitfenster: ${uhrzeit || 'Möglichst bald'}\n\nAnmerkungen des Kunden:\n${nachricht || 'Keine Angabe'}`,
             honeypot: honeypot
         });
 
@@ -116,9 +117,29 @@ const RueckrufAnfordern = () => {
                                         />
                                     </div>
                                     
-                                    {/* Zwischenüberschrift: Ihre Daten */}
-                                    <div className="border-b border-gray-100 pb-2">
-                                        <h3 className="font-bold text-lg text-[#020A39]">Ihre Daten</h3>
+                                    {/* Thema / Anliegen */}
+                                    <div>
+                                        <label className="block text-xs font-bold text-[#020A39] uppercase tracking-wider mb-2">Thema / Anliegen *</label>
+                                        <div className="relative">
+                                            <select
+                                                required
+                                                value={anliegen}
+                                                onChange={(e) => setAnliegen(e.target.value)}
+                                                className="w-full bg-white border border-gray-400 rounded-lg pl-4 pr-10 py-3 text-sm focus:border-[#0253ee] focus:ring-1 focus:ring-[#0253ee] focus:outline-none transition-all font-medium text-gray-700 appearance-none cursor-pointer"
+                                            >
+                                                <option value="Telefonische Beratung / Allgemeine Frage">Telefonische Beratung / Allgemeine Frage</option>
+                                                <option value="Online-Videoberatung planen">Online-Videoberatung planen</option>
+                                                <option value="Persönliche Terminabsprache vor Ort (regional)">Persönliche Terminabsprache vor Ort (regional Umkreis Elbtal/Limburg)</option>
+                                                <option value="Bestehenden Vertrag anpassen / prüfen">Bestehenden Vertrag anpassen / prüfen</option>
+                                                <option value="Schadenfall besprechen">Schadenfall besprechen</option>
+                                            </select>
+                                            <ChevronDown className="absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500 pointer-events-none" />
+                                        </div>
+                                    </div>
+
+                                    {/* Zwischenüberschrift: Deine Daten */}
+                                    <div className="pt-2 border-b border-gray-100 pb-2">
+                                        <h3 className="font-bold text-lg text-[#020A39]">Deine Daten</h3>
                                     </div>
 
                                     {/* Vorname, Nachname, E-Mail in einer 3er-Reihe */}
@@ -281,12 +302,8 @@ const RueckrufAnfordern = () => {
                                     {/* Absenden Button */}
                                     <button
                                         type="submit"
-                                        disabled={!vorname || !nachname || !email || !telefon || !datenschutzAkzeptiert || !hcaptchaChecked || wirdGesendet}
-                                        className={`px-8 py-3.5 rounded-md font-bold text-sm flex items-center justify-center gap-2 transition-all ${
-                                            vorname && nachname && email && telefon && datenschutzAkzeptiert && hcaptchaChecked && !wirdGesendet
-                                                ? 'bg-[#0253ee] hover:bg-[#020a39] text-white hover:shadow-md cursor-pointer'
-                                                : 'bg-gray-200 text-gray-400 cursor-not-allowed'
-                                        }`}
+                                        disabled={wirdGesendet}
+                                        className="px-8 py-3.5 rounded-md font-bold text-sm flex items-center justify-center gap-2 transition-all bg-[#0253ee] hover:bg-[#020a39] text-white hover:shadow-md cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                                     >
                                         {wirdGesendet ? (
                                             <>

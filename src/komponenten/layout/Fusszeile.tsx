@@ -53,30 +53,31 @@ const Fusszeile = () => {
                         <div>
                             <h4 className="text-base font-bold mb-5 text-white">Für Privatkunden</h4>
                             <ul className="space-y-3.5 text-gray-400 text-sm">
+                                <li><Link to="/privatkunden#tarifrechner" className="text-amber-300 hover:text-white transition-colors font-bold">🎯 Tarif-Finder & Sofort-Vorschau</Link></li>
                                 <li><Link to="/privatkunden#haftpflicht" className="hover:text-white transition-colors">Privathaftpflicht</Link></li>
+                                <li><Link to="/privatkunden#vorsorge" className="hover:text-white transition-colors">Berufsunfähigkeit & Vorsorge</Link></li>
                                 <li><Link to="/privatkunden#hausrat" className="hover:text-white transition-colors">Hausratversicherung</Link></li>
-                                <li><Link to="/privatkunden" className="hover:text-white transition-colors">Wohngebäudeversicherung</Link></li>
-                                <li><Link to="/privatkunden" className="hover:text-white transition-colors">Unfallversicherung</Link></li>
-                                <li><Link to="/privatkunden" className="hover:text-white transition-colors">Alle Versicherungen</Link></li>
+                                <li><Link to="/privatkunden#kfz-versicherung" className="hover:text-white transition-colors">Kfz-Versicherung</Link></li>
                             </ul>
                         </div>
 
                         <div>
                             <h4 className="text-base font-bold mb-5 text-white">Für Beamte</h4>
                             <ul className="space-y-3.5 text-gray-400 text-sm">
+                                <li><Link to="/beamte#tarifrechner" className="text-amber-300 hover:text-white transition-colors font-bold">🎯 Tarif-Finder (PKV & DU)</Link></li>
+                                <li><Link to="/beamte#beihilfe" className="hover:text-white transition-colors">Beihilfe- & Ersparnisrechner</Link></li>
+                                <li><Link to="/beamte#leitfaden" className="text-blue-300 hover:text-white transition-colors font-semibold">📄 Anwärter-Leitfaden (PDF)</Link></li>
                                 <li><Link to="/beamte#krankenversicherung" className="hover:text-white transition-colors">Private Krankenversicherung</Link></li>
-                                <li><Link to="/beamte#beihilfe" className="hover:text-white transition-colors">Beihilfe & Heilfürsorge</Link></li>
                                 <li><Link to="/beamte#dienstunfaehigkeit" className="hover:text-white transition-colors">Dienstunfähigkeit</Link></li>
                                 <li><Link to="/beamte#referendariat" className="hover:text-white transition-colors">Referendariat</Link></li>
-                                <li><Link to="/beamte" className="hover:text-white transition-colors">Alle Versicherungen</Link></li>
                             </ul>
                         </div>
 
                         <div>
-                            <h4 className="text-base font-bold mb-5 text-white">Unternehmen</h4>
+                            <h4 className="text-base font-bold mb-5 text-white">Unternehmen & Service</h4>
                             <ul className="space-y-3.5 text-gray-400 text-sm">
-                                <li><Link to="/ueber-uns" className="hover:text-white transition-colors">Über uns</Link></li>
-                                <li><Link to="/termin-vereinbaren" className="hover:text-white transition-colors">Kontakt</Link></li>
+                                <li><Link to="/ueber-uns" className="hover:text-white transition-colors">Über Sven Kegler</Link></li>
+                                <li><Link to="/termin-vereinbaren" className="hover:text-white transition-colors">Online-Terminbuchung</Link></li>
                                 <li>
                                     <button
                                         type="button"
@@ -86,7 +87,7 @@ const Fusszeile = () => {
                                         <span>💬 Digitaler Berater (Chat)</span>
                                     </button>
                                 </li>
-                                <li><Link to="/schaden-melden" className="text-marke-highlight hover:text-white hover:underline transition-all duration-300 font-semibold">⚠️ Schaden melden</Link></li>
+                                <li><Link to="/schaden-melden" className="text-orange-400 hover:text-white hover:underline transition-all duration-300 font-bold">⚠️ Online-Schadensmelder</Link></li>
                             </ul>
                         </div>
                     </div>

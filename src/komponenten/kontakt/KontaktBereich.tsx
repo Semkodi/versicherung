@@ -7,14 +7,12 @@ import {
     Send, 
     HeartHandshake, 
     Loader2, 
-    Phone, 
     MessageSquare, 
     Video, 
     Clock, 
     Calendar,
     ChevronDown,
-    ShieldCheck,
-    MessageCircle
+    ShieldCheck
 } from 'lucide-react';
 import { sendeFormular } from '@/lib/mailService';
 
@@ -22,16 +20,15 @@ type KontaktBereichProps = {
     hintergrund?: 'weiss' | 'hellblau';
 };
 
-type KanalTyp = 'WhatsApp' | 'Telefon' | 'Video-Call' | 'E-Mail';
+type KanalTyp = 'Video-Call' | 'E-Mail' | 'Online-Termin';
 
 const KontaktBereich = ({ hintergrund = 'weiss' }: KontaktBereichProps) => {
     const [name, setName] = useState('');
     const [email, setEmail] = useState('');
-    const [telefon, setTelefon] = useState('');
     const [wunschtag, setWunschtag] = useState('Jeder Werktag (Flexibel)');
     const [wunschzeit, setWunschzeit] = useState('Flexibel (zu Bürozeiten)');
     const [nachricht, setNachricht] = useState('');
-    const [kanal, setKanal] = useState<KanalTyp>('Telefon');
+    const [kanal, setKanal] = useState<KanalTyp>('Video-Call');
     const [gesendet, setGesendet] = useState(false);
     const [wirdGesendet, setWirdGesendet] = useState(false);
     const [sendefehler, setSendefehler] = useState<string | null>(null);
@@ -51,13 +48,8 @@ const KontaktBereich = ({ hintergrund = 'weiss' }: KontaktBereichProps) => {
             return;
         }
 
-        if ((kanal === 'E-Mail' || kanal === 'Video-Call') && !email.trim()) {
-            setSendefehler(`Bitte gib deine E-Mail-Adresse an${kanal === 'Video-Call' ? ' (für den Video-Einladungslink)' : ''}.`);
-            return;
-        }
-
-        if ((kanal === 'Telefon' || kanal === 'WhatsApp') && !telefon.trim()) {
-            setSendefehler(`Bitte gib deine ${kanal === 'WhatsApp' ? 'WhatsApp-Nummer' : 'Telefonnummer'} ein.`);
+        if (!email.trim()) {
+            setSendefehler('Bitte gib deine E-Mail-Adresse für die Rückmeldung an.');
             return;
         }
 
@@ -67,23 +59,21 @@ const KontaktBereich = ({ hintergrund = 'weiss' }: KontaktBereichProps) => {
         let nachrichtInhalt = `Bevorzugter Kontaktkanal: ${kanal}\n`;
         if (kanal === 'Video-Call') {
             nachrichtInhalt += `Format: Video-Call via Microsoft Teams / Zoom\n`;
+        } else if (kanal === 'Online-Termin') {
+            nachrichtInhalt += `Format: Fester Online-Beratungstermin\n`;
         }
-        if (telefon) nachrichtInhalt += `${kanal === 'WhatsApp' ? 'WhatsApp-Nummer' : 'Telefonnummer'}: ${telefon}\n`;
-        if (email) nachrichtInhalt += `E-Mail-Adresse: ${email}\n`;
+        nachrichtInhalt += `E-Mail-Adresse: ${email}\n`;
         if (wunschtag) nachrichtInhalt += `Wunsch-Tag: ${wunschtag}\n`;
         if (wunschzeit) nachrichtInhalt += `Wunsch-Uhrzeit: ${wunschzeit}\n`;
         if (nachricht.trim()) {
-            nachrichtInhalt += `\nAnliegen / Wünsche des Kunden:\n${nachricht.trim()}`;
-        } else {
-            nachrichtInhalt += `\nKunde wünscht ein unverbindliches Infogespräch und die Simply Switch Checkliste.`;
+            nachrichtInhalt += `\nNachricht des Kunden:\n${nachricht}\n`;
         }
 
         const ergebnis = await sendeFormular({
             kategorie: `Infogespräch (${kanal})`,
             betreff: `💬 Neue Infogespräch-Anfrage von ${name} [${kanal}]`,
             name: name,
-            email: email.trim() || 'kunde-ohne-mail@simply-switch.de',
-            telefon: telefon || undefined,
+            email: email.trim(),
             terminDatum: wunschtag || undefined,
             terminUhrzeit: wunschzeit || undefined,
             terminArt: `Infogespräch (${kanal})`,
@@ -103,11 +93,10 @@ const KontaktBereich = ({ hintergrund = 'weiss' }: KontaktBereichProps) => {
     const formularZuruecksetzen = () => {
         setName('');
         setEmail('');
-        setTelefon('');
         setWunschtag('Jeder Werktag (Flexibel)');
         setWunschzeit('Flexibel (zu Bürozeiten)');
         setNachricht('');
-        setKanal('Telefon');
+        setKanal('Video-Call');
         setHoneypot('');
         setSendefehler(null);
         setWirdGesendet(false);
@@ -187,17 +176,16 @@ const KontaktBereich = ({ hintergrund = 'weiss' }: KontaktBereichProps) => {
                                             />
                                         </div>
 
-                                        {/* ─── 4 KANÄLE ZUR AUSWAHL ─── */}
+                                        {/* ─── 3 DIGITALE KANÄLE ZUR AUSWAHL ─── */}
                                         <div className="space-y-2.5">
                                             <label className="block text-xs font-extrabold text-gray-300 uppercase tracking-wider ml-1">
                                                 1. Wie möchtest du beraten werden?
                                             </label>
-                                            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                                                 {[
-                                                    { id: 'Telefon', label: 'Telefon', sub: 'Rückruf', icon: Phone },
-                                                    { id: 'WhatsApp', label: 'WhatsApp', sub: 'Direkt-Chat', icon: MessageCircle },
                                                     { id: 'Video-Call', label: 'Video-Call', sub: 'Teams / Zoom', icon: Video },
-                                                    { id: 'E-Mail', label: 'E-Mail', sub: 'Schriftlich', icon: Mail }
+                                                    { id: 'E-Mail', label: 'E-Mail', sub: 'Schriftliche Auswertung', icon: Mail },
+                                                    { id: 'Online-Termin', label: 'Online-Termin', sub: 'Direkt im Kalender', icon: Calendar }
                                                 ].map((k) => {
                                                     const istAktiv = kanal === k.id;
                                                     const IconKomponente = k.icon;
@@ -236,7 +224,7 @@ const KontaktBereich = ({ hintergrund = 'weiss' }: KontaktBereichProps) => {
                                                 2. Deine Kontaktdaten
                                             </label>
 
-                                            {/* Zeile 1: Name + Dynamisches Primärfeld */}
+                                            {/* Name und E-Mail nebeneinander */}
                                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                                 {/* Name */}
                                                 <div className="relative">
@@ -251,91 +239,25 @@ const KontaktBereich = ({ hintergrund = 'weiss' }: KontaktBereichProps) => {
                                                     />
                                                 </div>
 
-                                                {/* Dynamisches Primärfeld je nach Kanal */}
-                                                {kanal === 'WhatsApp' && (
-                                                    <div className="relative">
-                                                        <Phone className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-marke-highlight" />
-                                                        <input 
-                                                            type="tel" 
-                                                            required
-                                                            value={telefon}
-                                                            onChange={(e) => setTelefon(e.target.value)}
-                                                            placeholder="Deine WhatsApp-Nummer *" 
-                                                            className="w-full pl-12 pr-6 py-4 bg-white/10 border border-white/20 rounded-2xl text-white placeholder:text-gray-400 focus:outline-none focus:border-marke-highlight focus:ring-1 focus:ring-marke-highlight transition-all font-medium text-sm sm:text-base"
-                                                        />
-                                                    </div>
-                                                )}
-
-                                                {kanal === 'Telefon' && (
-                                                    <div className="relative">
-                                                        <Phone className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-marke-highlight" />
-                                                        <input 
-                                                            type="tel" 
-                                                            required
-                                                            value={telefon}
-                                                            onChange={(e) => setTelefon(e.target.value)}
-                                                            placeholder="Deine Telefonnummer *" 
-                                                            className="w-full pl-12 pr-6 py-4 bg-white/10 border border-white/20 rounded-2xl text-white placeholder:text-gray-400 focus:outline-none focus:border-marke-highlight focus:ring-1 focus:ring-marke-highlight transition-all font-medium text-sm sm:text-base"
-                                                        />
-                                                    </div>
-                                                )}
-
-                                                {kanal === 'Video-Call' && (
-                                                    <div className="relative">
-                                                        <Video className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-marke-highlight" />
-                                                        <input 
-                                                            type="email" 
-                                                            required
-                                                            value={email}
-                                                            onChange={(e) => setEmail(e.target.value)}
-                                                            placeholder="Deine E-Mail (für Teams/Zoom-Link) *" 
-                                                            className="w-full pl-12 pr-6 py-4 bg-white/10 border border-white/20 rounded-2xl text-white placeholder:text-gray-400 focus:outline-none focus:border-marke-highlight focus:ring-1 focus:ring-marke-highlight transition-all font-medium text-sm sm:text-base"
-                                                        />
-                                                    </div>
-                                                )}
-
-                                                {kanal === 'E-Mail' && (
-                                                    <div className="relative">
-                                                        <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-marke-highlight" />
-                                                        <input 
-                                                            type="email" 
-                                                            required
-                                                            value={email}
-                                                            onChange={(e) => setEmail(e.target.value)}
-                                                            placeholder="Deine E-Mail-Adresse *" 
-                                                            className="w-full pl-12 pr-6 py-4 bg-white/10 border border-white/20 rounded-2xl text-white placeholder:text-gray-400 focus:outline-none focus:border-marke-highlight focus:ring-1 focus:ring-marke-highlight transition-all font-medium text-sm sm:text-base"
-                                                        />
-                                                    </div>
-                                                )}
+                                                {/* E-Mail */}
+                                                <div className="relative">
+                                                    <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-marke-highlight" />
+                                                    <input 
+                                                        type="email" 
+                                                        required
+                                                        value={email}
+                                                        onChange={(e) => setEmail(e.target.value)}
+                                                        placeholder="Deine E-Mail-Adresse *" 
+                                                        className="w-full pl-12 pr-6 py-4 bg-white/10 border border-white/20 rounded-2xl text-white placeholder:text-gray-400 focus:outline-none focus:border-marke-highlight focus:ring-1 focus:ring-marke-highlight transition-all font-medium text-sm sm:text-base"
+                                                    />
+                                                </div>
                                             </div>
 
-                                            {/* Zeile 2: Optionale Zusatzfelder (E-Mail / Telefon + Wunschtag & Wunschuhrzeit) */}
-                                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                                {kanal === 'WhatsApp' || kanal === 'Telefon' ? (
-                                                    <div className="relative">
-                                                        <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 pointer-events-none" />
-                                                        <input 
-                                                            type="email" 
-                                                            value={email}
-                                                            onChange={(e) => setEmail(e.target.value)}
-                                                            placeholder="Deine E-Mail (optional für Bestätigung)" 
-                                                            className="w-full pl-12 pr-6 py-4 bg-white/5 border border-white/15 rounded-2xl text-white placeholder:text-gray-400 focus:outline-none focus:border-marke-highlight focus:ring-1 focus:ring-marke-highlight transition-all font-medium text-sm sm:text-base"
-                                                        />
-                                                    </div>
-                                                ) : (
-                                                    <div className="relative">
-                                                        <Phone className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 pointer-events-none" />
-                                                        <input 
-                                                            type="tel" 
-                                                            value={telefon}
-                                                            onChange={(e) => setTelefon(e.target.value)}
-                                                            placeholder="Deine Telefonnummer (optional)" 
-                                                            className="w-full pl-12 pr-6 py-4 bg-white/5 border border-white/15 rounded-2xl text-white placeholder:text-gray-400 focus:outline-none focus:border-marke-highlight focus:ring-1 focus:ring-marke-highlight transition-all font-medium text-sm sm:text-base"
-                                                        />
-                                                    </div>
-                                                )}
-
-                                                {/* Wunschtermin: Tag & Uhrzeit nebeneinander */}
+                                            {/* Wunschtermin: Tag & Uhrzeit nebeneinander */}
+                                            <div className="space-y-1.5">
+                                                <label className="block text-xs font-medium text-gray-400 ml-1">
+                                                    Bevorzugter Zeitraum für die Rückmeldung / den Video-Call
+                                                </label>
                                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                                     {/* Wunschtag */}
                                                     <div className="relative">
@@ -369,12 +291,6 @@ const KontaktBereich = ({ hintergrund = 'weiss' }: KontaktBereichProps) => {
                                                             <option value="Vormittags (10:00 – 12:00 Uhr)" className="bg-[#0a1930] text-white">Vormittags (10 – 12 Uhr)</option>
                                                             <option value="Mittags (12:00 – 14:00 Uhr)" className="bg-[#0a1930] text-white">Mittags (12 – 14 Uhr)</option>
                                                             <option value="Nachmittags (14:00 – 17:00 Uhr)" className="bg-[#0a1930] text-white">Nachmittags (14 – 17 Uhr)</option>
-                                                            <option value="10:00 Uhr" className="bg-[#0a1930] text-white">10:00 Uhr</option>
-                                                            <option value="10:30 Uhr" className="bg-[#0a1930] text-white">10:30 Uhr</option>
-                                                            <option value="11:00 Uhr" className="bg-[#0a1930] text-white">11:00 Uhr</option>
-                                                            <option value="11:30 Uhr" className="bg-[#0a1930] text-white">11:30 Uhr</option>
-                                                            <option value="12:00 Uhr" className="bg-[#0a1930] text-white">12:00 Uhr</option>
-                                                            <option value="12:30 Uhr" className="bg-[#0a1930] text-white">12:30 Uhr</option>
                                                             <option value="13:00 Uhr" className="bg-[#0a1930] text-white">13:00 Uhr</option>
                                                             <option value="14:00 Uhr (Mo–Do)" className="bg-[#0a1930] text-white">14:00 Uhr (Mo–Do)</option>
                                                             <option value="15:00 Uhr (Mo–Do)" className="bg-[#0a1930] text-white">15:00 Uhr (Mo–Do)</option>
@@ -396,9 +312,7 @@ const KontaktBereich = ({ hintergrund = 'weiss' }: KontaktBereichProps) => {
                                                     placeholder={
                                                         kanal === 'Video-Call'
                                                             ? 'Worum soll es im Video-Call gehen? (z.B. PKV-Vergleich, Beamten-Vorsorge, Dienstunfähigkeit...)'
-                                                            : kanal === 'WhatsApp'
-                                                            ? 'Was ist dein Anliegen oder deine Frage? (z.B. Tarifcheck, Angebot anfordern...)'
-                                                            : 'Dein Anliegen oder deine Fragen (optional)...'
+                                                            : 'Dein Anliegen oder deine Fragen (z.B. Tarifcheck, Angebot anfordern...)'
                                                     }
                                                     className="w-full pl-12 pr-6 py-4 bg-white/10 border border-white/20 rounded-2xl text-white placeholder:text-gray-400 focus:outline-none focus:border-marke-highlight focus:ring-1 focus:ring-marke-highlight transition-all font-medium text-sm sm:text-base resize-none"
                                                 />
@@ -467,7 +381,7 @@ const KontaktBereich = ({ hintergrund = 'weiss' }: KontaktBereichProps) => {
                                     <div className="bg-white/5 border border-white/10 rounded-2xl p-6 max-w-lg text-sm text-gray-300 leading-relaxed mb-8 flex gap-4 text-left items-start shadow-inner">
                                         <HeartHandshake className="w-6 h-6 text-marke-highlight flex-shrink-0 mt-0.5" />
                                         <span>
-                                            Wir freuen uns auf den Austausch! Solltest du vorab dringende Fragen haben, erreichst du Sven Kegler jederzeit auch telefonisch oder per WhatsApp.
+                                            Wir freuen uns auf den Austausch! Sven Kegler prüft deine Angaben persönlich und sendet dir deine Bestätigung sowie alle Unterlagen direkt per E-Mail zu.
                                         </span>
                                     </div>
                                     <button

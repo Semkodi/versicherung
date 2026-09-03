@@ -55,8 +55,14 @@ export async function sendeFormular(optionen: MailAnfrageOptionen): Promise<Mail
         });
     }
 
-    // Ermittle den korrekten URL-Pfad (egal ob Root / oder Unterordner /versicherung/)
-    const basisUrl = import.meta.env.BASE_URL || '/';
+    // Ermittle den korrekten URL-Pfad (egal ob Root /, Unterordner oder relative Vite-Base)
+    let basisUrl = import.meta.env.BASE_URL || '/';
+    if (basisUrl.startsWith('./') || basisUrl === '.') {
+        basisUrl = basisUrl.replace(/^\./, '') || '/';
+    }
+    if (!basisUrl.startsWith('/') && !basisUrl.startsWith('http')) {
+        basisUrl = '/' + basisUrl;
+    }
     const skriptUrl = `${basisUrl.replace(/\/$/, '')}/send-mail.php`;
 
     try {

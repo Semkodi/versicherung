@@ -133,8 +133,13 @@ Das System besitzt eine eigenentwickelte, hochsichere E-Mail-Infrastruktur ([`se
 ## 🔄 9. Entwicklungs-Historie & Wichtige Meilensteine
 
 1. **Initialer Aufbau & Design-System:** Einrichtung von React, Vite, Tailwind CSS und Markenfarben von Simply Switch.
-2. **Zielgruppen-Portal:** Fertigstellung der Hauptbereiche Beamte (inkl. Video-Player), Privatkunden und Gewerbekunden.
-3. **Schadensmelder & Serviceportal:** Interaktiver Schadensmelder mit Fotoupload sowie Adress-/Bankdaten-Änderungsportal.
-4. **Rechner-Suite:** Integration von PKV/DU-Tarifrechner, Beihilferechner und BedarfsRadar.
+2. **Zielgruppen-Portal:** Fertigstellung der Hauptbereiche Beamte (inkl. Video-Player), Privatkunden und Gewerbekunden (Gewerbe vorerst auf Eis gelegt).
+3. **Schadensmelder & Serviceportal:** Interaktiver 24/7 Schadensmelder mit Fotoupload sowie Adress-/Bankdaten-Änderungsportal (100% digital, optionale Telefonangabe).
+4. **Rechner-Suite & Beihilfe:** Integration von modularem PKV/DU-Tarifrechner (getrennt nach Zielgruppe & Sparte), Beihilferechner mit 70% Beihilfe im Ruhestand / Pension sowie Teilzeit-Garantie und BedarfsRadar.
 5. **Raidboxes Mailserver-Anbindung:** Entwicklung des multipartfähigen PHP-Mailers `send-mail.php` mit Autoresponder und Logging.
 6. **1-Klick-Kalenderintegration (.ics):** Vollständige RFC 5545-Kalendergenerierung für alle Terminformulare mit nativer Apple Mail- und Outlook-Unterstützung.
+7. **Lead-Magnet Beamtenanwärter (`/beamte`):** Sektion mit 16-Bundesländer-Matrix, Aufklärung zu GKV vs. PKV, 1-Klick-PDF-Download und Direktsprung zum Tarif-Finder.
+8. **Über-uns-Redesign (`/ueber-uns`):** Neutraler 3-Wege-Vergleich (Makler vs. Vertreter vs. Portal ohne Fremdmarken), 100% Kostenfrei-Transparenzbox, VEMA-Genossenschaft und vertikale Werdegang-Timeline.
+9. **simplr App-Integration:** Offizielles blaues simplr-Icon in Originalfarben eingebunden, Apple App Store Download-Link repariert (`id1048913800`) und Direktlink zum Google Play Store hinterlegt.
+10. **Mobile Navigation & Accessibility:** Klick auf Hauptmenüpunkte leitet mobil direkt zur Seite weiter; Akkordeon-Pfeil klappt Unterseiten auf; Wisch-Container für mobile Tabellen implementiert.
+11. **Design-Konventionen (AGENTS.md):** Verbot von künstlichen Pill-Badges mit Rahmen und verspielten Deko-Icons in Spaltenköpfen fest verankert.

@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, Check, Pause, Play, Star } from 'lucide-react';
+import { ArrowRight, Check, Pause, Play, Star, Calendar } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import heroImg from '@/assets/bilder/013.webp';
 
@@ -236,7 +236,7 @@ const Heldenbereich = () => {
                                 ))}
                             </motion.ul>
 
-                            {/* Button */}
+                            {/* Buttons */}
                             <motion.div variants={kindVariante} className="flex flex-col sm:flex-row gap-3.5 mb-4">
                                 {aktuellerSlideInhalt.btnLink.startsWith('/#') ? (
                                     <a
@@ -255,6 +255,13 @@ const Heldenbereich = () => {
                                         <ArrowRight className="w-4 sm:w-5 h-4 sm:h-5" />
                                     </Link>
                                 )}
+                                <Link
+                                    to="/termin-vereinbaren"
+                                    className="inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3.5 sm:py-4 bg-white/90 hover:bg-white text-marke-sekundaer border border-slate-200/80 font-bold text-sm sm:text-base rounded-xl hover:border-marke-primaer/40 transition-all shadow-sm hover:shadow-md hover:-translate-y-0.5 cursor-pointer"
+                                >
+                                    <Calendar className="w-4 sm:w-5 h-4 sm:h-5 text-marke-primaer" />
+                                    <span>Termin buchen</span>
+                                </Link>
                             </motion.div>
 
                             

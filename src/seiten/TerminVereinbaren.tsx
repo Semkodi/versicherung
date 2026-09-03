@@ -10,7 +10,7 @@ import kontaktHeroImg from '@/assets/bilder/013.webp';
 
 const METADATA = {
     title: "Wunschtermin vereinbaren | Simply Switch – Sven Kegler",
-    description: "Vereinbare deinen Wunschtermin bei Simply Switch zur Online-Videoberatung, Telefonberatung oder einem persönlichen Gespräch vor Ort in Elbtal.",
+    description: "Vereinbare deinen Wunschtermin bei Simply Switch zur flexiblen Online-Videoberatung – deutschlandweit.",
 };
 
 const TerminVereinbaren = () => {
@@ -43,7 +43,7 @@ const TerminVereinbaren = () => {
             return;
         }
 
-        if (!vorname || !nachname || !email || !telefon || !terminwunsch || !datenschutzAkzeptiert || !hcaptchaChecked) return;
+        if (!vorname || !nachname || !email || !terminwunsch || !datenschutzAkzeptiert || !hcaptchaChecked) return;
 
         setWirdGesendet(true);
         setSendefehler(null);
@@ -53,7 +53,7 @@ const TerminVereinbaren = () => {
             betreff: `📅 Neue Terminanfrage: ${terminwunsch} - ${vorname} ${nachname}`,
             name: `${vorname} ${nachname}`,
             email: email,
-            telefon: telefon,
+            telefon: telefon || undefined,
             terminDatum: datum || undefined,
             terminUhrzeit: uhrzeit || undefined,
             terminArt: `Terminvereinbarung (${terminwunsch})`,
@@ -76,10 +76,10 @@ const TerminVereinbaren = () => {
                 label="Persönliche Beratung"
                 titel="Dein Wunschtermin"
                 hervorhebung="direkt mit Sven"
-                beschreibung="Wähle den passenden Termin für deine persönliche Beratung. Online, telefonisch oder vor Ort: Wir nehmen uns Zeit für deine Fragen."
+                beschreibung="Wähle den passenden Termin für deine persönliche Beratung. 100% flexibel per Online-Video (Teams, Zoom oder Google Meet): Wir nehmen uns Zeit für deine Fragen."
                 punkte={[
                     "Persönlicher Ansprechpartner",
-                    "Online, telefonisch oder vor Ort",
+                    "Online-Video (Teams / Zoom)",
                     "Unverbindlich und transparent",
                 ]}
                 bild={kontaktHeroImg}
@@ -156,24 +156,22 @@ const TerminVereinbaren = () => {
                                     
                                     {/* Termin-Art Dropdown */}
                                     <div>
-                                        <label className="block text-xs font-bold text-[#020A39] uppercase tracking-wider mb-2">Termin vereinbaren *</label>
+                                        <label className="block text-xs font-bold text-[#020A39] uppercase tracking-wider mb-2">Termin-Art *</label>
                                         <select
                                             required
                                             value={terminwunsch}
                                             onChange={(e) => setTerminwunsch(e.target.value)}
-                                            className="w-full bg-white border border-gray-400 rounded-lg px-4 py-3 text-sm focus:border-[#0253ee] focus:ring-1 focus:ring-[#0253ee] focus:outline-none transition-all font-medium text-gray-700"
+                                            className="w-full bg-white border border-gray-400 rounded-lg px-4 py-3 text-sm focus:border-[#0253ee] focus:ring-1 focus:ring-[#0253ee] focus:outline-none transition-all font-medium text-gray-700 cursor-pointer"
                                         >
                                             <option value="">-- Bitte auswählen --</option>
                                             <option value="Online-Meeting (Videoberatung)">Online-Meeting (Videoberatung)</option>
-                                            <option value="Telefonmeeting (Rückruf)">Telefonmeeting (Rückruf)</option>
-                                            <option value="Persönlich vor Ort (Kirchstraße 10, Elbtal)">Persönliches Gespräch vor Ort in Elbtal</option>
-                                            <option value="Persönlich bei Ihnen zu Hause">Persönliches Gespräch bei dir zu Hause</option>
+                                            <option value="Telefonische Beratung">Telefonische Beratung</option>
                                         </select>
                                     </div>
 
-                                    {/* Zwischenüberschrift: Ihre Daten */}
+                                    {/* Zwischenüberschrift: Deine Daten */}
                                     <div className="pt-4 border-b border-gray-100 pb-2">
-                                        <h3 className="font-bold text-lg text-[#020A39]">Ihre Daten</h3>
+                                        <h3 className="font-bold text-lg text-[#020A39]">Deine Daten</h3>
                                     </div>
 
                                     {/* Vorname, Nachname, E-Mail in einer 3er-Reihe */}
@@ -210,14 +208,13 @@ const TerminVereinbaren = () => {
                                         </div>
                                     </div>
 
-                                    {/* Telefon in eigener Zeile */}
+                                    {/* Telefon in eigener Zeile (optional) */}
                                     <div>
                                         <input
                                             type="tel"
-                                            required
                                             value={telefon}
                                             onChange={(e) => setTelefon(e.target.value)}
-                                            placeholder="Telefon*"
+                                            placeholder="Telefonnummer (optional für Rückfragen)"
                                             className="w-full bg-white border border-gray-400 rounded-lg px-4 py-3 text-sm focus:border-[#0253ee] focus:ring-1 focus:ring-[#0253ee] focus:outline-none transition-all placeholder:text-gray-400 font-medium"
                                         />
                                     </div>
@@ -336,12 +333,8 @@ const TerminVereinbaren = () => {
                                     {/* Absenden Button */}
                                     <button
                                         type="submit"
-                                        disabled={!vorname || !nachname || !email || !telefon || !terminwunsch || !datenschutzAkzeptiert || !hcaptchaChecked || wirdGesendet}
-                                        className={`px-8 py-3.5 rounded-md font-bold text-sm flex items-center justify-center gap-2 transition-all ${
-                                            vorname && nachname && email && telefon && terminwunsch && datenschutzAkzeptiert && hcaptchaChecked && !wirdGesendet
-                                                ? 'bg-[#0253ee] hover:bg-[#020a39] text-white hover:shadow-md cursor-pointer'
-                                                : 'bg-gray-200 text-gray-400 cursor-not-allowed'
-                                        }`}
+                                        disabled={wirdGesendet}
+                                        className="px-8 py-3.5 rounded-md font-bold text-sm flex items-center justify-center gap-2 transition-all bg-[#0253ee] hover:bg-[#020a39] text-white hover:shadow-md cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                                     >
                                         {wirdGesendet ? (
                                             <>

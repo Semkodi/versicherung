@@ -222,7 +222,7 @@ export const ErsparnisRechner: React.FC = () => {
                                 <ArrowRight className="w-4 h-4" />
                             </Link>
                             <Link
-                                to="/#kontakt"
+                                to="/rueckruf-anfordern"
                                 className="w-full py-3 px-6 rounded-2xl bg-white/10 hover:bg-white/15 text-white font-bold text-xs flex items-center justify-center gap-2 transition-all border border-white/10 cursor-pointer"
                             >
                                 <span>Oder Rückruf anfordern</span>

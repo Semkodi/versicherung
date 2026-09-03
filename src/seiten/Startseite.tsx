@@ -20,7 +20,7 @@ import { ScrollReveal, StructuredData } from '@/komponenten/layout';
 
 const METADATA = {
     title: "Simply Switch • Sven Kegler | Freier Versicherungsmakler & Online-Beratung",
-    description: "Dein freier Versicherungsmakler Simply Switch. 100% digitale & persönliche Online-Beratung deutschlandweit sowie vor Ort in Elbtal. Jetzt informieren!",
+    description: "Dein freier Versicherungsmakler Simply Switch. 100% digitale & persönliche Online-Beratung deutschlandweit. Jetzt informieren!",
 };
 
 const SCHEMA_DATA = {

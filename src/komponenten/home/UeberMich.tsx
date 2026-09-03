@@ -1,4 +1,4 @@
-import { Heart, ShieldCheck, Smartphone, LogIn } from 'lucide-react';
+import { Heart, ShieldCheck } from 'lucide-react';
 
 import profilBild from '@/assets/bilder/012.webp';
 import { ScrollReveal } from '@/komponenten/layout';
@@ -6,6 +6,7 @@ import { ScrollReveal } from '@/komponenten/layout';
 // Badges fuer Google und Apple
 import appStoreBadge   from '@/assets/icons/app-store-badge.svg';
 import googlePlayBadge from '@/assets/icons/google-play-badge.svg';
+import simplrLogo      from '@/assets/bilder/simplr_logo.webp';
 
 const UeberMich = () => {
     return (
@@ -79,10 +80,21 @@ const UeberMich = () => {
 
                             {/* Digitaler Kundenservice - simplr */}
                             <div className="p-6 rounded-2xl bg-white/90 backdrop-blur-md border border-[#e2e8f0] shadow-sm">
-                                <h3 className="font-black text-[#0a1930] text-base mb-2 flex items-center gap-2">
-                                    <Smartphone className="w-5 h-5 text-[#1e5adb]" />
-                                    Deine digitale Vertragsmappe: simplr
-                                </h3>
+                                <div className="flex items-center gap-4 mb-3">
+                                    <img 
+                                        src={simplrLogo} 
+                                        alt="simplr App Icon" 
+                                        className="w-12 h-12 rounded-2xl shadow-md object-contain flex-shrink-0" 
+                                    />
+                                    <div>
+                                        <h3 className="font-black text-[#0a1930] text-base">
+                                            Deine digitale Vertragsmappe: simplr
+                                        </h3>
+                                        <p className="text-xs text-[#718096]">
+                                            Kostenlose App für iOS & Android
+                                        </p>
+                                    </div>
+                                </div>
                                 <p className="text-xs text-[#2d3748] mb-4 font-medium leading-relaxed">
                                     Verwalte alle deine Verträge papierlos, vergleiche Tarife in Echtzeit und melde Schäden mit nur einem Klick – direkt im Web oder als App auf deinem Smartphone.
                                 </p>
@@ -91,14 +103,14 @@ const UeberMich = () => {
                                         href="https://login.simplr.de/"
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-marke-primaer text-white text-xs font-bold rounded-xl hover:bg-marke-primaer-hover transition-all shadow-md cursor-pointer"
+                                        className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-5 py-3.5 bg-marke-primaer text-white text-xs font-bold rounded-xl hover:bg-marke-primaer-hover transition-all shadow-md cursor-pointer"
                                     >
-                                        <LogIn className="w-4 h-4" />
+                                        <img src={simplrLogo} alt="simplr" className="w-5 h-5 rounded-md object-contain" />
                                         <span>simplr Web-Login</span>
                                     </a>
                                     <div className="flex items-center gap-3">
                                         <a
-                                            href="https://apps.apple.com/de/app/simplr/id1048913800"
+                                            href="https://apps.apple.com/at/app/simplr/id1048913800"
                                             target="_blank"
                                             rel="noopener noreferrer"
                                             className="hover:scale-103 transition-transform cursor-pointer"
@@ -106,7 +118,7 @@ const UeberMich = () => {
                                             <img src={appStoreBadge} alt="Download im App Store" className="h-9 w-auto" loading="lazy" />
                                         </a>
                                         <a
-                                            href="https://play.google.com/store/search?q=simplr&c=apps"
+                                            href="https://play.google.com/store/apps/details?id=com.markveys.dionera.simplr&hl=de"
                                             target="_blank"
                                             rel="noopener noreferrer"
                                             className="hover:scale-103 transition-transform cursor-pointer"

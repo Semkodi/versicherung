@@ -199,7 +199,7 @@ const SchadenMelden = () => {
             return;
         }
 
-        if (!name || !email || !telefon) return;
+        if (!name || !email) return;
 
         setWirdGesendet(true);
         setSendefehler(null);
@@ -216,7 +216,7 @@ const SchadenMelden = () => {
             betreff: betreff,
             name: name,
             email: email,
-            telefon: telefon,
+            telefon: telefon || undefined,
             policenNummer: policenNummer,
             schadensart: schadensartLabel,
             schadensdatum: schadensdatum,
@@ -612,12 +612,11 @@ const SchadenMelden = () => {
                                                             </div>
                                                         </div>
                                                         <div>
-                                                            <label className="block text-xs font-extrabold text-[#0a1930] uppercase tracking-wider mb-2">Telefonnummer</label>
+                                                            <label className="block text-xs font-extrabold text-[#0a1930] uppercase tracking-wider mb-2">Telefonnummer (optional)</label>
                                                             <div className="relative">
                                                                 <Phone className="w-4 h-4 text-gray-300 absolute left-4 top-1/2 -translate-y-1/2" />
                                                                 <input
                                                                     type="tel"
-                                                                    required
                                                                     value={telefon}
                                                                     onChange={(e) => setTelefon(e.target.value)}
                                                                     placeholder="z. B. 0176 1234567"
@@ -697,8 +696,8 @@ const SchadenMelden = () => {
                                             <button
                                                 type="button"
                                                 onClick={absenden}
-                                                disabled={!name || !email || !telefon || wirdGesendet}
-                                                className={`w-full sm:w-auto px-8 py-4 rounded-xl font-bold text-sm md:text-base flex items-center justify-center gap-2 shadow-lg transition-all ${name && email && telefon && !wirdGesendet
+                                                disabled={!name || !email || wirdGesendet}
+                                                className={`w-full sm:w-auto px-8 py-4 rounded-xl font-bold text-sm md:text-base flex items-center justify-center gap-2 shadow-lg transition-all ${name && email && !wirdGesendet
                                                         ? 'bg-red-500 hover:bg-red-600 text-white hover:-translate-y-0.5 cursor-pointer'
                                                         : 'bg-gray-200 text-gray-400 cursor-not-allowed'
                                                     }`}
@@ -743,7 +742,7 @@ const SchadenMelden = () => {
                                     <h4 className="font-extrabold text-sm text-[#0a1930] mb-2">So geht es jetzt weiter:</h4>
                                     <p className="text-xs text-[#718096] leading-relaxed font-normal space-y-1.5">
                                         <span className="block"><strong>1. Schadensprüfung:</strong> Sven Kegler prüft deine Angaben und alle Belege sorgfältig auf Vollständigkeit.</span>
-                                        <span className="block"><strong>2. Persönliche Rückmeldung:</strong> Du erhältst in der Regel innerhalb von <strong>24 bis 48 Stunden</strong> (an Werktagen zu unseren regulären Bürozeiten) eine persönliche Rückmeldung unter <span className="font-bold text-[#0a1930]">{telefon}</span>.</span>
+                                        <span className="block"><strong>2. Persönliche Rückmeldung:</strong> Du erhältst in der Regel innerhalb von <strong>24 bis 48 Stunden</strong> (an Werktagen zu unseren regulären Bürozeiten) eine persönliche Rückmeldung per E-Mail{telefon ? ` oder unter ${telefon}` : ''}.</span>
                                         <span className="block"><strong>3. Voller Maklerservice:</strong> Wir übernehmen den gesamten Schriftverkehr und die Regulierung mit der Versicherung für dich.</span>
                                     </p>
                                 </div>

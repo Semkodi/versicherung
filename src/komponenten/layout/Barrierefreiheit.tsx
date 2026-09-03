@@ -55,7 +55,11 @@ const Barrierefreiheit = () => {
                     >
                         <div className="flex justify-between items-center mb-6">
                             <h3 className="text-white font-bold">Barrierefreiheit</h3>
-                            <button onClick={() => setOffen(false)} className="text-white/40 hover:text-white cursor-pointer">
+                            <button 
+                                onClick={() => setOffen(false)} 
+                                className="text-white/40 hover:text-white cursor-pointer"
+                                aria-label="Barrierefreiheit-Menü schließen"
+                            >
                                 <X className="w-5 h-5" />
                             </button>
                         </div>

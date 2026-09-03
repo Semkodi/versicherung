@@ -125,7 +125,7 @@ if ($hatTermin) {
         if (stripos($terminArt, 'Video') !== false) {
             $eventOrt = "Online-Videoberatung (Teams / Zoom)";
         } elseif (stripos($terminArt, 'Vor Ort') !== false || stripos($terminArt, 'Persönlich') !== false) {
-            $eventOrt = "Simply Switch Büro, Kirchstraße 10, 65627 Elbtal";
+            $eventOrt = "Persönliche Abstimmung / Vor Ort nach Vereinbarung";
         }
 
         $eventBeschreibung = "Kunde: {$name}\n";
@@ -372,6 +372,15 @@ if (!empty($email) && filter_var($email, FILTER_VALIDATE_EMAIL) && stripos($emai
         </div>";
     }
 
+    $kundenTarifBoxHtml = "";
+    if (stripos($kategorie, 'Tarif-Rechner') !== false) {
+        $kundenTarifBoxHtml = "
+        <div style='background-color: #f0f7ff; border: 1px solid #bae6fd; border-radius: 10px; padding: 16px; margin: 18px 0;'>
+            <div style='font-size: 14px; font-weight: 700; color: #0253ee; margin-bottom: 6px;'>🎯 Deine berechneten Eckdaten aus dem Tarif-Rechner:</div>
+            <div style='font-size: 13px; color: #334155; line-height: 1.6; white-space: pre-line;'>" . nl2br(htmlspecialchars($nachricht, ENT_QUOTES, 'UTF-8')) . "</div>
+        </div>";
+    }
+
     $kundenHtml = "
     <!DOCTYPE html>
     <html lang='de'>
@@ -411,14 +420,15 @@ if (!empty($email) && filter_var($email, FILTER_VALIDATE_EMAIL) && stripos($emai
                     </p>
                     
                     {$kundenTerminBoxHtml}
+                    {$kundenTarifBoxHtml}
 
                     <p style='font-size: 14px; line-height: 1.65; color: #475569; margin: 0 0 16px 0;'>
                         <strong style='color: #0a1930;'>Wie geht es jetzt weiter?</strong><br>
-                        Ich prüfe dein Anliegen persönlich und melde mich in der Regel innerhalb von <strong>24 bis 48 Stunden</strong> (an Werktagen zu unseren regulären Bürozeiten) bei dir zurück.
+                        Ich prüfe deine Konfiguration persönlich und ermittle die passgenauen Tarife aus unserem neutralen Maklervergleich. Du erhältst dein individuelles Auswertungsangebot in der Regel innerhalb von <strong>24 bis 48 Stunden</strong> direkt per E-Mail.
                     </p>
 
                     <p style='font-size: 14px; line-height: 1.65; color: #475569; margin: 0 0 16px 0;'>
-                        Sollte es sich um ein besonders dringendes Anliegen handeln oder du eine eilige Rückfrage haben, erreichst du mich auch jederzeit direkt telefonisch oder per WhatsApp unter <a href='tel:015127042547' style='color: #0253ee; font-weight: 700; text-decoration: none;'>0151 27042547</a>.
+                        Solltest du vorab eine dringende Ergänzung oder Frage haben, antworte einfach direkt auf diese E-Mail.
                     </p>
 
                     <div style='margin-top: 24px; padding-top: 18px; border-top: 1px solid #f1f5f9; font-size: 14px; color: #334155;'>

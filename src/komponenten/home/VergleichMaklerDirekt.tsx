@@ -102,9 +102,14 @@ export const VergleichMaklerDirekt: React.FC = () => {
                     </p>
                 </div>
 
+                {/* Mobiler Wischhinweis */}
+                <div className="md:hidden flex items-center justify-end gap-1.5 text-xs text-[#718096] mb-2 font-medium">
+                    <span>← Tabelle seitlich wischen →</span>
+                </div>
+
                 {/* ─── BREITE TABELLE FÜR DIREKTVERGLEICH ─── */}
                 <div className="mb-28 overflow-x-auto shadow-sm rounded-3xl border border-gray-200 bg-white">
-                    <table className="w-full text-left border-collapse min-w-[900px]">
+                    <table className="w-full text-left border-collapse min-w-[760px]">
                         <thead>
                             <tr className="border-b-2 border-gray-300 bg-white">
                                 <th className="py-6 px-8 font-black text-[#0a1930] text-base md:text-lg uppercase tracking-wider w-1/4">
@@ -116,15 +121,10 @@ export const VergleichMaklerDirekt: React.FC = () => {
                                         <span>Anonyme Online-Portale</span>
                                     </div>
                                 </th>
-                                <th className="py-6 px-8 font-black text-[#0a1930] text-lg md:text-xl w-3/8 bg-[#1e5adb]/10 text-[#1e5adb] relative">
-                                    <div className="flex items-center justify-between">
-                                        <div className="flex items-center gap-3">
-                                            <CheckCircle2 className="w-6 h-6 text-[#1e5adb]" />
-                                            <span>Simply Switch (Sven Kegler)</span>
-                                        </div>
-                                        <span className="text-xs bg-[#1e5adb] text-white font-extrabold uppercase px-3 py-1 rounded-full shadow-sm">
-                                            Empfehlung
-                                        </span>
+                                <th className="py-6 px-8 font-black text-[#0a1930] text-lg md:text-xl w-3/8 bg-[#1e5adb]/10 text-[#1e5adb] border-t-2 border-[#1e5adb]">
+                                    <div className="flex items-center gap-3">
+                                        <CheckCircle2 className="w-6 h-6 text-[#1e5adb]" />
+                                        <span>Simply Switch (Sven Kegler)</span>
                                     </div>
                                 </th>
                             </tr>

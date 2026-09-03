@@ -15,6 +15,9 @@ import {
     Bewertungen,
     VertrauensLeiste
 } from '@/komponenten/home';
+import { TimelineWerdegang } from '@/komponenten/ueber-uns/TimelineWerdegang';
+import { MaklerVergleichNeutral } from '@/komponenten/ueber-uns/MaklerVergleichNeutral';
+import { TransparenzKostenfrei } from '@/komponenten/ueber-uns/TransparenzKostenfrei';
 import { KontaktBereich } from '@/komponenten/kontakt';
 import ueberUnsHeroImg from '@/assets/bilder/013.webp';
 
@@ -59,7 +62,7 @@ const WERTE = [
     {
         icon: Smartphone,
         titel: "Digital & Immer nah",
-        text: "Moderne simplr App für Verträge, Dokumente und Schadensmeldungen im Hosentaschenformat – kombiniert mit persönlicher Erreichbarkeit per Telefon, WhatsApp oder Video-Call."
+        text: "Moderne simplr App für Verträge, Dokumente und Schadensmeldungen im Hosentaschenformat – kombiniert mit persönlicher Online-Beratung per Video-Call oder E-Mail."
     },
     {
         icon: TrendingUp,
@@ -119,6 +122,15 @@ const UeberUns: React.FC = () => {
             <section id="ueber-mich" className="py-12 bg-white">
                 <UeberMich />
             </section>
+
+            {/* ─── WERDEGANG & STORY (TIMELINE) ─── */}
+            <TimelineWerdegang />
+
+            {/* ─── NEUTRALER 3-WEGE-VERGLEICH: MAKLER VS. VERTRETER VS. PORTAL ─── */}
+            <MaklerVergleichNeutral />
+
+            {/* ─── TRANSPARENZ: 100% KOSTENFREI & VEMA-GENOSSENSCHAFT ─── */}
+            <TransparenzKostenfrei />
 
             {/* ─── UNSERE PHILOSOPHIE & WERTE ─── */}
             <section id="philosophie" className="py-24 bg-[#f8f9fc] border-y border-[#e2e8f0]">
