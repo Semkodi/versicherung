@@ -57,6 +57,20 @@ const Datenschutz = () => {
                     <section>
                         <h2 className="text-2xl font-bold text-text-haupt mb-4 border-b pb-2">2. Allgemeine Hinweise und Pflichtinformationen</h2>
 
+                        <h3 className="text-xl font-bold text-text-haupt mt-6 mb-3">Verantwortliche Stelle</h3>
+                        <p className="leading-relaxed">
+                            Verantwortlich für die Datenverarbeitung auf dieser Website ist:<br /><br />
+                            simply switch Sven Kegler Versicherungsmakler<br />
+                            Kirchstraße 10<br />
+                            65627 Elbtal<br />
+                            Telefon: 06436 2869917<br />
+                            Mobil / WhatsApp: 0151 27042547<br />
+                            E-Mail: <a href="mailto:kegler@simply-switch.de" className="text-marke-primaer hover:underline">kegler@simply-switch.de</a>
+                        </p>
+                        <p className="leading-relaxed mt-4">
+                            Verantwortliche Stelle ist die natürliche oder juristische Person, die allein oder gemeinsam mit anderen über die Zwecke und Mittel der Verarbeitung von personenbezogenen Daten entscheidet. Ein Datenschutzbeauftragter ist gesetzlich nicht bestellt.
+                        </p>
+
                         <h3 className="text-xl font-bold text-text-haupt mt-6 mb-3">Datenschutz</h3>
                         <p className="leading-relaxed">
                             Die Betreiber dieser Seiten nehmen den Schutz Ihrer persönlichen Daten sehr ernst. Wir behandeln Ihre personenbezogenen Daten vertraulich und entsprechend der gesetzlichen Datenschutzvorschriften sowie dieser Datenschutzerklärung. Wenn Sie diese Website benutzen, werden verschiedene personenbezogene Daten erhoben. Wir weisen darauf hin, dass die Datenübertragung im Internet Sicherheitslücken aufweisen kann.
@@ -91,6 +105,14 @@ const Datenschutz = () => {
                         <p className="leading-relaxed">
                             Sie haben im Rahmen der geltenden gesetzlichen Bestimmungen jederzeit das Recht auf unentgeltliche Auskunft über Ihre gespeicherten Daten. Zudem haben Sie unter bestimmten Umständen (z.B. Bestreitung der Richtigkeit) das Recht, die Einschränkung der Datenverarbeitung zu verlangen.
                         </p>
+
+                        <h3 className="text-xl font-bold text-text-haupt mt-6 mb-3">Speicherdauer</h3>
+                        <p className="leading-relaxed">
+                            Soweit innerhalb dieser Datenschutzerklärung keine speziellere Speicherdauer genannt wird, verbleiben Ihre personenbezogenen Daten bei uns, bis der Zweck für die Datenverarbeitung entfällt. Wenn Sie ein berechtigtes Löschersuchen geltend machen oder eine Einwilligung zur Datenverarbeitung widerrufen, werden Ihre Daten gelöscht, sofern wir keine anderen rechtlich zulässigen Gründe für die Speicherung Ihrer personenbezogenen Daten haben; im letztgenannten Fall erfolgt die Löschung nach Fortfall dieser Gründe.
+                        </p>
+                        <p className="leading-relaxed mt-4">
+                            Anfragen über unsere Formulare, per E-Mail, Telefon oder Chatbot speichern wir, bis Ihr Anliegen abschließend bearbeitet ist und keine Anschlussfragen mehr zu erwarten sind. Kommt ein Beratungs- oder Maklervertrag zustande, richtet sich die Aufbewahrung nach den gesetzlichen Aufbewahrungsfristen (insbesondere aus Handels- und Steuerrecht, in der Regel 6 bis 10 Jahre). Server-Logfiles werden für maximal 30 Tage gespeichert und anschließend gelöscht.
+                        </p>
                     </section>
 
 
@@ -112,6 +134,11 @@ const Datenschutz = () => {
                             Wenn Sie uns per Kontaktformular, Terminanfrage, Rückrufwunsch oder Schadensmelder Informationen zukommen lassen, werden Ihre Angaben inklusive der von Ihnen angegebenen Kontaktdaten und etwaig hochgeladener Dokumente oder Fotos (z.B. Schadensfotos, Versicherungsscheine) zwecks Bearbeitung der Anfrage und für den Fall von Anschlussfragen bei uns gespeichert und verarbeitet (Art. 6 Abs. 1 lit. a und lit. b DSGVO). Hochgeladene Dateien werden verschlüsselt übertragen und ausschließlich zur Regulierung bzw. Antragsprüfung verwendet. Wir geben diese Daten nicht ohne Ihre Einwilligung an unbefugte Dritte weiter.
                         </p>
 
+                        <h3 className="text-xl font-bold text-text-haupt mt-6 mb-3">E-Mail-Versand und Kalenderdatei (.ics)</h3>
+                        <p className="leading-relaxed">
+                            Die über unsere Formulare, den Schadensmelder oder den Chatbot übermittelten Angaben werden über ein Skript auf unserem Server (Raidboxes) verarbeitet und per E-Mail an uns weitergeleitet. Zusätzlich wird eine automatische Eingangsbestätigung an die von Ihnen angegebene E-Mail-Adresse gesendet. Haben Sie einen Wunschtermin oder ein Zeitfenster angegeben, erzeugen wir daraus eine Kalenderdatei im Format .ics (nach RFC 5545), die der E-Mail beigefügt wird, damit Sie den Termin mit einem Klick in Ihren Kalender übernehmen können. Diese Kalenderdatei enthält die von Ihnen gemachten Terminangaben (z.B. Name, Kontaktdaten, Terminart, Zeitfenster, Notizen). Rechtsgrundlage ist Art. 6 Abs. 1 lit. a und lit. b DSGVO.
+                        </p>
+
                         <h3 className="text-xl font-bold text-text-haupt mt-6 mb-3">Online-Terminvereinbarung via Calendly</h3>
                         <p className="leading-relaxed">
                             Für die Buchung von Beratungsterminen bieten wir auf unserer Website neben unserem Formular auch die Einbindung des Dienstes Calendly an. Anbieter ist die Calendly LLC, 271 17th St NW, 10th Floor, Atlanta, Georgia 30363, USA. Wenn Sie einen Termin über Calendly auswählen und buchen, werden die von Ihnen eingegebenen Daten (z.B. Name, E-Mail-Adresse, Telefonnummer, Wunschtermin) zur Durchführung der Terminbuchung an Calendly übermittelt und dort verarbeitet. Die Datenübertragung in die USA wird auf die Standardvertragsklauseln der EU-Kommission bzw. das Data Privacy Framework gestützt. Die Nutzung erfolgt auf Grundlage von Art. 6 Abs. 1 lit. b DSGVO (Terminvereinbarung im Rahmen vorvertraglicher Maßnahmen).
@@ -131,7 +158,19 @@ const Datenschutz = () => {
                         <p className="leading-relaxed">
                             Videos auf dieser Website werden lokal von unserem eigenen Server ausgeliefert. Es findet keine Einbindung von Drittanbieter-Videoportalen (z.B. YouTube oder Vimeo) statt, sodass beim Abspielen keine Verbindung zu externen Servern aufgebaut wird.
                         </p>
+
+                        <h3 className="text-xl font-bold text-text-haupt mt-6 mb-3">Empfänger der Daten und Auftragsverarbeitung</h3>
+                        <p className="leading-relaxed">
+                            Eine Weitergabe Ihrer Daten erfolgt nur, wenn dies zur Bearbeitung Ihres Anliegens erforderlich ist, Sie eingewilligt haben oder wir gesetzlich dazu verpflichtet sind. Zur Vermittlung und Betreuung von Versicherungsverträgen geben wir die dafür erforderlichen Daten an die jeweils betroffenen Versicherungsunternehmen sowie an die für die Abwicklung eingebundene Maklergenossenschaft VEMA eG weiter.
+                        </p>
+                        <p className="leading-relaxed mt-4">
+                            Für den technischen Betrieb der Website setzen wir Dienstleister als Auftragsverarbeiter (Art. 28 DSGVO) ein, insbesondere die Raidboxes GmbH für Hosting und E-Mail-Verarbeitung. Bei der optionalen Online-Terminbuchung über Calendly ist die Calendly LLC verantwortlich bzw. Auftragsverarbeiter für die dort eingegebenen Daten. Mit diesen Dienstleistern bestehen Auftragsverarbeitungsverträge.
+                        </p>
                     </section>
+
+                    <p className="text-sm text-gray-500 pt-4 border-t">
+                        Stand dieser Datenschutzerklärung: September 2026
+                    </p>
 
                 </div>
             </div>

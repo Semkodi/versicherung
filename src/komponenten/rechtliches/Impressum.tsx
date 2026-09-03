@@ -28,7 +28,8 @@ const Impressum = () => {
                     </p>
 
                     <p className="mb-8">
-                        <strong>Telefon:</strong> 064362869917<br />
+                        <strong>Telefon:</strong> 06436 2869917<br />
+                        <strong>Mobil / WhatsApp:</strong> 0151 27042547<br />
                         <strong>E-Mail:</strong> <a href="mailto:kegler@simply-switch.de" className="text-marke-primaer hover:underline">kegler@simply-switch.de</a>
                     </p>
 
@@ -77,6 +78,17 @@ const Impressum = () => {
                         Zugelassener Versicherungsmakler mit Erlaubnis nach § 34d Abs. 1 Z. 2 GewO mit der Registernummer D-YKID-VFNYI-97
                     </p>
 
+                    <h3 className="text-xl font-bold text-text-haupt mt-8 mb-4">Beteiligungen gemäß § 15 Abs. 1 Nr. 3 und 4 VersVermV</h3>
+                    <p className="mb-6">
+                        Wir halten weder direkt noch indirekt eine Beteiligung von mehr als 10 % an den Stimmrechten oder am Kapital eines Versicherungsunternehmens.<br /><br />
+                        Kein Versicherungsunternehmen oder dessen Mutterunternehmen hält direkt oder indirekt eine Beteiligung von mehr als 10 % an den Stimmrechten oder am Kapital unseres Unternehmens.
+                    </p>
+
+                    <h3 className="text-xl font-bold text-text-haupt mt-8 mb-4">Beratungs- und Vergütungsgrundlage</h3>
+                    <p className="mb-6">
+                        Wir beraten als von Versicherungsunternehmen unabhängige Versicherungsmakler und werden für die Vermittlung und Betreuung von Versicherungsverträgen von den Versicherungsunternehmen auf Grundlage einer im Versicherungsbeitrag einkalkulierten Courtage vergütet. Eine gesonderte Vergütung durch den Kunden erfolgt nur, wenn dies ausdrücklich und schriftlich vereinbart wurde (Honorarvereinbarung).
+                    </p>
+
                     <p className="mb-6">
                         <strong>Behörde für die Erlaubnis und Aufsicht nach § 34c Abs. 1 GewO:</strong><br />
                         Kreisverwaltung Limburg – Weilburg<br />
@@ -105,7 +117,7 @@ const Impressum = () => {
                         simply switch Sven Kegler Versicherungsmakler<br />
                         Kirchstraße 10<br />
                         65627 Elbtal<br />
-                        Telefon: 064362869917<br />
+                        Telefon: 06436 2869917<br />
                         E-Mail: <a href="mailto:kegler@simply-switch.de" className="text-marke-primaer hover:underline">kegler@simply-switch.de</a>
                     </p>
                     <p className="mb-6">
@@ -118,19 +130,32 @@ const Impressum = () => {
                         Glockengießerwall 2, 20095 Hamburg
                     </p>
 
-                    <h3 className="text-xl font-bold text-text-haupt mt-8 mb-4">Haftung für Inhalte und Links</h3>
+                    <h3 className="text-xl font-bold text-text-haupt mt-8 mb-4">Berufsrechtliche Regelungen</h3>
                     <p className="mb-6">
-                        <strong>1. Inhalt des Onlineangebotes</strong><br />
-                        Der Autor übernimmt keinerlei Gewähr für die Aktualität, Korrektheit, Vollständigkeit oder Qualität der bereitgestellten Informationen. Haftungsansprüche, die durch die Nutzung der dargebotenen Informationen verursacht wurden, sind grundsätzlich ausgeschlossen, sofern seitens des Autors kein vorsätzliches oder grob fahrlässiges Verschulden vorliegt.
-                    </p>
-                    <p className="mb-6">
-                        <strong>2. Verweise und Links</strong><br />
-                        Bei direkten oder indirekten Verweisen auf fremde Webseiten haftet der Autor nur, wenn er von den Inhalten gesetzwidriger Natur Kenntnis hat und es technisch möglich und zumutbar wäre, die Nutzung zu verhindern.
+                        Es gelten insbesondere folgende berufsrechtliche Regelungen:<br />
+                        &bull; § 34d Gewerbeordnung (GewO)<br />
+                        &bull; §§ 59 bis 68 Gesetz über den Versicherungsvertrag (VVG)<br />
+                        &bull; Verordnung über die Versicherungsvermittlung und -beratung (VersVermV)<br />
+                        &bull; §§ 11 bis 11b Gewerbeordnung (GewO)<br /><br />
+                        Die berufsrechtlichen Regelungen können über die vom Bundesministerium der Justiz betriebene Website <a href="https://www.gesetze-im-internet.de" target="_blank" rel="noopener noreferrer" className="text-marke-primaer hover:underline">www.gesetze-im-internet.de</a> eingesehen werden.
                     </p>
 
-                    <h3 className="text-xl font-bold text-text-haupt mt-8 mb-4">Urheber- und Kennzeichenrecht</h3>
+                    <h3 className="text-xl font-bold text-text-haupt mt-8 mb-4">Haftung für Inhalte</h3>
                     <p className="mb-6">
-                        Das Copyright für veröffentlichte, vom Autor selbst erstellte Objekte bleibt allein beim Autor der Seiten. Eine Vervielfältigung oder Verwendung solcher Elemente in anderen Publikationen ist ohne ausdrückliche Zustimmung nicht gestattet.
+                        Als Diensteanbieter sind wir gemäß § 7 Abs. 1 DDG für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 DDG sind wir als Diensteanbieter jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen. Verpflichtungen zur Entfernung oder Sperrung der Nutzung von Informationen nach den allgemeinen Gesetzen bleiben hiervon unberührt. Eine diesbezügliche Haftung ist jedoch erst ab dem Zeitpunkt der Kenntnis einer konkreten Rechtsverletzung möglich. Bei Bekanntwerden von entsprechenden Rechtsverletzungen werden wir diese Inhalte umgehend entfernen.
+                    </p>
+
+                    <h3 className="text-xl font-bold text-text-haupt mt-8 mb-4">Haftung für Links</h3>
+                    <p className="mb-6">
+                        Unser Angebot enthält Links zu externen Websites Dritter, auf deren Inhalte wir keinen Einfluss haben. Deshalb können wir für diese fremden Inhalte auch keine Gewähr übernehmen. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber der Seiten verantwortlich. Die verlinkten Seiten wurden zum Zeitpunkt der Verlinkung auf mögliche Rechtsverstöße überprüft. Rechtswidrige Inhalte waren zum Zeitpunkt der Verlinkung nicht erkennbar. Eine permanente inhaltliche Kontrolle der verlinkten Seiten ist jedoch ohne konkrete Anhaltspunkte einer Rechtsverletzung nicht zumutbar. Bei Bekanntwerden von Rechtsverletzungen werden wir derartige Links umgehend entfernen.
+                    </p>
+
+                    <h3 className="text-xl font-bold text-text-haupt mt-8 mb-4">Urheberrecht</h3>
+                    <p className="mb-6">
+                        Die durch simply switch Sven Kegler Versicherungsmakler erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen Urheberrecht. Die Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechts bedürfen der vorherigen schriftlichen Zustimmung. Downloads und Kopien dieser Seite sind nur für den privaten, nicht kommerziellen Gebrauch gestattet.
+                    </p>
+                    <p className="mb-6">
+                        Soweit die Inhalte auf dieser Seite nicht von uns erstellt wurden, werden die Urheberrechte Dritter beachtet und als solche gekennzeichnet. Sollten Sie dennoch auf eine Urheberrechtsverletzung aufmerksam werden, bitten wir um einen entsprechenden Hinweis. Bei Bekanntwerden von Rechtsverletzungen werden wir derartige Inhalte umgehend entfernen.
                     </p>
 
                     <h3 className="text-xl font-bold text-text-haupt mt-8 mb-4">Nachhaltigkeitsrisiken (ESG)</h3>
