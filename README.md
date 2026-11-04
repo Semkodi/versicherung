@@ -1,200 +1,48 @@
-# 🚀 Simply Switch – Digitale Versicherungsplattform
+# 🚀 simply switch — Digitale Makler- & Vergleichsplattform
 
-![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/TailwindCSS-3.4-06B6D4?logo=tailwindcss&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-7-646CFF?logo=vite&logoColor=white)
-![Supabase](https://img.shields.io/badge/Supabase-2-3ECF8E?logo=supabase&logoColor=white)
-![Framer Motion](https://img.shields.io/badge/Framer_Motion-Latest-0055FF)
+[![Live Production](https://img.shields.io/badge/🌐_Live_Plattform-simply--switch.de-d4a373?style=for-the-badge)](https://simply-switch.de)
+[![Entwickler](https://img.shields.io/badge/Entwickler-Semir_Borogovac-27c93f?style=for-the-badge&logo=github)](https://semirborogovac.de)
+[![IHK Abschluss](https://img.shields.io/badge/IHK_Koblenz-FIAE_Januar_2027-blue?style=for-the-badge)](https://semirborogovac.de)
+[![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 
-Moderne Versicherungsplattform für Privatkunden, Gewerbekunden und Beamte.
-
-🌐 **Live-Demo:** https://semkodi.github.io/versicherung
-
-Entwickelt von **Semir Borogovac** als praxisnahes Webprojekt für den Versicherungsmakler **Sven Kegler**.
-
-## 🖼️ Projektvorschau
-
-![](screenshots/startseite.png)
-
-## 📊 Projektumfang
-
-- 5 Hauptseiten
-- Interaktive Bedarfsanalyse
-- Kontakt- und Schadensformulare
-- Responsive Design
-- Moderne React-Architektur
-- GitHub Pages Deployment
-
-## 📖 Projektübersicht
-
-Simply Switch unterstützt Interessenten dabei, ihren Versicherungsbedarf digital zu analysieren, Schäden zu melden und unkompliziert Kontakt zu einem Versicherungsexperten aufzunehmen.
-
-## 📸 Screenshots
-
-### BedarfsRadar
-
-Interaktive Analyse des individuellen Versicherungsbedarfs.
-
-![](screenshots/bedarfsradar.png)
-
-### Selbstständige
-
-Informationsbereich für Selbstständige und Unternehmer.
-
-![](screenshots/selbststaendige.png)
-
-### Schadensmeldung
-
-Digitale Meldung und Weiterleitung von Schadensfällen.
-
-![](screenshots/schadenmeldung.png)
-
-### Kontaktformular
-
-Direkte Kontaktaufnahme mit dem Versicherungsmakler.
-
-![](screenshots/kontaktformular.png)
-
-## 🤝 Praxisbezug
-
-Dieses Projekt wurde nicht als Tutorial oder Lernprojekt erstellt, sondern zur Umsetzung realer Anforderungen eines Versicherungsmaklers entwickelt.
+> **simply switch** ist eine moderne, hochgradig barrierefreie B2C-Fintech- und Maklerplattform für den unabhängigen Versicherungsmakler **Sven Kegler**. Entwickelt mit Fokus auf Konvertierung, interaktive Bedarfsanalyse, strukturierte Schadenmeldungen und responsive Performance.
 
 ---
 
-## ✨ Features
+## 📸 Plattformvorschau
 
-- 🏠 Startseite mit Hero-Bereich, Zielgruppen, Bewertungen und FAQ
-- 👥 Privatkundenbereich
-- 🎖️ Beamtenbereich
-- 💼 Gewerbekundenbereich
-- 📊 Interaktives Bedarfs-Radar
-- 📬 Kontaktformular
-- ⚠️ Schadensmeldung
-- 📱 Vollständig responsives Design
-- ♿ Barrierefreiheitsfunktionen
-- 🍪 Cookie-Consent
+![simply switch Plattform](screenshots/startseite.png)
 
 ---
 
-## 🛠 Tech-Stack
+## ✨ Kernfunktionen & Architektur
+
+- 🎯 **Interaktiver Tarif- & Bedarfsrechner:** Dynamische State-Machine zur schnellen Ermittlung von Versicherungslücken und Einsparpotenzialen.
+- ⚡ **4-Schritte-Schadensmelder mit Beleg-Upload:** Geführter Schadensmeldungs-Wizard mit Client-seitiger Bildkomprimierung und strukturierter Vorab-Validierung.
+- 📱 **Mobile-First & Barrierefreiheit (WCAG 2.1):** Durchgängig touch-optimierte Bedienung, semantisches HTML5, screenreader-optimierte Formulare und Kontraststärken.
+- 🔒 **Makler-Transparenz & Simplr-Integration:** Direkte Kundenportal-Anbindung für Kunden zur digitalen Vertragsverwaltung.
+- 📬 **Sicherer Lead- & Angebotsfunnel:** PHP-Mailservice-Integration mit CSRF- und Spam-Schutz.
+
+---
+
+## 🛠️ Tech Stack
 
 | Bereich | Technologie |
-|----------|------------|
-| Frontend | React |
-| Sprache | TypeScript |
-| Styling | Tailwind CSS |
-| Routing | React Router |
-| Animationen | Framer Motion |
-| Backend Services | Supabase (geplant) |
-| Build Tool | Vite |
-| Deployment | GitHub Pages |
+| :--- | :--- |
+| **Frontend Framework** | React 19, TypeScript, Vite 6 |
+| **Styling & Animation** | Tailwind CSS, Framer Motion, CSS Variables |
+| **State Management** | React Hooks, Zustand |
+| **Icons & Media** | Lucide React, WebP Asset Pipeline |
+| **Deployment** | Apache / Nginx Webhosting, SSL & HTTP/2 |
 
 ---
 
-## 🏗️ Architektur
+## 👨‍💻 Entwickler & Urheberschaft
 
-```text
-Benutzer
-    │
-    ▼
-React Frontend
-    │
-    ▼
-React Router
-    │
-    ├── Startseite
-    ├── Privatkunden
-    ├── Gewerbekunden
-    ├── Beamte
-    ├── BedarfsRadar
-    ├── Kontakt
-    └── Schadensmeldung
-```
-
----
-
-## ⚡ Herausforderungen
-
-Die größte Herausforderung war die Entwicklung einer skalierbaren Struktur für mehrere Zielgruppen (Privatkunden, Beamte und Selbstständige), ohne dabei die Benutzerfreundlichkeit zu verlieren.
-
-Zusätzlich mussten Routing, Deployment und Formularlogik sauber miteinander integriert werden.
-
----
-
-## 📚 Lessons Learned
-
-Während der Entwicklung habe ich meine Kenntnisse in React, TypeScript, Responsive Design und modernen Frontend-Architekturen deutlich erweitert.
-
-Besonders wertvoll waren:
-
-- Strukturierung größerer React-Projekte
-- React-Komponentenarchitektur
-- TypeScript
-- React Router
-- Responsive Webdesign
-- Deployment-Prozesse
-- Git und GitHub Workflows
-- Zusammenarbeit mit einem realen Auftraggeber
-
----
-
-## 🚀 Lokale Entwicklung
-
-```bash
-git clone https://github.com/Semkodi/versicherung.git
-cd versicherung
-npm install
-npm run dev
-```
-
----
-
-## 📁 Projektstruktur & Architektur-Features
-
-Dieses Projekt folgt einer modularisierten **React Enterprise-Architektur**:
-- **Pfad-Aliase (`@/*`)**: Absolute Imports zeigen direkt auf das `src/`-Verzeichnis (konfiguriert in `tsconfig` & `vite.config`).
-- **Barrel Exports (`index.ts`)**: Bündelung und Re-Export von Komponenten zur Vermeidung von Import-Wüsten.
-- **Zentralisiertes CSS**: Alle Styles liegen sauber gekapselt in `src/styles/`.
-
-```text
-src/
-├── assets/                  # Lokale Medien (Bilder & Icons)
-├── komponenten/             # Modulare UI-Komponenten
-│   ├── home/                # Startseiten-Sektionen (mit index.ts)
-│   ├── kontakt/             # Kontakt-Formular (mit index.ts)
-│   ├── layout/              # Navigationsleiste, Fusszeile, Preloader etc. (mit index.ts)
-│   ├── rechner/             # Rechner & BedarfsRadar (mit index.ts)
-│   ├── rechtliches/         # Impressum, Datenschutz, Cookies (mit index.ts)
-│   └── ui/                  # Chatbot-Komponente
-├── seiten/                  # Hauptseiten (Startseite, Beamte etc. mit index.ts)
-├── lib/                     # Supabase & Konfigurationen
-└── styles/                  # Konsolidierte CSS-Dateien (index.css etc.)
-```
-
----
-
-## 🔮 Weiterentwicklung
-
-Geplante Erweiterungen:
-
-- Terminbuchung
-- Erweiterte Bedarfsanalyse
-- Kundenportal
-- Dokumentenverwaltung
-
----
-
-## 👨‍💻 Entwickler
-
-**Semir Borogovac**
-
-Umschulung zum Fachinformatiker für Anwendungsentwicklung (FIAE)
-
----
-
-## 🤝 Projektpartner
-
-**Sven Kegler**
-
-Versicherungsmakler
+Entwickelt von **Semir Borogovac** als produktives Webprojekt.
+- 🎓 **Profil:** Fachinformatiker für Anwendungsentwicklung (IHK Koblenz, Abschluss Januar 2027)
+- 📍 **Standort:** Limburg an der Lahn (Hessen) & Remote
+- 🌐 **Portfolio:** [semirborogovac.de](https://semirborogovac.de)
+- ✉️ **Kontakt:** [borogovacsemir@gmail.com](mailto:borogovacsemir@gmail.com)
