@@ -18,53 +18,53 @@ export type BotFlowUserData = {
     channel: string;
 };
 
-const askEmailText = 'Wie lautet deine E-Mail-Adresse für die Auswertung und Unterlagen?';
+const askEmailText = 'Und für Rückfragen oder WhatsApp: Wie lautet deine E-Mail-Adresse?';
 
 export const botFlow = {
     welcome: {
-        text: 'Hallo! Ich bin dein digitaler Simply Switch Assistent. 👋 Wie kann ich dir heute weiterhelfen?',
-        options: ['Beamtenversicherung', 'Private Vorsorge & Schutz', 'Schaden online melden', 'Allgemeine Frage'] as const
+        text: 'Hallo! Ich bin dein Simply Switch Assistent. 👋 Wie kann ich dir heute helfen?',
+        options: ['Beamtenversicherung', 'Private Versicherung', 'Existenzgründer / Selbstständig', 'Allgemeine Frage'] as const
     },
     categoryResponses: {
         Beamtenversicherung: {
-            text: 'Hervorragend! In welchem Beamtenstatus befindest du dich aktuell?',
-            options: ['Anwärter / Referendar', 'Beamter auf Probe / Lebenszeit', 'Beihilfe & Heilfürsorge'] as const,
+            text: 'Hervorragend! In welchem Status befindest du dich aktuell?',
+            options: ['Anwärter / Referendar', 'Beamter auf Probe', 'Beamter auf Lebenszeit'] as const,
             nextStep: 'chooseCategoryDetail' as ChatStepValue
         },
-        'Private Vorsorge & Schutz': {
-            text: 'Sehr gerne! Welcher Bereich steht bei dir im Fokus?',
-            options: ['Private Krankenversicherung (PKV)', 'Berufsunfähigkeit (BU)', 'Haftpflicht & Hausrat'] as const,
+        'Private Versicherung': {
+            text: 'Super! Welche Art von Versicherung interessiert dich?',
+            options: ['Haus & Haftpflicht', 'Krankenversicherung', 'Rentenversicherung'] as const,
             nextStep: 'chooseCategoryDetail' as ChatStepValue
         },
-        'Schaden online melden': {
-            text: 'Einen Schaden kannst du bei uns rund um die Uhr direkt online inklusive Fotoupload einreichen. Möchtest du direkt zum Online-Schadensmelder oder eine Nachricht hinterlassen?',
-            options: ['Zum 24/7 Schadensmelder', 'Nachricht an Sven Kegler'] as const,
+        'Existenzgründer / Selbstständig': {
+            text: 'Klasse! Startest du gerade erst durch oder bist du bereits länger selbstständig?',
+            options: ['Gerade in Gründung', 'Bereits selbstständig'] as const,
             nextStep: 'chooseCategoryDetail' as ChatStepValue
         },
         'Allgemeine Frage': {
-            text: 'Kein Problem! Worum geht es bei deiner Frage?',
-            options: ['Tarif- & Beitragsvergleich', 'Digitale Vertragsmappe (simplr)', 'Termin vereinbaren'] as const,
+            text: 'Kein Problem. Worum geht es bei deiner Frage? Wähle am besten einen passenden Bereich aus.',
+            options: ['Beratung', 'Schadensfall', 'Tarifwechsel'] as const,
             nextStep: 'chooseCategoryDetail' as ChatStepValue
         }
     } as Record<string, { text: string; options: readonly string[]; nextStep: ChatStepValue }> ,
     askName: 'Verstanden. Wie dürfen wir dich nennen? (Vor- und Nachname)',
     askEmail: askEmailText,
-    askPhone: 'Wie lautet deine Telefonnummer? (optional)',
+    askPhone: 'Und für Rückfragen oder WhatsApp: Wie lautet deine Telefonnummer?',
     contactMethod: {
-        text: 'Wie möchtest du am liebsten beraten werden?',
-        options: ['Online-Video (Teams/Zoom)', 'E-Mail', 'Telefonisch (optional)'] as const
+        text: 'Wie möchtest du das Beratungsgespräch am liebsten führen?',
+        options: ['WhatsApp', 'Video-Call', 'Telefonisch', 'Persönlich'] as const
     },
     confirmSendOptions: ['Ja, Anfrage senden', 'Daten korrigieren'] as const,
-    askNameAfterDetails: 'Perfekt. Um dein Anliegen optimal vorzubereiten: Wie dürfen wir dich nennen? (Vor- und Nachname)',
+    askNameAfterDetails: 'Perfekt. Um den Termin optimal vorzubereiten: Wie dürfen wir dich nennen? (Vor- und Nachname)',
     invalidSelection: 'Ich habe die Auswahl nicht verstanden. Bitte wähle eine Option aus.',
     invalidEmail: 'Das sieht nicht wie eine gültige E-Mail aus. Magst du sie nochmal kurz prüfen?',
-    completed: 'Vielen Dank! Deine Nachricht wurde sicher übertragen. Sven Kegler meldet sich persönlich bei dir.',
-    unexpectedText: 'Ich bin ein digitaler Assistent und folge einem festen Ablauf. Bitte wähle eine der Optionen oder beantworte die Fragen oben.',
-    requestSent: '✅ Deine Anfrage wurde erfolgreich empfangen! Sven Kegler wird sich zeitnah persönlich per E-Mail bei dir melden. Vielen Dank für dein Vertrauen!',
-    sendError: 'Leider gab es ein technisches Problem beim Senden deiner Anfrage. Bitte versuche es später noch einmal oder schreibe uns direkt per E-Mail an info@simply-switch.de!',
+    completed: 'Vielen Dank! Deine Nachricht wurde gespeichert. Sven meldet sich bei dir.',
+    unexpectedText: 'Ich bin ein Assistent und folge einem festen Ablauf. Bitte wähle eine der Optionen oder beantworte die Fragen oben.',
+    requestSent: '✅ Deine Anfrage wurde erfolgreich empfangen! Sven Kegler wird sich zeitnah persönlich bei dir melden. Vielen Dank für dein Vertrauen!',
+    sendError: 'Leider gab es ein technisches Problem beim Senden deiner Anfrage. Bitte versuche es später noch einmal oder rufe uns direkt an!',
     restartPrompt: {
         text: 'Kein Problem. Starten wir noch einmal kurz von vorn. Was ist dein Anliegen?',
-        options: ['Beamtenversicherung', 'Private Vorsorge & Schutz', 'Schaden online melden', 'Allgemeine Frage'] as const
+        options: ['Beamtenversicherung', 'Private Versicherung', 'Allgemeine Frage'] as const
     },
     categoryAreaPrompt: 'In welchem Bereich bist du tätig?',
     categoryAreaOptions: ['Lehramt / Schule', 'Polizei / Zoll / Justiz', 'Verwaltung', 'Sonstiges'] as const,

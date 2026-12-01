@@ -144,10 +144,6 @@ const Chatbot: React.FC = () => {
 
     const handleCategoryDetailChoice = useCallback(
         (chosenDetail: string) => {
-            if (chosenDetail === 'Zum 24/7 Schadensmelder') {
-                window.location.href = '/schaden-melden';
-                return;
-            }
             updateUserData({ subCategory: chosenDetail });
             sendBotMessage(botFlow.askName);
             setSchritt(ChatStep.AskName);

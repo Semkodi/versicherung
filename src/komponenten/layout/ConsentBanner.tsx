@@ -14,7 +14,12 @@ const ConsentBanner = () => {
         }
     }, []);
 
-    const handleAcknowledge = () => {
+    const handleAcceptAll = () => {
+        localStorage.setItem('cookie-consent', 'all');
+        setIsVisible(false);
+    };
+
+    const handleAcceptNecessary = () => {
         localStorage.setItem('cookie-consent', 'necessary');
         setIsVisible(false);
     };
@@ -38,19 +43,25 @@ const ConsentBanner = () => {
                             </div>
                             
                             <div className="flex-1 text-center md:text-left">
-                                <h3 className="text-xl font-bold text-white mb-2">Hinweis zu Cookies</h3>
+                                <h3 className="text-xl font-bold text-white mb-2">Cookie-Einstellungen</h3>
                                 <p className="text-white/60 text-sm leading-relaxed">
-                                    Wir verwenden ausschließlich technisch notwendige Cookies. Kein Tracking, keine Analyse, keine Werbung. Deshalb ist keine Einwilligung nötig. Details findest du in unserer <Link to="/cookies" className="text-marke-highlight hover:underline">Cookie-Richtlinie</Link>.
+                                    Wir nutzen Cookies, um dir die bestmögliche Erfahrung auf unserer Website zu bieten. Einige sind notwendig, andere helfen uns, unsere Services zu verbessern. Details findest du in unserer <Link to="/cookies" className="text-marke-highlight hover:underline">Cookie-Richtlinie</Link>.
                                 </p>
                             </div>
-
+                            
                             <div className="flex flex-col sm:flex-row items-center gap-3 w-full md:w-auto">
                                 <button
-                                    onClick={handleAcknowledge}
+                                    onClick={handleAcceptNecessary}
+                                    className="w-full sm:w-auto px-6 py-3 text-white/70 hover:text-white text-sm font-bold transition-all"
+                                >
+                                    Nur Notwendige
+                                </button>
+                                <button
+                                    onClick={handleAcceptAll}
                                     className="w-full sm:w-auto px-8 py-4 bg-marke-primaer text-white rounded-2xl font-black text-sm shadow-lg hover:shadow-marke-primaer/20 hover:bg-marke-highlight hover:text-marke-sekundaer transition-all hover:-translate-y-1 flex items-center justify-center gap-2"
                                 >
                                     <Check className="w-4 h-4" />
-                                    Verstanden
+                                    Alle akzeptieren
                                 </button>
                             </div>
                         </div>

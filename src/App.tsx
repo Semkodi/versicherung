@@ -42,9 +42,9 @@ const routeDefinitions: readonly RouteDefinition[] = [
   { path: '/aenderungen-mitteilen', element: <AenderungenMitteilen /> },
   { path: '/ueber-uns', element: <UeberUns /> },
   { path: '/impressum', element: <Impressum /> },
+  { path: '*', element: <NotFound /> },
   { path: '/datenschutz', element: <Datenschutz /> },
-  { path: '/cookies', element: <Cookies /> },
-  { path: '*', element: <NotFound /> }
+  { path: '/cookies', element: <Cookies /> }
 ];
 
 const redirectRoutes = [

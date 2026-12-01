@@ -1,6 +1,5 @@
 import React, { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Link } from 'react-router-dom';
 import { 
     HelpCircle, 
     ChevronDown, 
@@ -14,8 +13,7 @@ import {
     CheckCircle2,
     MessageCircle,
     UserCheck,
-    Home,
-    ArrowRight
+    Home
 } from 'lucide-react';
 
 import { ScrollReveal } from '@/komponenten/layout';
@@ -29,7 +27,6 @@ export type FAQItem = {
     frage: string;
     antwort: string;
     highlights?: string[];
-    cta?: { text: string; link: string };
 };
 
 const FAQ_DATEN: FAQItem[] = [
@@ -129,9 +126,8 @@ const FAQ_DATEN: FAQItem[] = [
         kategorie: 'schaden',
         zielgruppe: ['privat', 'beamte', 'alle'],
         frage: "Was tue ich im Schadenfall und wie helft ihr mir?",
-        antwort: "Du meldest deinen Schaden in wenigen Minuten 100% digital über unseren 24/7 Online-Schadensmelder oder direkt über die simplr App. Sven Kegler übernimmt die komplette Kommunikation und Regulierung mit der Gesellschaft – du musst dich mit keinem Callcenter herumärgern.",
-        highlights: ["24/7 Online-Schadensmeldung", "Persönliche Regulierung durch Sven Kegler", "Keine Callcenter-Warteschleifen"],
-        cta: { text: "Zum 24/7 Online-Schadensmelder", link: "/schaden-melden" }
+        antwort: "Du meldest den Schaden in 2 Minuten digital über unsere Webseite, per App oder WhatsApp. Sven Kegler übernimmt die Verhandlung mit dem Versicherer, schickt Fotos ein und fordert die zügige Auszahlung ein – du musst dich mit keinem Callcenter herumärgern.",
+        highlights: ["2-Minuten Schadensmeldung", "Direkte Verhandlung durch Makler", "24/7 Erreichbarkeit"]
     }
 ];
 
@@ -380,19 +376,6 @@ export const FAQ: React.FC<FAQProps> = ({ zielgruppe = 'alle', standardKategorie
                                                                             {h}
                                                                         </span>
                                                                     ))}
-                                                                </div>
-                                                            )}
-
-                                                            {/* Optionaler Aktions-Button */}
-                                                            {faq.cta && (
-                                                                <div className="pt-2">
-                                                                    <Link 
-                                                                        to={faq.cta.link}
-                                                                        className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#1e5adb] hover:bg-[#1b50c7] text-white rounded-xl text-xs font-bold shadow-md hover:shadow-lg transition-all"
-                                                                    >
-                                                                        <span>{faq.cta.text}</span>
-                                                                        <ArrowRight className="w-3.5 h-3.5" />
-                                                                    </Link>
                                                                 </div>
                                                             )}
                                                         </div>

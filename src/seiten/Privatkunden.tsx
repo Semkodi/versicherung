@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 
 import { ScrollReveal, StructuredData, UnterseitenHero } from '@/komponenten/layout';
-import { BedarfsRechner, ErsparnisRechner, TarifRechner } from '@/komponenten/rechner';
+import { BedarfsRechner, ErsparnisRechner } from '@/komponenten/rechner';
 import { KontaktBereich } from '@/komponenten/kontakt';
 import { FAQ } from '@/komponenten/home';
 
@@ -64,7 +64,7 @@ const SCHEMA_DATA = {
                 {
                     "@type": "Question",
                     "name": "Wie läuft eine Bedarfsanalyse bei Sven Kegler ab?",
-                    "acceptedAnswer": { "@type": "Answer", "text": "Völlig stressfrei! Im ersten Schritt analysieren wir flexibel per Video-Call oder digital deine aktuelle Lebenssituation und deine bestehenden Verträge. Wir decken Deckungslücken auf und sortieren unnötige Policen aus." }
+                    "acceptedAnswer": { "@type": "Answer", "text": "Völlig stressfrei! Im ersten Schritt analysieren wir per Video-Call, Telefon oder persönlich deine aktuelle Lebenssituation und deine bestehenden Verträge. Wir decken Deckungslücken auf und sortieren unnötige Policen aus." }
                 },
                 {
                     "@type": "Question",
@@ -506,11 +506,6 @@ const Privatkunden = () => {
             {/* ─── INTERAKTIVER LÜCKEN-CHECK ─── */}
             <ScrollReveal direction="up">
                 <BedarfsRechner modus="privatkunden" />
-            </ScrollReveal>
-
-            {/* ─── INTERAKTIVER TARIF-FINDER & SOFORT-VORSCHAU ─── */}
-            <ScrollReveal direction="up">
-                <TarifRechner modus="privatkunden" />
             </ScrollReveal>
 
             {/* ─── BU RATGEBER VERGLEICHSTABELLE ─── */}

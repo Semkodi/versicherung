@@ -12,5 +12,4 @@ export { default as VertrauensLeiste } from './VertrauensLeiste';
 export { default as WarumSimplySwitch } from './WarumSimplySwitch';
 export { default as Zielgruppen } from './Zielgruppen';
 export { default as VergleichMaklerDirekt } from './VergleichMaklerDirekt';
-export { default as LeitfadenSektion } from './LeitfadenSektion';
 

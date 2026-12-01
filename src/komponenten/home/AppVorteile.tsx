@@ -2,7 +2,6 @@ import { Smartphone, BellRing, FileCheck, ShieldCheck, ArrowRight } from 'lucide
 import handyImg        from '@/assets/bilder/handy_img.webp';
 import appStoreBadge   from '@/assets/icons/app-store-badge.svg';
 import googlePlayBadge from '@/assets/icons/google-play-badge.svg';
-import simplrLogo      from '@/assets/bilder/simplr_logo.webp';
 
 const AppVorteile = () => {
     const vorteile = [
@@ -66,12 +65,7 @@ const AppVorteile = () => {
 
                     {/* Rechte Seite – Vorteile */}
                     <div className="order-1 lg:order-2">
-                        <div className="flex items-center gap-3 mb-4">
-                            <img src={simplrLogo} alt="simplr App Icon" className="w-10 h-10 rounded-xl shadow-md object-contain" />
-                            <span className="text-marke-primaer text-sm font-black tracking-widest uppercase">
-                                simplr App • 100% Digital
-                            </span>
-                        </div>
+                        <span className="text-marke-primaer text-sm font-bold tracking-widest uppercase mb-3 block">100% Digital</span>
                         <h2 className="text-3xl md:text-5xl font-extrabold mb-5 text-text-haupt leading-tight">
                             Dein Versicherungsordner<br />
                             <span className="text-marke-primaer">für die Hosentasche</span>
@@ -100,20 +94,15 @@ const AppVorteile = () => {
                                 href="https://login.simplr.de/"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-3 px-6 py-3.5 bg-marke-sekundaer text-white rounded-xl font-bold hover:bg-marke-akzent transition-all shadow-lg hover:shadow-xl hover:-translate-y-0.5 cursor-pointer"
+                                className="inline-flex items-center gap-2.5 px-6 py-3.5 bg-marke-sekundaer text-white rounded-xl font-bold hover:bg-marke-akzent transition-all shadow-lg hover:shadow-xl hover:-translate-y-1 cursor-pointer"
                             >
-                                <img 
-                                    src={simplrLogo} 
-                                    alt="simplr" 
-                                    className="w-6 h-6 rounded-lg object-contain shadow-xs" 
-                                />
-                                <span>simplr Web-Login</span>
-                                <ArrowRight className="w-4 h-4 text-blue-300" />
+                                <span>Kundenlogin</span>
+                                <ArrowRight className="w-4 h-4" />
                             </a>
 
                             <div className="flex items-center gap-4">
                                 <a 
-                                    href="https://apps.apple.com/at/app/simplr/id1048913800" 
+                                    href="https://apps.apple.com/de/app/simplr-versicherungsmanager/id1112465225" 
                                     target="_blank" 
                                     rel="noopener noreferrer"
                                     className="hover:scale-105 transition-transform duration-300"

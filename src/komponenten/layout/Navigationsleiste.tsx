@@ -414,46 +414,26 @@ const Navigationsleiste = () => {
                                         const isExpanded = expandedMenu === item.name;
                                         return (
                                             <div key={item.name} className="rounded-xl overflow-hidden">
-                                                <div
-                                                    className={`flex items-center justify-between w-full rounded-xl transition-colors ${
+                                                <button
+                                                    onClick={() => toggleExpand(item.name)}
+                                                    className={`flex items-center justify-between w-full p-3 rounded-xl transition-colors cursor-pointer text-left ${
                                                         istAktiv ? 'bg-blue-50/80 text-[#1e5adb]' : 'hover:bg-gray-50 text-gray-800'
                                                     }`}
                                                 >
-                                                    {/* Klick auf Name & Icon führt direkt zur Hauptseite */}
-                                                    <Link
-                                                        to={item.pfad}
-                                                        onClick={() => {
-                                                            handleNavClick(item.pfad);
-                                                            toggleMenu();
-                                                        }}
-                                                        className="flex items-center gap-3 p-3 flex-1 text-left"
-                                                    >
+                                                    <div className="flex items-center gap-3">
                                                         <div className={istAktiv ? 'text-[#1e5adb]' : 'text-gray-500'}>
                                                             {item.icon}
                                                         </div>
                                                         <span className="text-base font-bold">
                                                             {item.name}
                                                         </span>
-                                                    </Link>
-
-                                                    {/* Klick auf Pfeil klappt das Untermenü auf/zu */}
-                                                    <button
-                                                        type="button"
-                                                        onClick={(e) => {
-                                                            e.preventDefault();
-                                                            e.stopPropagation();
-                                                            toggleExpand(item.name);
-                                                        }}
-                                                        className="p-3.5 text-gray-500 hover:text-[#1e5adb] hover:bg-black/5 rounded-r-xl transition-colors cursor-pointer"
-                                                        aria-label={`${item.name} Untermenü umschalten`}
-                                                    >
-                                                        <ChevronDown
-                                                            className={`w-4 h-4 transition-transform duration-200 ${
-                                                                isExpanded ? 'rotate-180 text-[#1e5adb]' : 'text-gray-400'
-                                                            }`}
-                                                        />
-                                                    </button>
-                                                </div>
+                                                    </div>
+                                                    <ChevronDown
+                                                        className={`w-4 h-4 transition-transform duration-200 ${
+                                                            isExpanded ? 'rotate-180 text-[#1e5adb]' : 'text-gray-400'
+                                                        }`}
+                                                    />
+                                                </button>
 
                                                 {/* Akkordeon Unterpunkte */}
                                                 <AnimatePresence>
@@ -465,18 +445,6 @@ const Navigationsleiste = () => {
                                                             transition={{ duration: 0.2 }}
                                                             className="pl-9 pr-2 py-1 space-y-1 bg-gray-50/50 rounded-b-xl border-l-2 border-[#1e5adb] ml-4 my-1"
                                                         >
-                                                            {/* Prominenter Link zur Hauptseite */}
-                                                            <Link
-                                                                to={item.pfad}
-                                                                onClick={() => {
-                                                                    handleNavClick(item.pfad);
-                                                                    toggleMenu();
-                                                                }}
-                                                                className="block py-2 px-2 text-xs font-black text-[#1e5adb] bg-blue-50/70 rounded-lg hover:bg-blue-100 transition-colors uppercase tracking-wider"
-                                                            >
-                                                                ➔ Zur Hauptseite ({item.name})
-                                                            </Link>
-
                                                             {item.sub.map((subItem) => (
                                                                 <Link
                                                                     key={subItem.name}

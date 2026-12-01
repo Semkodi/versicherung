@@ -130,9 +130,9 @@ const AenderungenMitteilen = () => {
                                         </select>
                                     </div>
 
-                                    {/* Zwischenüberschrift: Deine Daten */}
+                                    {/* Zwischenüberschrift: Ihre Daten */}
                                     <div className="pt-4 border-b border-gray-100 pb-2">
-                                        <h3 className="font-bold text-lg text-[#020A39]">Deine Daten</h3>
+                                        <h3 className="font-bold text-lg text-[#020A39]">Ihre Daten</h3>
                                     </div>
 
                                     {/* Vorname, Nachname, E-Mail in einer 3er-Reihe */}
@@ -274,8 +274,12 @@ const AenderungenMitteilen = () => {
                                     {/* Absenden Button */}
                                     <button
                                         type="submit"
-                                        disabled={wirdGesendet}
-                                        className="px-8 py-3.5 rounded-md font-bold text-sm flex items-center justify-center gap-2 transition-all bg-[#0253ee] hover:bg-[#020a39] text-white hover:shadow-md cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                                        disabled={!vorname || !nachname || !email || !telefon || !aenderungsart || !details || !datenschutzAkzeptiert || !hcaptchaChecked || wirdGesendet}
+                                        className={`px-8 py-3.5 rounded-md font-bold text-sm flex items-center justify-center gap-2 transition-all ${
+                                            vorname && nachname && email && telefon && aenderungsart && details && datenschutzAkzeptiert && hcaptchaChecked && !wirdGesendet
+                                                ? 'bg-[#0253ee] hover:bg-[#020a39] text-white hover:shadow-md cursor-pointer'
+                                                : 'bg-gray-200 text-gray-400 cursor-not-allowed'
+                                        }`}
                                     >
                                         {wirdGesendet ? (
                                             <>

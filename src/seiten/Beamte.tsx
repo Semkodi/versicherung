@@ -1,27 +1,22 @@
-import { useState, useEffect, type ComponentType } from 'react';
+import { type ComponentType } from 'react';
 import { usePageMetadata } from '@/hooks/usePageMetadata';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { 
     Shield, 
     ShieldAlert, 
     FileText, 
     GraduationCap, 
     Check, 
-    ArrowRight,
-    Play,
-    FileDown,
-    X,
-    Landmark
+    ArrowRight
 } from 'lucide-react';
 import {
   FehlerBereich,
   FAQ,
   SoArbeiteIch,
-  LeitfadenSektion,
 } from '@/komponenten/home';
 import { KontaktBereich } from '@/komponenten/kontakt';
 import { ScrollReveal, StructuredData, UnterseitenHero } from '@/komponenten/layout';
-import { BedarfsRechner, BeihilfeRechner, TarifRechner } from '@/komponenten/rechner';
+import { BedarfsRechner, BeihilfeRechner } from '@/komponenten/rechner';
 
 
 // Importiere die neu generierten Bilder fuer die Beamtenkarten
@@ -79,25 +74,6 @@ const beamtenanwaerterVideo = `${import.meta.env.BASE_URL}videos/beamtenanwaerte
 
 const Beamte = () => {
     usePageMetadata(METADATA);
-    const [videoModalOffen, setVideoModalOffen] = useState(false);
-
-    // Tastatur-Navigation (ESC) und Scroll-Lock für das Video-Modal
-    useEffect(() => {
-        const handleKeyDown = (e: KeyboardEvent) => {
-            if (e.key === 'Escape') setVideoModalOffen(false);
-        };
-        if (videoModalOffen) {
-            document.body.style.overflow = 'hidden';
-            window.addEventListener('keydown', handleKeyDown);
-        } else {
-            document.body.style.overflow = '';
-        }
-        return () => {
-            document.body.style.overflow = '';
-            window.removeEventListener('keydown', handleKeyDown);
-        };
-    }, [videoModalOffen]);
-
     // Die vier Hauptthemen fuer Beamte, passend zum Untermenue in der Navigationsleiste
     const produkte: DetailliertesBeamtenProdukt[] = [
         {
@@ -244,69 +220,11 @@ const Beamte = () => {
                 bildKlasse="unterseiten-hero__bild--beamte"
                 primaer={{ text: "Erstgespräch vereinbaren", href: "#kontakt" }}
                 sekundaer={{ text: "Leistungen ansehen", href: "#dienstunfaehigkeit" }}
-            >
-                {/* ─── MARKETING-HEBEL: Video-Teaser & Leitfaden-Download ─── */}
-                <div className="pt-2 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3">
-                    <button
-                        type="button"
-                        onClick={() => setVideoModalOffen(true)}
-                        className="group inline-flex items-center gap-3 px-4 py-2.5 rounded-xl bg-blue-50/90 hover:bg-blue-100 border border-blue-200/80 text-[#1e5adb] text-xs sm:text-sm font-bold transition-all shadow-xs hover:shadow-sm hover:-translate-y-0.5 cursor-pointer text-left"
-                    >
-                        <span className="w-7 h-7 rounded-full bg-[#1e5adb] text-white flex items-center justify-center flex-shrink-0 shadow-sm group-hover:scale-110 transition-transform">
-                            <Play className="w-3.5 h-3.5 ml-0.5 fill-current" />
-                        </span>
-                        <span>
-                            <span className="block font-extrabold text-[#0a1930]">In 3 Minuten erklärt (Video)</span>
-                            <span className="block text-[11px] text-[#4a5568] font-normal">Was du als Anwärter wissen musst</span>
-                        </span>
-                    </button>
-
-                    <a
-                        href={`${import.meta.env.BASE_URL}leitfaden-beamtenanwaerter.pdf`}
-                        download="Beamtenanwaerter_Leitfaden_Simply_Switch.pdf"
-                        className="group inline-flex items-center gap-3 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-[#0a1930] text-xs sm:text-sm font-bold transition-all shadow-xs hover:shadow-sm hover:-translate-y-0.5 cursor-pointer"
-                    >
-                        <span className="w-7 h-7 rounded-full bg-emerald-500/15 text-emerald-600 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
-                            <FileDown className="w-4 h-4" />
-                        </span>
-                        <span>
-                            <span className="block font-extrabold text-[#0a1930]">Anwärter-Leitfaden (PDF)</span>
-                            <span className="block text-[11px] text-[#4a5568] font-normal">Kostenloser Checklisten-Download</span>
-                        </span>
-                    </a>
-                </div>
-            </UnterseitenHero>
+            />
 
             {/* ─── ORIENTIERUNGS- & EINSTIEGSSEKTION ─── */}
             <section className="py-24 bg-white border-b border-[#e2e8f0]">
                 <div className="max-w-7xl mx-auto px-6 lg:px-12">
-                    {/* Hessen-Spezial Trust-Badge */}
-                    <div className="mb-14 p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-blue-50/80 via-indigo-50/40 to-blue-50/80 border border-blue-200/70 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-xs">
-                        <div className="flex items-center gap-4">
-                            <div className="w-12 h-12 rounded-2xl bg-[#1e5adb] text-white flex items-center justify-center flex-shrink-0 shadow-md shadow-blue-500/20">
-                                <Landmark className="w-6 h-6" />
-                            </div>
-                            <div>
-                                <div className="inline-flex items-center gap-2 mb-1">
-                                    <span className="text-[11px] font-black uppercase tracking-wider text-[#1e5adb]">Hessen-Spezial</span>
-                                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-blue-100/80 text-blue-800 font-bold">Regionaler Beihilfe-Vorteil</span>
-                                </div>
-                                <h3 className="text-base sm:text-lg font-extrabold text-[#0a1930] leading-snug">
-                                    Bis zu 60 % Beihilfe schon ab Kind 1 & spezialisierte Heilfürsorge-Beratung
-                                </h3>
-                                <p className="text-xs text-[#4a5568] mt-0.5">
-                                    Wir kennen die hessischen Landesbeihilfeverordnungen (HBeihVO) und die Besonderheiten von Lehrern, Polizei & Justiz im Detail.
-                                </p>
-                            </div>
-                        </div>
-                        <a
-                            href="#kontakt"
-                            className="text-xs font-bold text-[#1e5adb] hover:text-[#0a1930] bg-white px-4 py-2.5 rounded-xl border border-blue-200/80 shadow-2xs whitespace-nowrap self-stretch md:self-auto text-center transition-colors"
-                        >
-                            Beratung anfragen &rarr;
-                        </a>
-                    </div>
-
                     <div className="text-center max-w-3xl mx-auto mb-16">
                         <span className="text-[#1e5adb] font-extrabold text-xs uppercase tracking-widest block mb-3">Wegweiser & Orientierung</span>
                         <h2 className="text-3xl md:text-5xl font-extrabold text-[#0a1930] tracking-tight mb-6">
@@ -373,11 +291,6 @@ const Beamte = () => {
             {/* ─── INTERAKTIVER BEIHILFE- & RESTKOSTEN-RECHNER ─── */}
             <ScrollReveal direction="up">
                 <BeihilfeRechner />
-            </ScrollReveal>
-
-            {/* ─── INTERAKTIVER TARIF-FINDER & KONFIGURATOR ─── */}
-            <ScrollReveal direction="up">
-                <TarifRechner modus="beamte" />
             </ScrollReveal>
 
             {/* ─── INTERAKTIVER LÜCKEN-CHECK ─── */}
@@ -496,11 +409,6 @@ const Beamte = () => {
                 <FehlerBereich />
             </ScrollReveal>
 
-            {/* ─── LEAD-MAGNET: BEAMTEN-LEITFADEN & CHECKLISTEN-DOWNLOAD ─── */}
-            <ScrollReveal direction="up">
-                <LeitfadenSektion />
-            </ScrollReveal>
-
             <ScrollReveal direction="up">
                 <SoArbeiteIch hintergrund="weiss" />
             </ScrollReveal>
@@ -515,61 +423,6 @@ const Beamte = () => {
             <ScrollReveal direction="up">
                 <KontaktBereich hintergrund="hellblau" />
             </ScrollReveal>
-
-            {/* ─── VIDEO LIGHTBOX MODAL ─── */}
-            <AnimatePresence>
-                {videoModalOffen && (
-                    <motion.div
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        onClick={() => setVideoModalOffen(false)}
-                        className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/85 backdrop-blur-md"
-                        role="dialog"
-                        aria-modal="true"
-                        aria-label="Erklärvideo für Beamtenanwärter"
-                    >
-                        <motion.div
-                            initial={{ scale: 0.92, opacity: 0, y: 20 }}
-                            animate={{ scale: 1, opacity: 1, y: 0 }}
-                            exit={{ scale: 0.92, opacity: 0, y: 20 }}
-                            transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-                            onClick={(e) => e.stopPropagation()}
-                            className="relative w-full max-w-4xl bg-[#0a1930] rounded-3xl overflow-hidden shadow-2xl border border-white/10"
-                        >
-                            {/* Modal Header */}
-                            <div className="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-white/10 bg-[#061020]">
-                                <div className="flex items-center gap-2.5 text-white">
-                                    <span className="w-6 h-6 rounded-full bg-[#1e5adb] flex items-center justify-center">
-                                        <Play className="w-3 h-3 text-white ml-0.5 fill-current" />
-                                    </span>
-                                    <h3 className="text-sm sm:text-base font-bold">Beamtenanwärter: Beihilfe & PKV einfach erklärt</h3>
-                                </div>
-                                <button
-                                    onClick={() => setVideoModalOffen(false)}
-                                    aria-label="Video schließen"
-                                    className="p-1.5 rounded-xl text-white/70 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
-                                >
-                                    <X className="w-5 h-5" />
-                                </button>
-                            </div>
-
-                            {/* Video-Player */}
-                            <div className="aspect-video w-full bg-black">
-                                <video
-                                    src={beamtenanwaerterVideo}
-                                    controls
-                                    autoPlay
-                                    playsInline
-                                    className="w-full h-full object-contain"
-                                >
-                                    Dein Browser unterstützt keine Videowiedergabe.
-                                </video>
-                            </div>
-                        </motion.div>
-                    </motion.div>
-                )}
-            </AnimatePresence>
         </main>
     );
 };

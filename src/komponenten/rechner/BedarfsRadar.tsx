@@ -1,4 +1,4 @@
-import React, { useState, useMemo, type ComponentType } from 'react';
+import React, { useState, type ComponentType } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
     Check, 
@@ -123,8 +123,8 @@ const BedarfsRadar = () => {
         setHoneypot("");
     };
 
-    // Echtzeit-Bedarfsberechnung mit useMemo für maximale Performance
-    const aktuellerBedarf = useMemo(() => {
+    // Echtzeit-Bedarfsberechnung
+    const berechneBedarf = () => {
         const phase = antworten[1];
         const wohnen = antworten[2];
         const mobil = antworten[3];
@@ -230,9 +230,7 @@ const BedarfsRadar = () => {
         });
 
         return { essentiell, empfehlenswert, optional };
-    }, [antworten]);
-
-    const berechneBedarf = () => aktuellerBedarf;
+    };
 
     const angebotAnfordern = async (e: React.FormEvent) => {
         e.preventDefault();
@@ -397,14 +395,14 @@ const BedarfsRadar = () => {
                                         <div className="space-y-10 mb-12">
                                             
                                             {/* ESSENTIELL */}
-                                            {aktuellerBedarf.essentiell.length > 0 && (
+                                            {berechneBedarf().essentiell.length > 0 && (
                                                 <div>
                                                     <div className="flex items-center gap-2 mb-6">
                                                         <span className="w-2.5 h-2.5 rounded-full bg-red-500 animate-pulse" />
                                                         <span className="text-xs font-extrabold text-red-500 uppercase tracking-widest">Säule 1: Absolut Unverzichtbar</span>
                                                     </div>
                                                     <div className="grid md:grid-cols-2 gap-8">
-                                                        {aktuellerBedarf.essentiell.map((item, idx) => (
+                                                        {berechneBedarf().essentiell.map((item, idx) => (
                                                             <div key={idx} className="border-l-[6px] border-red-500 bg-gradient-to-r from-red-50/50 via-red-50/10 to-transparent rounded-r-2xl pl-6 py-4 shadow-[0_4px_15px_rgba(239,68,68,0.01)] border border-red-100/30">
                                                                 <h4 className="font-black text-lg md:text-xl text-[#0a1930] mb-2 leading-snug">{item.titel}</h4>
                                                                 <p className="text-base text-[#1a202c] leading-relaxed font-semibold">{item.beschreibung}</p>
@@ -415,14 +413,14 @@ const BedarfsRadar = () => {
                                             )}
 
                                             {/* EMPFEHLENSWERT */}
-                                            {aktuellerBedarf.empfehlenswert.length > 0 && (
+                                            {berechneBedarf().empfehlenswert.length > 0 && (
                                                 <div className="pt-8 border-t border-gray-100">
                                                     <div className="flex items-center gap-2 mb-6">
                                                         <span className="w-3 h-3 rounded-full bg-[#1e5adb] animate-pulse" />
                                                         <span className="text-xs font-extrabold text-[#1e5adb] uppercase tracking-widest">Säule 2: Sehr Empfehlenswert</span>
                                                     </div>
                                                     <div className="grid md:grid-cols-2 gap-8">
-                                                        {aktuellerBedarf.empfehlenswert.map((item, idx) => (
+                                                        {berechneBedarf().empfehlenswert.map((item, idx) => (
                                                             <div key={idx} className="border-l-[6px] border-[#1e5adb] bg-gradient-to-r from-[#e8effd]/40 via-[#e8effd]/10 to-transparent rounded-r-2xl pl-6 py-4 shadow-[0_4px_15px_rgba(30,90,219,0.01)] border border-[#e8effd]/30">
                                                                 <h4 className="font-black text-lg md:text-xl text-[#0a1930] mb-2 leading-snug">{item.titel}</h4>
                                                                 <p className="text-base text-[#1a202c] leading-relaxed font-semibold">{item.beschreibung}</p>
@@ -433,14 +431,14 @@ const BedarfsRadar = () => {
                                             )}
 
                                             {/* OPTIONAL */}
-                                            {aktuellerBedarf.optional.length > 0 && (
+                                            {berechneBedarf().optional.length > 0 && (
                                                 <div className="pt-8 border-t border-gray-100">
                                                     <div className="flex items-center gap-2 mb-6">
                                                         <span className="w-3 h-3 rounded-full bg-gray-400" />
                                                         <span className="text-xs font-extrabold text-[#718096] uppercase tracking-widest">Säule 3: Sinnvolle Ergänzung</span>
                                                     </div>
                                                     <div className="grid md:grid-cols-2 gap-8">
-                                                        {aktuellerBedarf.optional.map((item, idx) => (
+                                                        {berechneBedarf().optional.map((item, idx) => (
                                                             <div key={idx} className="border-l-[6px] border-gray-300 bg-gradient-to-r from-gray-50/70 via-gray-50/20 to-transparent rounded-r-2xl pl-6 py-4 shadow-[0_4px_15px_rgba(0,0,0,0.01)] border border-gray-100/30">
                                                                 <h4 className="font-black text-lg md:text-xl text-[#0a1930] mb-2 leading-snug">{item.titel}</h4>
                                                                 <p className="text-base text-[#1a202c] leading-relaxed font-semibold">{item.beschreibung}</p>

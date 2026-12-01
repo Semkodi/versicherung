@@ -60,16 +60,13 @@ export const BeihilfeRechner: React.FC = () => {
     const [status, setStatus] = useState<StatusTyp>('a12_a13');
     const [dienstherr, setDienstherr] = useState<DienstherrTyp>('hessen');
     const [kinder, setKinder] = useState<number>(0);
-    const [imRuhestand, setImRuhestand] = useState<boolean>(false);
     const [aktiverTab, setAktiverTab] = useState<'vergleich' | 'beihilfe'>('vergleich');
 
     // Berechnungslogik basierend auf aktuellen GKV-Beitragssätzen & PKV-Marktmittelwerten
     const berechnung = useMemo(() => {
         // 1. Beihilfesatz ermitteln
         let beihilfeSatz = 50;
-        if (imRuhestand) {
-            beihilfeSatz = 70; // Gesetzlich 70% Beihilfe für Pensionäre / im Ruhestand
-        } else if (dienstherr === 'hessen' && kinder === 1) {
+        if (dienstherr === 'hessen' && kinder === 1) {
             beihilfeSatz = 60;
         } else if (kinder >= 2) {
             beihilfeSatz = 70;
@@ -117,7 +114,7 @@ export const BeihilfeRechner: React.FC = () => {
             jahresErsparnis,
             dreissigJahreErsparnis
         };
-    }, [status, dienstherr, kinder, imRuhestand]);
+    }, [status, dienstherr, kinder]);
 
     const scrollToKontakt = () => {
         const kontaktEl = document.getElementById('kontakt') || document.getElementById('termin');
@@ -285,52 +282,6 @@ export const BeihilfeRechner: React.FC = () => {
                                 </div>
                             </div>
 
-                            {/* 4. Dienstform & Lebensphase */}
-                            <div>
-                                <label className="flex items-center gap-2.5 text-sm sm:text-base font-extrabold text-[#020A39] uppercase tracking-wider mb-4">
-                                    <Sparkles className="w-5 h-5 text-[#1e5adb]" />
-                                    4. Dienstphase / Ruhestand
-                                </label>
-                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-3.5">
-                                    <button
-                                        type="button"
-                                        onClick={() => setImRuhestand(false)}
-                                        className={`p-4 rounded-2xl border-2 text-left transition-all cursor-pointer flex flex-col justify-between ${
-                                            !imRuhestand
-                                                ? 'border-[#1e5adb] bg-[#1e5adb]/10 text-[#020A39] ring-2 ring-[#1e5adb]/20'
-                                                : 'border-slate-200 bg-[#f8f9fc] text-[#4b5a8a] hover:bg-slate-100'
-                                        }`}
-                                    >
-                                        <span className="font-extrabold text-sm sm:text-base text-[#020A39]">Aktiv im Dienst</span>
-                                        <span className="text-xs text-[#4b5a8a] font-medium mt-1">Regulärer Dienstbetrieb (Vollzeit oder Teilzeit)</span>
-                                    </button>
-                                    <button
-                                        type="button"
-                                        onClick={() => setImRuhestand(true)}
-                                        className={`p-4 rounded-2xl border-2 text-left transition-all cursor-pointer flex flex-col justify-between ${
-                                            imRuhestand
-                                                ? 'border-emerald-500 bg-emerald-50 text-[#020A39] ring-2 ring-emerald-400/20'
-                                                : 'border-slate-200 bg-[#f8f9fc] text-[#4b5a8a] hover:bg-slate-100'
-                                        }`}
-                                    >
-                                        <div className="flex items-center justify-between">
-                                            <span className="font-extrabold text-sm sm:text-base text-[#020A39]">Ruhestand / Pension</span>
-                                            <span className="text-[10px] uppercase font-black px-2 py-0.5 rounded bg-emerald-500 text-white">70% Beihilfe</span>
-                                        </div>
-                                        <span className="text-xs text-emerald-800 font-medium mt-1">Staatliche Beihilfe steigt gesetzlich auf 70 %</span>
-                                    </button>
-                                </div>
-                            </div>
-
-                            {/* Teilzeit-Garantie Info-Box */}
-                            <div className="bg-blue-50/90 border border-blue-200 rounded-2xl p-4 sm:p-5 flex items-start gap-3 text-xs sm:text-sm text-blue-950 leading-relaxed">
-                                <Sparkles className="w-5 h-5 text-blue-600 flex-shrink-0 mt-0.5" />
-                                <div>
-                                    <strong className="block text-blue-900 font-bold mb-0.5">💡 Gesetzliche Teilzeit-Garantie für Beamte:</strong>
-                                    <span>Auch wenn du im aktiven Dienst deine Wochenstunden reduzierst (z. B. für Familie oder Pflege), bleibt dein Beihilfesatz zu 100 % in voller Höhe bestehen. Der Dienstherr übernimmt unverändert seine Quote!</span>
-                                </div>
-                            </div>
-
                             {/* Fachhinweis Box */}
                             <div className="bg-amber-50/90 border border-amber-200 rounded-2xl p-4 sm:p-5 flex items-start gap-3 text-sm sm:text-base text-amber-950 leading-relaxed">
                                 <AlertTriangle className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
@@ -440,16 +391,6 @@ export const BeihilfeRechner: React.FC = () => {
                                         <span>Persönlichen Beihilfe-Vergleich anfordern</span>
                                         <ArrowRight className="w-6 h-6 group-hover:translate-x-1.5 transition-transform" />
                                     </button>
-
-                                    {/* Direktsprung zum Tarif-Finder */}
-                                    <div className="text-center pt-2">
-                                        <a 
-                                            href="#tarifrechner"
-                                            className="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold text-[#1e5adb] hover:text-[#020A39] hover:underline transition-all cursor-pointer"
-                                        >
-                                            <span>Möchtest du deinen Beitrag mit Chefarzt & Selbstbehalt berechnen? Zum Tarif-Finder ↓</span>
-                                        </a>
-                                    </div>
 
                                 </div>
                             ) : (

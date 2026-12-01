@@ -34,23 +34,30 @@ const Cookies = () => {
                     </section>
 
                     <section>
-                        <h2 className="text-2xl font-bold text-text-haupt mb-4 border-b pb-2">Welche Cookies wir verwenden</h2>
+                        <h2 className="text-2xl font-bold text-text-haupt mb-4 border-b pb-2">Wie wir Cookies verwenden</h2>
                         <p className="leading-relaxed">
-                            Wir setzen ausschließlich technisch notwendige Cookies und vergleichbare Speichertechniken ein. Es findet kein Tracking, keine Reichweitenanalyse und keine werbliche Profilbildung statt. Analyse- oder Marketing-Cookies (z.B. Google Analytics, Meta-Pixel) werden nicht verwendet.
+                            Diese Seite verwendet unterschiedliche Arten von Cookies. Einige Cookies werden von Drittparteien platziert, die auf unseren Seiten erscheinen.
                         </p>
-
+                        
                         <div className="grid gap-6 mt-6">
                             <div className="p-6 bg-hintergrund-alt rounded-2xl border border-gray-100">
-                                <h3 className="text-lg font-bold text-text-haupt mb-2">Technisch notwendige Cookies und lokale Speicherung</h3>
+                                <h3 className="text-lg font-bold text-text-haupt mb-2">Notwendige Cookies</h3>
                                 <p className="text-sm">
-                                    Diese ermöglichen Grundfunktionen der Website. Dazu gehört das Speichern Ihrer Cookie-Entscheidung sowie Ihrer Einstellungen zur Barrierefreiheit (z.B. Kontrast, Schriftgröße, reduzierte Bewegung) in Ihrem Browser. Diese Informationen verbleiben lokal auf Ihrem Gerät und werden nicht an uns übertragen. Rechtsgrundlage ist § 25 Abs. 2 TDDDG in Verbindung mit Art. 6 Abs. 1 lit. f DSGVO.
+                                    Notwendige Cookies helfen dabei, eine Website nutzbar zu machen, indem sie Grundfunktionen wie Seitennavigation und Zugriff auf sichere Bereiche der Website ermöglichen. Die Website kann ohne diese Cookies nicht richtig funktionieren.
                                 </p>
                             </div>
-
+                            
                             <div className="p-6 bg-hintergrund-alt rounded-2xl border border-gray-100">
-                                <h3 className="text-lg font-bold text-text-haupt mb-2">Calendly (nur bei aktiver Nutzung)</h3>
+                                <h3 className="text-lg font-bold text-text-haupt mb-2">Statistik-Cookies</h3>
                                 <p className="text-sm">
-                                    Wenn Sie auf der Seite „Termin vereinbaren" das Buchungs-Widget von Calendly öffnen, kann Calendly eigene Cookies setzen, die für die Terminbuchung erforderlich sind. Das Widget wird nur geladen, wenn Sie es aktiv aufrufen. Details finden Sie in unserer <Link to="/datenschutz" className="text-marke-primaer hover:underline">Datenschutzerklärung</Link>.
+                                    Statistik-Cookies helfen Website-Besitzern zu verstehen, wie Besucher mit Webseiten interagieren, indem Informationen anonym gesammelt und gemeldet werden.
+                                </p>
+                            </div>
+                            
+                            <div className="p-6 bg-hintergrund-alt rounded-2xl border border-gray-100">
+                                <h3 className="text-lg font-bold text-text-haupt mb-2">Marketing-Cookies</h3>
+                                <p className="text-sm">
+                                    Marketing-Cookies werden verwendet, um Besuchern auf Webseiten zu folgen. Die Absicht ist, Anzeigen zu zeigen, die relevant und ansprechend für den einzelnen Benutzer sind und daher wertvoller für Publisher und werbetreibende Drittparteien sind.
                                 </p>
                             </div>
                         </div>
@@ -59,14 +66,14 @@ const Cookies = () => {
                     <section>
                         <h2 className="text-2xl font-bold text-text-haupt mb-4 border-b pb-2">Ihre Einstellungen ändern</h2>
                         <p className="leading-relaxed">
-                            Da wir nur technisch notwendige Cookies einsetzen, ist keine Einwilligung erforderlich. Sie können Cookies und lokale Speicherinhalte jederzeit in den Einstellungen Ihres Browsers ansehen, deaktivieren oder löschen. Bitte beachten Sie, dass danach einzelne Funktionen der Website eingeschränkt sein können.
+                            Sie können Ihre Cookie-Einstellungen jederzeit über den Button in der unteren Ecke unserer Website ändern oder widerrufen. Alternativ können Sie Cookies in den Einstellungen Ihres Webbrowsers deaktivieren oder löschen.
                         </p>
                     </section>
 
                     <section className="bg-marke-primaer/5 p-8 rounded-3xl border border-marke-primaer/10">
                         <h2 className="text-xl font-bold text-text-haupt mb-4">Rechtliche Grundlage</h2>
                         <p className="text-sm italic">
-                            Das Speichern und Auslesen technisch notwendiger Informationen auf Ihrem Endgerät erfolgt auf Grundlage von § 25 Abs. 2 Nr. 2 TDDDG. Die anschließende Verarbeitung stützt sich auf unser berechtigtes Interesse an einem sicheren und funktionsfähigen Angebot (Art. 6 Abs. 1 lit. f DSGVO). Sollten künftig einwilligungspflichtige Cookies eingesetzt werden, holen wir dafür vorab Ihre Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO ein.
+                            Die Verarbeitung von Cookies erfolgt auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse bei notwendigen Cookies) oder Art. 6 Abs. 1 lit. a DSGVO (Einwilligung bei allen anderen Cookies).
                         </p>
                     </section>
 
