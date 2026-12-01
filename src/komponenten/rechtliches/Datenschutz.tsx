@@ -144,6 +144,43 @@ const Datenschutz = () => {
                             Für die Buchung von Beratungsterminen bieten wir auf unserer Website neben unserem Formular auch die Einbindung des Dienstes Calendly an. Anbieter ist die Calendly LLC, 271 17th St NW, 10th Floor, Atlanta, Georgia 30363, USA. Wenn Sie einen Termin über Calendly auswählen und buchen, werden die von Ihnen eingegebenen Daten (z.B. Name, E-Mail-Adresse, Telefonnummer, Wunschtermin) zur Durchführung der Terminbuchung an Calendly übermittelt und dort verarbeitet. Die Datenübertragung in die USA wird auf die Standardvertragsklauseln der EU-Kommission bzw. das Data Privacy Framework gestützt. Die Nutzung erfolgt auf Grundlage von Art. 6 Abs. 1 lit. b DSGVO (Terminvereinbarung im Rahmen vorvertraglicher Maßnahmen).
                         </p>
 
+                        <h3 className="text-xl font-bold text-text-haupt mt-6 mb-3">Jahres-Check (check.simply-switch.de)</h3>
+                        <p className="leading-relaxed">
+                            Bestandskundinnen und Bestandskunden können über die Seite check.simply-switch.de einmal im Jahr mitteilen, ob sich in ihrem Leben oder Beruf etwas verändert hat, das ihren Versicherungsschutz betreffen könnte.
+                        </p>
+                        <p className="leading-relaxed mt-4 mb-2">
+                            <strong>Welche Daten verarbeitet werden</strong>
+                        </p>
+                        <ul className="list-disc pl-6 space-y-1 leading-relaxed">
+                            <li>Vor- und Nachname, E-Mail-Adresse und freiwillig die Handynummer</li>
+                            <li>berufliche Situation (Beamtin/Beamter oder freie Wirtschaft, ggf. Dienstherr) und das gewünschte Ruhestandsalter</li>
+                            <li>Angaben zu Veränderungen (z. B. Familie, Wohnsituation, Beruf, Einkommen, Finanzierungen, Altersvorsorge, bestehende Verträge) sowie freiwillige Freitexte</li>
+                            <li>ein persönlicher Code aus dem Einladungslink, mit dem die Antwort dem richtigen Kundenkonto zugeordnet wird</li>
+                        </ul>
+                        <p className="leading-relaxed mt-4">
+                            Bitte tragen Sie keine Gesundheitsdaten ein. Gesundheitliche Fragen besprechen wir persönlich.
+                        </p>
+                        <p className="leading-relaxed mt-4">
+                            <strong>Zweck und Rechtsgrundlage</strong><br />
+                            Die Angaben dienen dazu, Ihren bestehenden Versicherungsschutz zu überprüfen und Sie im Rahmen des Maklervertrags zu beraten. Rechtsgrundlagen sind Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), die Sie vor dem Absenden erteilen, sowie die Durchführung des Maklervertrags (Art. 6 Abs. 1 lit. b DSGVO). Die Einwilligung können Sie jederzeit per E-Mail an <a href="mailto:kegler@simply-switch.de" className="text-marke-primaer hover:underline">kegler@simply-switch.de</a> mit Wirkung für die Zukunft widerrufen.
+                        </p>
+                        <p className="leading-relaxed mt-4">
+                            <strong>Ablauf und Speicherung</strong><br />
+                            Die Seite verwendet keine Cookies, keine Analyse- oder Tracking-Werkzeuge und lädt keine Inhalte von Drittanbietern. Beim Absenden werden Ihre Angaben verschlüsselt übertragen und unmittelbar per E-Mail an Sven Kegler gesendet. Sie selbst erhalten eine Bestätigung mit einer Kopie Ihrer Angaben (auch als PDF). Auf der Seite selbst werden die Angaben nicht gespeichert. Die E-Mail wird in unserem Postfach und in unseren Kundenunterlagen so lange aufbewahrt, wie es für die Betreuung erforderlich ist, und danach nach Ablauf der gesetzlichen Aufbewahrungsfristen gelöscht.
+                        </p>
+                        <p className="leading-relaxed mt-4">
+                            <strong>Hosting</strong><br />
+                            Die Seite wird bei Netlify, Inc., 101 2nd Street, San Francisco, CA 94105, USA gehostet. Beim Aufruf verarbeitet Netlify technisch notwendige Verbindungsdaten (z. B. IP-Adresse, Zeitpunkt, Browser) in Server-Protokollen, um die Seite auszuliefern und vor Missbrauch zu schützen. Rechtsgrundlage ist unser berechtigtes Interesse an einem sicheren und zuverlässigen Betrieb (Art. 6 Abs. 1 lit. f DSGVO). Mit Netlify besteht ein Vertrag über die Auftragsverarbeitung (Art. 28 DSGVO). Eine Übermittlung in die USA ist möglich. Sie stützt sich auf die Zertifizierung von Netlify nach dem EU-US Data Privacy Framework (Angemessenheitsbeschluss der EU-Kommission, Art. 45 DSGVO).
+                        </p>
+                        <p className="leading-relaxed mt-4">
+                            <strong>E-Mail-Versand</strong><br />
+                            Die E-Mails werden über unseren E-Mail-Anbieter Raidboxes versendet, mit dem ebenfalls ein Auftragsverarbeitungsvertrag besteht.
+                        </p>
+                        <p className="leading-relaxed mt-4">
+                            <strong>Ihre Rechte</strong><br />
+                            Es gelten die unter „2. Allgemeine Hinweise und Pflichtinformationen“ beschriebenen Rechte (Widerruf, Widerspruch, Beschwerde bei der Aufsichtsbehörde, Datenübertragbarkeit, Auskunft, Berichtigung, Einschränkung und Löschung).
+                        </p>
+
                         <h3 className="text-xl font-bold text-text-haupt mt-6 mb-3">Anfrage per E-Mail oder Telefon</h3>
                         <p className="leading-relaxed">
                             Wenn Sie uns per E-Mail oder Telefon kontaktieren, wird Ihre Anfrage bei uns gespeichert und verarbeitet. Die Verarbeitung erfolgt auf Grundlage von Art. 6 Abs. 1 lit. b DSGVO zur Erfüllung vertraglicher/vorvertraglicher Maßnahmen oder aufgrund berechtigten Interesses.
@@ -169,7 +206,7 @@ const Datenschutz = () => {
                     </section>
 
                     <p className="text-sm text-gray-500 pt-4 border-t">
-                        Stand dieser Datenschutzerklärung: September 2026
+                        Stand dieser Datenschutzerklärung: Dezember 2026
                     </p>
 
                 </div>
