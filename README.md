@@ -13,10 +13,10 @@
   <a href="https://simply-switch.de" target="_blank">
     <img src="https://img.shields.io/badge/🌐_Live_Plattform-simply--switch.de-d4a373?style=for-the-badge" alt="Live Plattform" />
   </a>
-  <a href="https://semirborogovac.de" target="_blank">
+  <a href="https://semkodi.github.io/Portfolio/" target="_blank">
     <img src="https://img.shields.io/badge/👨‍💻_Entwickler-Semir_Borogovac-27c93f?style=for-the-badge&logo=github" alt="Entwickler" />
   </a>
-  <a href="https://semirborogovac.de" target="_blank">
+  <a href="https://semkodi.github.io/Portfolio/" target="_blank">
     <img src="https://img.shields.io/badge/🎓_IHK_Abschluss-FIAE_Januar_2027-blue?style=for-the-badge" alt="IHK Abschluss" />
   </a>
 </p>
@@ -122,7 +122,7 @@ Entwickelt und konzipiert von **Semir Borogovac**.
 
 - 🎓 **Abschluss:** Fachinformatiker für Anwendungsentwicklung (IHK Koblenz, Abschluss **Januar 2027**)
 - 📍 **Standort:** Limburg an der Lahn (Hessen) & Remote
-- 🌐 **Portfolio:** [semirborogovac.de](https://semirborogovac.de)
+- 🌐 **Portfolio:** [semkodi.github.io/Portfolio](https://semkodi.github.io/Portfolio/)
 - ✉️ **Kontakt:** [borogovacsemir@gmail.com](mailto:borogovacsemir@gmail.com)
 - 🔗 **GitHub:** [@Semkodi](https://github.com/Semkodi)
 

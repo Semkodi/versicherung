@@ -142,7 +142,7 @@ const Impressum = () => {
                     <p className="mb-6">
                         <strong>Semir Borogovac</strong><br />
                         Webentwicklung & UI/UX Design<br />
-                        Website: <a href="https://www.semirborogovac.de" target="_blank" rel="noopener noreferrer" className="text-marke-primaer hover:underline font-semibold">www.semirborogovac.de</a>
+                        Website: <a href="https://semkodi.github.io/Portfolio/" target="_blank" rel="noopener noreferrer" className="text-marke-primaer hover:underline font-semibold">semkodi.github.io/Portfolio</a>
                     </p>
 
                     <p className="mb-6 mt-12 text-sm text-gray-500">

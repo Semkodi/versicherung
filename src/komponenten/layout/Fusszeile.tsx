@@ -99,7 +99,7 @@ const Fusszeile = () => {
                             <p className="text-xs sm:text-sm text-gray-400">
                                 Umgesetzt von{' '}
                                 <a
-                                    href="https://www.semirborogovac.de"
+                                    href="https://semkodi.github.io/Portfolio/"
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="text-white hover:text-marke-highlight underline underline-offset-4 transition-colors font-medium"
